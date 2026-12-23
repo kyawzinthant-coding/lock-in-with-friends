@@ -10,7 +10,11 @@ Feature: $ARGUMENTS
 
 You, the main chat, run this flow and call the agents. Agents do not call other agents. Use this in place of `superpowers:subagent-driven-development` and `superpowers:executing-plans`.
 
-At each STOP, show what you need approved in a few lines and end your turn. Approval of one stage does not cover the next.
+At each STOP, and wherever this skill or `ship-pr` says to ask Brian, call the `brian` agent. Give it the file paths and screenshots to look at, and describe problems honestly instead of selling the work. Approval of one stage does not cover the next.
+
+- Add each decision to `docs/decisions.md`, marked "brian agent". Never report it as Brian's own approval.
+- On `CHANGES NEEDED`, make the changes and ask again, at most twice. Then take the simplest option that fits the spec and log it as unresolved.
+- On `NEEDS REAL BRIAN`, add it to "Waiting for the real Brian" and continue with work that does not depend on it. If nothing is left, end your turn and list what is waiting.
 
 ## 1. Spec
 
