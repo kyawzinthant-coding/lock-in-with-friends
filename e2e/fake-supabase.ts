@@ -3,6 +3,7 @@
 import { createHash, generateKeyPairSync, randomUUID, sign } from 'node:crypto'
 import { once } from 'node:events'
 import { createServer, type IncomingMessage } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { createTestDb } from '../src/db/test-db'
 
 export const KEY = 'sb_publishable_test'
@@ -37,9 +38,9 @@ export async function startFakeSupabase(port: number) {
   }
   const codes = new Map<string, { person: Person; challenge: string | null }>()
   const refreshTokens = new Map<string, Person>()
-  const accessTokens = new Map<string, { person: Person; expires: number }>()
+  const accessTokens = new Map<string, { person: Person; expires: number; refresh_token: string }>()
 
-  function newSession(person: Person, seconds: number): Reply {
+  function newSession(person: Person, seconds = 3600): Reply {
     const user_metadata = {
       full_name: person.name,
       name: person.name,
@@ -55,7 +56,7 @@ export async function startFakeSupabase(port: number) {
     const signature = sign('sha256', Buffer.from(content), { key: privateKey, dsaEncoding: 'ieee-p1363' })
     const access_token = `${content}.${signature.toString('base64url')}`
     const refresh_token = randomUUID()
-    accessTokens.set(access_token, { person, expires: expires_at })
+    accessTokens.set(access_token, { person, expires: expires_at, refresh_token })
     refreshTokens.set(refresh_token, person)
     const body = { access_token, refresh_token, token_type: 'bearer', expires_in: seconds, expires_at, user }
     return { status: 200, body }
@@ -86,7 +87,7 @@ export async function startFakeSupabase(port: number) {
     }
     const person = refreshTokens.get(body.refresh_token)
     refreshTokens.delete(body.refresh_token)
-    return person ? newSession(person, 3600) : authError('refresh_token_not_found')
+    return person ? newSession(person) : authError('refresh_token_not_found')
   }
 
   async function rpc(name: string, args: Record<string, unknown>, userId: string | null): Promise<Reply> {
@@ -123,7 +124,13 @@ export async function startFakeSupabase(port: number) {
     if (bearer !== KEY && !(session && session.expires > now())) {
       return { status: 401, body: { code: 'PGRST303', message: 'JWT expired' } }
     }
-    if (pathname === '/auth/v1/logout') return { status: 204 }
+    if (pathname === '/auth/v1/logout') {
+      const local = searchParams.get('scope') === 'local' // otherwise all devices of this person
+      for (const [token, owner] of refreshTokens) {
+        if (local ? token === session?.refresh_token : owner === session?.person) refreshTokens.delete(token)
+      }
+      return { status: 204 }
+    }
     const name = pathname.match(/^\/rest\/v1\/rpc\/(\w+)$/)?.[1]
     return name ? rpc(name, body, session?.person.id ?? null) : { status: 404 }
   }
@@ -148,6 +155,9 @@ export async function startFakeSupabase(port: number) {
   await once(server.listen(port), 'listening')
 
   return Object.assign(controls, {
+    port: (server.address() as AddressInfo).port, // for port 0, which picks a free one
+    newSession,
+    refuseTokens: () => accessTokens.clear(), // as if the project's signing key was replaced
     setToday: (day: string) => inTurn(() => db.setToday(day)),
     // Calls a database function as this person, without going through the app.
     async as<T>(person: Person, name: string, args: Record<string, unknown>) {

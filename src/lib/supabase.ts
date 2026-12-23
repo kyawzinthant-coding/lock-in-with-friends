@@ -3,6 +3,9 @@ import { createServerClient, type CookieMethodsServer } from '@supabase/ssr'
 import { isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 
+// For database calls, in milliseconds. Without it, people would wait for as long as Supabase does not answer.
+export const TIME_LIMIT = 8000
+
 /** A Supabase client that keeps the session in these cookies. Make a new one for every request. */
 export function connect(cookies: CookieMethodsServer) {
   const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, NODE_ENV } = process.env
