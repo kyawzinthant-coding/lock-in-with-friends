@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="states">
@@ -32,30 +33,7 @@
   </div>
 </article>
 
-<p class="state-label">Joining is closed</p>
-<article class="screen">
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <h2 class="goal">No sugar</h2>
-    <p class="starts">Started Jan 1</p>
-  </header>
-
-  <section class="message">
-    <h2>Too late to join</h2>
-    <p>Joining closed when the pact started. You can still watch the board.</p>
-  </section>
-
-  <div class="actions">
-    <form action="board-before.html">
-      <button class="button">Watch the board</button>
-    </form>
-    <form action="create.html">
-      <button class="button is-second">Start a pact</button>
-    </form>
-  </div>
-</article>
-
-<p class="state-label">The pact is full</p>
+<p class="state-label">The pact is full, signed out</p>
 <article class="screen">
   <header class="head">
     <p class="app-name">Lock in with friends</p>
@@ -71,6 +49,13 @@
   <div class="actions">
     <form action="create.html">
       <button class="button">Start a pact</button>
+    </form>
+    <p class="bar-note">Already in? Sign in.</p>
+    <form action="waiting.html">
+      <button class="button google is-second">
+        <img src="google-g.png" alt="">
+        Continue with Google
+      </button>
     </form>
   </div>
 </article>
