@@ -51,7 +51,8 @@ export function getPactState({ startDate, today, memberIds, checkIns }: PactInpu
     checkedInDays.get(memberId)?.add(dayNumber(day))
   }
 
-  for (let day = 1; day <= Math.min(currentDay, PACT_DAYS); day++) {
+  let finishedOnDay: number | null = null
+  for (let day = 1; day <= currentDay && finishedOnDay === null; day++) {
     for (const member of members) {
       if (member.outOnDay !== null) continue
 
@@ -65,11 +66,25 @@ export function getPactState({ startDate, today, memberIds, checkIns }: PactInpu
         if (member.misses === MAX_MISSES) member.outOnDay = day
       }
     }
+
+    const stillIn = members.filter((m) => m.outOnDay === null)
+    if (day < currentDay && (stillIn.length <= 1 || day === PACT_DAYS)) finishedOnDay = day
   }
 
+  const idsOutOn = (day: number | null) =>
+    members.filter((m) => m.outOnDay === day).map((m) => m.id)
   const outDays = members.flatMap((member) => member.outOnDay ?? [])
   const firstOutDay = Math.min(...outDays)
-  const dareIds = members.filter((m) => m.outOnDay === firstOutDay).map((m) => m.id)
+  const dareIds = idsOutOn(firstOutDay)
 
-  return { status: 'active', day: currentDay, members, winnerIds: [], dareIds }
+  if (finishedOnDay === null) {
+    return { status: 'active', day: currentDay, members, winnerIds: [], dareIds }
+  }
+
+  let winnerIds = idsOutOn(null) // everyone still in
+  if (winnerIds.length === 0 && finishedOnDay !== firstOutDay) {
+    // Nobody is left, so the last ones out win, unless everyone went out together.
+    winnerIds = idsOutOn(finishedOnDay)
+  }
+  return { status: 'finished', day: finishedOnDay, members, winnerIds, dareIds }
 }

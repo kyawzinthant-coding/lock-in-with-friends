@@ -120,7 +120,7 @@ expect(state).toEqual({
 | third miss is not final until the day ends | `{a:'xxx', b:'...', c:'xxx'}`, today 3, then 4 | b has 2 misses and is in, then 3 misses with `outOnDay` 3 |
 | misses need not be in a row | `{a:'xxxxxx', b:'.x.x.x', c:'xxxxxx'}`, today 7 | b is out on day 5 with 2 check-ins |
 | duplicates and dates outside the pact | a has day 1 twice, plus days 0 and 5, today 2 | a has 1 check-in |
-| crossing a year | start `2026-12-30`, today `2027-01-02` | day 4 |
+| crossing a year | start `2026-12-30`, today `2027-01-02`, one check-in each on `2026-12-31` so nobody is out | day 4 |
 
 - [ ] **Step 4: Run `pnpm test`.** Expected: FAIL, because `getPactState` does not exist.
 - [ ] **Step 5: Implement `getPactState`.** Give each day a number from 1 using UTC midnights. For each finished day up to `PACT_DAYS`, add a miss to every member still in who has no check-in that day. `dareIds` holds everyone out on the earliest elimination day, as soon as it is known. Finishing comes in Task 2, so return `active` once the pact has started.
@@ -148,6 +148,7 @@ expect(state).toEqual({
 | tie for first out | `{a:'xxxx', b:'...x', c:'...x', d:'xxxx'}`, today 5 | `active`, dare b and c |
 | check-ins after going out or after the end | `{a:'xxxxx', b:'...xx'}`, today 6 | `finished`, day 3, a has 3 check-ins, b has 0 |
 | opened months later | `{a:'xxx', b:'...'}`, today 200 | identical to the result for today 4 |
+| full pact opened months later | `{a:X30, b:X30}`, today 200 | identical to the result for today 31 |
 
 - [ ] **Step 2: Run `pnpm test`.** Expected: the finished cases FAIL. "Day 30 is still open" and "tie for first out" may already pass.
 - [ ] **Step 3: Implement.** Stop the replay after the day that leaves one or zero members, or after day 30. That day becomes `day`. If anyone is still in, they win. If nobody is, the last group out wins, unless they were also the first group out. `doneToday` is `false` once finished.

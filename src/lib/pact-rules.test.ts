@@ -91,7 +91,94 @@ test('days count correctly across a new year', () => {
     startDate: '2026-12-30',
     today: '2027-01-02',
     memberIds: ['a', 'b'],
-    checkIns: [],
+    // One check-in each keeps both in, so the pact is still running on day 4.
+    checkIns: ['a', 'b'].map((memberId) => ({ memberId, day: '2026-12-31' })),
   })
   expect(state.day).toBe(4)
+})
+
+const X30 = 'x'.repeat(30)
+
+test('day 30 is still open until it ends', () => {
+  expect(pact({ a: X30, b: X30 }, 30)).toMatchObject({ status: 'active', day: 30, winnerIds: [] })
+})
+
+test('survivors win together and nobody owes the dare', () => {
+  expect(pact({ a: X30, b: X30 }, 31)).toMatchObject({
+    status: 'finished',
+    day: 30,
+    winnerIds: ['a', 'b'],
+    dareIds: [],
+  })
+})
+
+test('a third miss on day 30 still counts', () => {
+  const state = pact({ a: X30, b: X30, c: 'x'.repeat(27) + '...' }, 31)
+  expect(state).toMatchObject({
+    status: 'finished',
+    day: 30,
+    winnerIds: ['a', 'b'],
+    dareIds: ['c'],
+  })
+  expect(state.members[2].outOnDay).toBe(30)
+})
+
+test('the last one standing ends the pact early', () => {
+  expect(pact({ a: 'xxx', b: '...' }, 4)).toMatchObject({
+    status: 'finished',
+    day: 3,
+    winnerIds: ['a'],
+    dareIds: ['b'],
+  })
+})
+
+test('when nobody is left, the last ones out win', () => {
+  expect(pact({ a: 'x...', b: '...', c: 'x...' }, 5)).toMatchObject({
+    status: 'finished',
+    day: 4,
+    winnerIds: ['a', 'c'],
+    dareIds: ['b'],
+  })
+})
+
+test('when everyone goes out on the same day, all do the dare and nobody wins', () => {
+  expect(pact({ a: '...', b: '...' }, 4)).toMatchObject({
+    status: 'finished',
+    day: 3,
+    winnerIds: [],
+    dareIds: ['a', 'b'],
+  })
+})
+
+test('a tie for first out shares the dare', () => {
+  expect(pact({ a: 'xxxx', b: '...x', c: '...x', d: 'xxxx' }, 5)).toMatchObject({
+    status: 'active',
+    winnerIds: [],
+    dareIds: ['b', 'c'],
+  })
+})
+
+test('check-ins after going out or after the end do not count', () => {
+  const state = pact({ a: 'xxxxx', b: '...xx' }, 6)
+  expect(state).toMatchObject({ status: 'finished', day: 3 })
+  expect(state.members.map((m) => m.checkIns)).toEqual([3, 0])
+})
+
+test('a check-in today does not count once the pact has finished', () => {
+  const state = pact({ a: 'xxxx', b: '...' }, 4)
+  expect(state.members[0]).toMatchObject({ checkIns: 3, doneToday: false })
+})
+
+test('a pact that ended early looks the same months later', () => {
+  const rows = { a: 'xxx', b: '...' }
+  const months = pact(rows, 200)
+  expect(months.status).toBe('finished')
+  expect(months).toEqual(pact(rows, 4))
+})
+
+test('a full pact looks the same months later', () => {
+  const rows = { a: X30, b: X30 }
+  const months = pact(rows, 200)
+  expect(months.status).toBe('finished')
+  expect(months).toEqual(pact(rows, 31))
 })
