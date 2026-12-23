@@ -5,18 +5,16 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 ## Waiting for the real Brian
 
-These are more likely to delay the launch than the code. In the order to do them. Items 4, 5 and 7 need no setup, so they can be answered any time.
+These are more likely to delay the launch than the code. In the order to do them. Items 2, 3 and 5 need no setup, so they can be answered any time.
 
-1. **Supabase login:** run `npx supabase login`. Claude found no login on this Mac, and does not know of a project for this app yet.
-2. **Supabase project:** may Claude create a free one, and may the hook allow `supabase db push` to that project only? If friends will use the same project at launch, the hook closes again before the first real pact. If launch gets its own project, the migration must be applied there too.
-3. **Database:** look at the migration, let it be applied, and merge its pull request. The app cannot be merged before that.
-4. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
-5. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
-6. **Accounts and settings,** which only Brian should handle:
+1. **Database:** merge pull request 3 once Claude has applied its migration and reported the checks. The app cannot be merged before that.
+2. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
+3. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
+4. **Accounts and settings,** which only Brian should handle:
    - Google Cloud: create the sign-in client, and publish the consent screen. In "Testing", only listed people can sign in.
    - Supabase: add the Google client ID and secret, and allow the return address `/auth/callback` with a `?next=` part.
    - Vercel: create the project, and add the Supabase address and key.
-7. **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
+5. **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
 
 Not blocking anything:
 
@@ -43,3 +41,5 @@ Not blocking anything:
 | 2026-12-23 | App plan | Approved after nine changes. Endings ship as a second pull request | brian agent |
 | 2026-12-23 | Tab left open past midnight | The page refreshes when people come back to it. A late tap is refused with a short message | brian agent |
 | 2026-12-23 | Name on the invite | The database says who created the pact, so "Aung wants you in" is always true. Replaces the idea of using the first person on the list | Claude, agreed by brian agent |
+| 2026-12-23 | Supabase setup | A new free organization, and the project `lock-in-with-friends-dev` in Singapore. The hook allows `supabase db push` to that project only | Brian |
+| 2026-12-23 | Pull request 3's migration | Claude may apply it to that project | Brian |

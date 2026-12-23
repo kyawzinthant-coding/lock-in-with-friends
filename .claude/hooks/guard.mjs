@@ -153,6 +153,9 @@ function checkVercel(args) {
   return 'Vercel deploys only through its GitHub integration.'
 }
 
+// The development project. Brian allowed "supabase db push" to it on 2026-12-23.
+// Remove this before real people use that database.
+const DEV_PROJECT = 'ohocukocfuurqlomrybn'
 const LOCAL = /\b(localhost|127\.0\.0\.1)\b/
 
 function checkSupabase(args) {
@@ -162,6 +165,11 @@ function checkSupabase(args) {
   const safeAreas = ['help', 'init', 'inspect', 'issues', 'link', 'login', 'logs', 'services', 'start', 'status', 'stop', 'unlink', 'whoami']
   const safe = ['db advisors', 'db diff', 'db dump', 'db lint', 'db start', 'functions new', 'functions serve', 'gen types', 'migration list', 'migration new', 'orgs list', 'projects list']
   if (!area || safeAreas.includes(area) || safe.includes(`${area} ${action}`) || args.includes('--help')) return
+
+  // Only these exact words, so no other flag or project can slip in.
+  const [first, second, ...rest] = args
+  const pushOptions = [`--remote=${DEV_PROJECT}`, '--dry-run', '--yes']
+  if (first === 'db' && second === 'push' && rest.includes(pushOptions[0]) && rest.every((a) => pushOptions.includes(a))) return
 
   const url = args.find((a, i) => a.startsWith('--db-url=') || args[i - 1] === '--db-url')
   const remote = args.some((a) => /^--(remote|linked|project-ref)/.test(a)) || (url && !LOCAL.test(url))
