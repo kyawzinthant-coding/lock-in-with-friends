@@ -12,6 +12,10 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 - **Hook change for Supabase:** the hook still blocks changes to every hosted database. Allow `supabase db push` to the development project only.
 - **Accounts:** create the Vercel and Google Cloud projects.
 
+## For Brian to look at, nothing is blocked
+
+- **Deleting an account mid-pact** removes that person and their check-ins, which can change the result. In a two-person pact, the other person then sees "didn't start". If the person who owes the dare is deleted, the dare moves to the next one out. The alternative is to keep an unnamed "Someone" in their place.
+
 ## Decided
 
 | Date | Question | Decision | By |
@@ -22,3 +26,7 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 | 2026-12-23 | Database for development | A hosted Supabase project. No Docker | Brian |
 | 2026-12-23 | Look of the first three screens | Approved with six fixes. Brian should still look at the board and invite | brian agent |
 | 2026-12-23 | Invite start line | Date and days left, such as "Starts Jan 1, in 9 days" | brian agent |
+| 2026-12-23 | Database plan | Approved with six changes, for writing and testing the code only | brian agent |
+| 2026-12-23 | Database tests | Run in PGlite, a Postgres inside Node. The app itself uses only Supabase | brian agent |
+| 2026-12-23 | Text limits | Goal 60 characters, dare 80, nickname 24 | brian agent |
+| 2026-12-23 | Joining twice, creator leaving | Joining twice changes nothing. The creator can leave before the start | brian agent |
