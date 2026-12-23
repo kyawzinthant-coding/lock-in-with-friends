@@ -5,14 +5,21 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 ## Waiting for the real Brian
 
-- **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
-- **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
-- **GitHub permission, blocks every pull request:** run `gh auth refresh -h github.com -s workflow`. Without it, GitHub refuses pushes that contain `.github/workflows/ci.yml`.
-- **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
+These are more likely to delay the launch than the code. In the order to do them:
+
+1. **GitHub permission, blocks every pull request:** run `gh auth refresh -h github.com -s workflow`. Without it, GitHub refuses pushes that contain `.github/workflows/ci.yml`.
+2. **Supabase login:** run `npx supabase login`. Claude found no login on this Mac.
+3. **Hook change for Supabase:** the hook blocks changes to every hosted database. Allow `supabase db push` to this app's development project only?
+4. **Database:** look at the migration, let it be applied, and merge its pull request. The app cannot be merged before that.
+5. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
+6. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
+7. **Accounts:** create the Google Cloud and Vercel projects.
+8. **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
+
+Not blocking anything:
+
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
-- **Supabase login:** run `npx supabase login`. Claude found no login on this Mac.
-- **Hook change for Supabase:** the hook still blocks changes to every hosted database. Allow `supabase db push` to the development project only.
-- **Accounts:** create the Vercel and Google Cloud projects.
+- **The look:** see `design/screenshots/board-done-390.png` and `invite-390.png`.
 
 ## Decided
 
@@ -31,3 +38,5 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 | 2026-12-23 | Build order | Eliminated and Finished pages can follow within three days of the first start date. Images come last | brian agent |
 | 2026-12-23 | Finished pact seen by someone who is not a member | Same page with only "Start a pact" | Claude, small gap in the design |
 | 2026-12-23 | Full pact inside an in-app browser | Only "Already in? Open in your browser." and "Copy link" | Claude, small gap in the design |
+| 2026-12-23 | App plan | Nine changes, all made. Endings ship as a second pull request | brian agent |
+| 2026-12-23 | Tab left open past midnight | The page refreshes when people come back to it. A late tap is refused with a short message | brian agent |
