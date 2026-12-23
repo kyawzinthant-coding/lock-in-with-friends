@@ -12,10 +12,6 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 - **Hook change for Supabase:** the hook still blocks changes to every hosted database. Allow `supabase db push` to the development project only.
 - **Accounts:** create the Vercel and Google Cloud projects.
 
-## To fix before real keys exist
-
-- The hook lets a Grep call with a broad glob, such as `*`, search `.env` files. Found in the final review of the pact rules.
-
 ## Decided
 
 | Date | Question | Decision | By |

@@ -13,6 +13,19 @@ const SHELLS = new Set(['bash', 'sh', 'zsh', 'dash'])
 const isEnvFile = (word) =>
   /(^|[/=:@])\.env([.*?[].*)?$/.test(word) && !/\.env\.example$/.test(word)
 
+// Whether a search glob such as "*" or "*.{ts,local}" would include an .env file.
+function globHitsEnvFile(glob) {
+  if (isEnvFile(glob)) return true
+  const pattern = glob
+    .split('/')
+    .pop()
+    .replace(/[.+^$()|\\]/g, '\\$&')
+    .replace(/\*+/g, '.*')
+    .replace(/\?/g, '.')
+    .replace(/\{([^}]*)\}/g, (_, list) => `(${list.replaceAll(',', '|')})`)
+  return ['.env', '.env.local', '.env.production'].some((name) => new RegExp(`^${pattern}$`).test(name))
+}
+
 // Turns "a 'b c' && d > f" into [{ words: ['a', 'b c'], files: [] }, { words: ['d'], files: ['f'] }].
 function parse(input) {
   const text = input
@@ -132,14 +145,17 @@ function checkVercel(args) {
 const LOCAL = /\b(localhost|127\.0\.0\.1)\b/
 
 function checkSupabase(args) {
-  const name = positional(args, ['--workdir', '--project-ref', '--db-url', '--profile']).slice(0, 2).join(' ')
-  const remoteByDefault = ['db push', 'db pull', 'migration repair', 'config push', 'projects delete', 'branches delete', 'branches update', 'backups restore']
-  const readOnly = ['gen types', 'db dump', 'db diff', 'db lint', 'migration list']
+  // Only commands known to be safe pass, so a new command or flag is blocked until someone adds it.
+  const valued = ['--workdir', '--project-ref', '--db-url', '--profile', '-o', '--output', '--output-format', '--log-level', '--agent']
+  const [area, action] = positional(args, valued)
+  const safeAreas = ['init', 'inspect', 'issues', 'link', 'login', 'logs', 'services', 'start', 'status', 'stop', 'unlink', 'whoami']
+  const safe = ['db advisors', 'db diff', 'db dump', 'db lint', 'db start', 'gen types', 'migration list', 'migration new', 'orgs list', 'projects list']
+  if (!area || safeAreas.includes(area) || safe.includes(`${area} ${action}`) || args.includes('--help')) return
+
   const url = args.find((a, i) => a.startsWith('--db-url=') || args[i - 1] === '--db-url')
-  const remote = args.includes('--linked') || (url && !LOCAL.test(url))
-  if (readOnly.includes(name) || name.startsWith('inspect') || args.includes('--help')) return
-  if (remote || (remoteByDefault.includes(name) && !args.includes('--local') && !url))
-    return 'This can change the remote Supabase database. Brian runs these.'
+  const remote = args.some((a) => /^--(remote|linked|project-ref)/.test(a)) || (url && !LOCAL.test(url))
+  if (remote || !(url || args.includes('--local')))
+    return 'This can change a hosted Supabase project. Add --local if you mean a local one.'
 }
 
 function checkCommand({ words, files }) {
@@ -176,7 +192,7 @@ function checkBash(command) {
 
 function check({ tool_name: tool, tool_input: input }) {
   if (tool === 'Bash') return checkBash(input.command)
-  if ([input.file_path, input.path, input.glob].some((p) => p && isEnvFile(p)))
+  if ([input.file_path, input.path].some((p) => p && isEnvFile(p)) || (input.glob && globHitsEnvFile(input.glob)))
     return 'Do not read or edit .env files. Use .env.example.'
 }
 

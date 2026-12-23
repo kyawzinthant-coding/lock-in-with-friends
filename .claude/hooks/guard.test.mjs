@@ -74,6 +74,17 @@ const blocked = {
     'pnpm supabase db push',
     'npx supabase@latest db push --include-all',
     'supabase db reset --linked',
+    'supabase db reset --remote',
+    'supabase --yes db reset --remote --local',
+    'supabase db reset',
+    'supabase migration up --remote',
+    'supabase migrations down --remote',
+    'supabase db query --remote "drop table pacts"',
+    'supabase db query --project-ref abc "drop table pacts"',
+    'supabase projects delete abc',
+    'supabase projects api-keys --project-ref abc',
+    'supabase config push',
+    'supabase some-new-command',
     'supabase migration up --linked',
     'supabase db reset --db-url postgres://u:p@db.abc.supabase.co/postgres',
     'supabase migration repair 2026 --status applied',
@@ -117,8 +128,13 @@ const allowed = [
   'vercel ls --prod',
   'vercel inspect abc',
   'supabase start',
-  'supabase db reset',
+  'supabase db reset --local',
+  'supabase db reset --db-url postgres://postgres:postgres@127.0.0.1:54322/postgres',
   'supabase db push --local',
+  'supabase login',
+  'supabase projects list',
+  'supabase migration list --remote',
+  'npx supabase@latest --output-format json projects list',
   'supabase db diff --linked',
   'supabase gen types typescript --linked > types.ts',
   'supabase migration new pacts',
@@ -148,13 +164,16 @@ test('blocks file tools on .env files', () => {
   assert.equal(file('Edit', { file_path: '/app/.env.local' }).status, 2)
   assert.equal(file('Write', { file_path: '/app/.env.local' }).status, 2)
   assert.equal(file('Grep', { pattern: 'KEY', path: '/app/.env' }).status, 2)
-  assert.equal(file('Grep', { pattern: 'KEY', glob: '.env*' }).status, 2)
+  for (const glob of ['.env*', '*', '**/*', '.*', '**/.e*', '*.local', '*.{ts,local}', '**'])
+    assert.equal(file('Grep', { pattern: 'KEY', glob }).status, 2, glob)
 })
 
 test('allows file tools on other files', () => {
   assert.equal(file('Read', { file_path: '/app/.env.example' }).status, 0)
   assert.equal(file('Read', { file_path: '/app/src/env.ts' }).status, 0)
   assert.equal(file('Grep', { pattern: '.env' }).status, 0)
+  for (const glob of ['*.ts', '**/*.{ts,tsx}', 'src/**/*.test.ts', '.env.example', '*.md'])
+    assert.equal(file('Grep', { pattern: 'KEY', glob }).status, 0, glob)
 })
 
 test('blocks when the hook itself fails', () => {
