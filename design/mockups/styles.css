@@ -1,0 +1,890 @@
+/* Shared by every mockup. Reference only, not production code. */
+
+:root {
+  --yellow: #ffd23f;
+  --ink: #171717;
+  --white: #ffffff;
+  --gray: #f4f4f1;
+  --green: #147a4b; /* only for "done" */
+  --red: #d92d20; /* only for misses and "out" */
+  --muted: #5c5c57; /* quieter text on white */
+  --line: #deded8; /* row dividers */
+  --empty: #85857e; /* outline of a miss that has not happened */
+
+  --display: "Bricolage Grotesque", "Arial Narrow", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
+  --text: "Instrument Sans", "Noto Sans Thai", "Noto Sans Myanmar", system-ui, sans-serif;
+
+  --wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 88' preserveAspectRatio='none'%3E%3Cmask id='m'%3E%3Crect width='168' height='88' fill='%23fff'/%3E%3Cg fill='%23000'%3E%3Cellipse cx='80' cy='57' rx='1.5' ry='1.3'/%3E%3Cellipse cx='6' cy='34' rx='1.6' ry='0.8'/%3E%3Cellipse cx='114' cy='52' rx='2.1' ry='1.2'/%3E%3Cellipse cx='27' cy='39' rx='1.4' ry='0.7'/%3E%3Cellipse cx='13' cy='70' rx='1.1' ry='0.6'/%3E%3Cellipse cx='58' cy='36' rx='1.5' ry='1.5'/%3E%3Cellipse cx='14' cy='78' rx='1.2' ry='1.1'/%3E%3Cellipse cx='162' cy='81' rx='1.0' ry='0.6'/%3E%3Cellipse cx='26' cy='29' rx='1.5' ry='1.2'/%3E%3Cellipse cx='115' cy='7' rx='1.4' ry='0.7'/%3E%3Cellipse cx='68' cy='37' rx='1.9' ry='1.2'/%3E%3Cellipse cx='66' cy='6' rx='3.0' ry='1.4'/%3E%3Cellipse cx='160' cy='57' rx='1.3' ry='0.9'/%3E%3Cellipse cx='114' cy='58' rx='0.8' ry='0.6'/%3E%3Cellipse cx='62' cy='45' rx='2.4' ry='1.5'/%3E%3Cellipse cx='9' cy='70' rx='1.6' ry='1.0'/%3E%3Cellipse cx='40' cy='38' rx='1.9' ry='1.0'/%3E%3Cellipse cx='20' cy='48' rx='1.3' ry='0.7'/%3E%3Cellipse cx='10' cy='26' rx='1.6' ry='0.9'/%3E%3Cellipse cx='12' cy='41' rx='1.0' ry='0.8'/%3E%3Cellipse cx='80' cy='82' rx='2.3' ry='1.1'/%3E%3Cellipse cx='31' cy='79' rx='1.1' ry='0.9'/%3E%3Cellipse cx='124' cy='78' rx='0.7' ry='0.5'/%3E%3Cellipse cx='127' cy='31' rx='0.8' ry='0.8'/%3E%3Cellipse cx='10' cy='54' rx='3.7' ry='1.7'/%3E%3Cellipse cx='85' cy='5' rx='1.7' ry='0.9'/%3E%3Cellipse cx='137' cy='55' rx='1.3' ry='0.8'/%3E%3Cellipse cx='80' cy='54' rx='1.7' ry='0.8'/%3E%3Cellipse cx='147' cy='16' rx='1.7' ry='0.8'/%3E%3Cellipse cx='49' cy='80' rx='2.1' ry='1.1'/%3E%3Cellipse cx='117' cy='21' rx='1.1' ry='0.8'/%3E%3Cellipse cx='113' cy='60' rx='1.4' ry='0.7'/%3E%3Cellipse cx='71' cy='23' rx='2.2' ry='1.0'/%3E%3Cellipse cx='94' cy='54' rx='3.5' ry='1.6'/%3E%3C/g%3E%3C/mask%3E%3Crect width='168' height='88' mask='url%28%23m%29'/%3E%3C/svg%3E");
+
+  --side: 20px;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--text);
+}
+
+ul {
+  list-style: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Column: full width on a phone, 480px and centered on a larger screen. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--white);
+}
+
+/* ---------- Yellow header ---------- */
+
+.head {
+  padding: calc(12px + env(safe-area-inset-top)) var(--side) 20px;
+  background: var(--yellow);
+}
+
+.app-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goal {
+  margin-top: 4px;
+  font: 800 2.5rem/1 var(--display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Thai and Burmese goals: marks above and below the letters need room. */
+.goal.is-tall {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* The day: "Day" and "of 30" are small, the number is the biggest thing here. */
+.day {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  margin-top: 12px;
+  font: 800 1.5rem/1 var(--display);
+}
+
+.day-label {
+  grid-column: 1 / -1;
+}
+
+.day-number {
+  /* The digits are 0.7em tall, so a 0.74 line leaves no dead space around them. */
+  font-size: clamp(10rem, 52vw, 13rem);
+  font-stretch: 75%;
+  line-height: 0.74;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+
+.day-total {
+  align-self: end;
+  padding-bottom: 2px;
+}
+
+/* ---------- Today's stamp ---------- */
+
+.slot,
+.stamp {
+  position: absolute;
+  top: 26px;
+  right: 0;
+  height: 80px;
+  display: grid;
+  place-content: center;
+  border-radius: var(--radius);
+  text-align: center;
+  transform: rotate(-7deg);
+}
+
+.slot {
+  width: clamp(108px, 34vw, 156px);
+  border: 2px dashed var(--ink);
+  font: 700 1.125rem/1.15 var(--display);
+}
+
+.stamp {
+  width: clamp(148px, 47vw, 204px);
+  height: clamp(82px, 26vw, 108px);
+  background: var(--green);
+  color: var(--white);
+  font: 800 clamp(3rem, 16vw, 4.5rem)/1 var(--display);
+  font-stretch: 88%;
+  /* Specks where the ink did not take. */
+  -webkit-mask: var(--wear) center / 100% 100%;
+  mask: var(--wear) center / 100% 100%;
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--white);
+  border-radius: 9px;
+}
+
+/* Only right after a check-in is saved. On later visits the stamp is just there. */
+.stamp.is-landing {
+  animation: stamp 300ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+/* White stamps: "Out" in red, "You're in" in ink. */
+.stamp.is-out,
+.stamp.is-in {
+  background: var(--white);
+}
+
+.stamp.is-out {
+  color: var(--red);
+}
+
+.stamp.is-in {
+  color: var(--ink);
+  font-size: clamp(2rem, 10.5vw, 2.75rem);
+}
+
+.stamp.is-out::before,
+.stamp.is-in::before {
+  border-color: currentColor;
+}
+
+/* Lands at 180ms, then settles. Nothing runs past 380ms. */
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(9deg) scale(2.1);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(0.93);
+  }
+  100% {
+    transform: rotate(-7deg) scale(1);
+  }
+}
+
+/* The number takes the hit. */
+.is-hit {
+  animation: hit 200ms 180ms ease-out;
+}
+
+@keyframes hit {
+  30% {
+    transform: translate(-3px, 4px) rotate(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp.is-landing,
+  .is-hit {
+    animation: none;
+  }
+}
+
+/* ---------- Board ---------- */
+
+.board {
+  padding: 12px var(--side) 0;
+}
+
+.board-heads,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 16px;
+}
+
+.board-heads {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.board-heads :last-child {
+  width: 76px;
+}
+
+.row {
+  align-items: center;
+  min-height: 64px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.name {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.you {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.status svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.status.is-won {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.status.is-done {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.row-note {
+  grid-column: 1 / -1;
+}
+
+.warning {
+  color: var(--red);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.count {
+  min-width: 44px;
+  font: 800 2.5rem/1 var(--display);
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.misses {
+  display: flex;
+  gap: 5px;
+}
+
+.misses svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--empty);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.misses .hit {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+.row.is-out {
+  padding-bottom: 12px;
+}
+
+.row.is-out .name,
+.row.is-out .count {
+  color: var(--muted);
+}
+
+.tag-out {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 8px;
+  border: 2px solid var(--red);
+  border-radius: 6px;
+  color: var(--red);
+  font: 800 1rem/1.1 var(--display);
+  transform: rotate(-3deg);
+}
+
+/* ---------- The dare ---------- */
+
+.dare {
+  padding: 16px var(--side) 20px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.dare b {
+  display: block;
+  margin-top: 2px;
+  color: var(--yellow);
+  font: 800 2rem/1.05 var(--display);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* ---------- Bottom bar ---------- */
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px var(--side) calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--white);
+  font: 700 1.125rem/1.2 var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button:active {
+  background: #3a3a38;
+}
+
+.button.is-second {
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.button.is-second:active {
+  background: var(--gray);
+}
+
+.button.is-done {
+  background: var(--gray);
+  color: var(--green);
+  cursor: default;
+}
+
+.button svg {
+  width: 22px;
+  height: 22px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Google's light button, 40px spec scaled evenly to 56px (x1.4). */
+.google {
+  gap: 14px;
+  padding: 0 17px;
+  border: 1px solid #747775;
+  background: #ffffff;
+  color: #1f1f1f;
+  font: 500 1.225rem/1.75rem "Google Sans", Roboto, Arial, sans-serif;
+}
+
+.google:active {
+  background: #f2f2f2;
+}
+
+.google img {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- Invite ---------- */
+
+.invite-from {
+  margin-top: 16px;
+  font: 700 1.625rem/1.1 var(--display);
+}
+
+/* Goals that do not fit .is-huge (see DESIGN.md). */
+.goal.is-big {
+  margin-top: 8px;
+  font-size: clamp(2.5rem, 12.5vw, 3.5rem);
+}
+
+/* One or two short words in Latin letters, like "No sugar". */
+.goal.is-huge {
+  margin-top: 8px;
+  font-size: clamp(6rem, min(43vw, 19svh), 12.5rem);
+  font-stretch: 75%;
+  line-height: 0.75;
+  letter-spacing: -0.01em;
+}
+
+.starts {
+  margin-top: 24px;
+  font: 800 1.5rem/1.1 var(--display);
+}
+
+/* A short line in the header: the rule on the invite, the pitch on Home. */
+.rule {
+  margin-top: 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.joined {
+  padding: 16px var(--side) 20px;
+}
+
+.joined h2 {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.joined li {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Bottom bar text and quiet links ---------- */
+
+.bar-title {
+  font: 800 1.25rem/1.15 var(--display);
+}
+
+.bar-note {
+  display: flex;
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.bar-note svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.google.is-second {
+  gap: 12px;
+  border: 1px solid #747775;
+  color: #1f1f1f;
+  font-size: 1.05rem;
+}
+
+.google.is-second img {
+  width: 24px;
+  height: 24px;
+}
+
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 400 0.9375rem/1.3 var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.quiet-row {
+  display: flex;
+  gap: 24px;
+  padding: 4px var(--side);
+}
+
+/* Privacy and Sign out sit just above the bottom bar. */
+.quiet-row.is-low {
+  margin-top: auto;
+}
+
+.quiet-row.is-low + .actions {
+  margin-top: 0;
+}
+
+/* ---------- Text blocks ---------- */
+
+.message {
+  padding: 20px var(--side) 24px;
+}
+
+.message h2 {
+  font: 800 1.75rem/1.1 var(--display);
+  text-wrap: balance;
+}
+
+.message p {
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.prose {
+  padding: 4px var(--side) 24px;
+}
+
+.prose h2 {
+  margin-top: 24px;
+  font: 800 1.375rem/1.2 var(--display);
+}
+
+.prose p {
+  margin-top: 8px;
+}
+
+.prose li {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Fields ---------- */
+
+.fields {
+  display: grid;
+  gap: 24px;
+  padding: 20px var(--side) 16px;
+}
+
+.field label {
+  display: block;
+  text-wrap: balance;
+  font: 800 1.25rem/1.2 var(--display);
+}
+
+.hint {
+  margin-top: 2px;
+  text-wrap: balance;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 2px solid var(--empty);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: 500 1.125rem/1.3 var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input:focus-visible {
+  border-color: var(--ink);
+  outline-offset: 0;
+}
+
+/* Errors are marked like a highlighter. Red stays reserved for misses. */
+.field.has-error input {
+  border-color: var(--ink);
+  background: var(--yellow);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.error svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* The nickname on the join screen: one big name, not a form row. */
+.field.is-name input {
+  height: 80px;
+  margin-top: 12px;
+  border: 3px solid var(--ink);
+  font: 800 2.5rem/1.3 var(--display);
+}
+
+.field.is-name .hint {
+  margin-top: 12px;
+}
+
+/* ---------- Home ---------- */
+
+.big-name {
+  margin-top: 16px;
+  font: 800 clamp(3.5rem, 18.5vw, 5.5rem)/0.86 var(--display);
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+}
+
+.sample {
+  padding: 16px var(--side) 0;
+  font: 800 1.25rem/1.2 var(--display);
+}
+
+.pact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 80px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.pact:active {
+  background: var(--gray);
+}
+
+.pact .name {
+  font: 800 1.5rem/1.15 var(--display);
+}
+
+.pact .status {
+  margin-top: 2px;
+}
+
+.pact .is-out {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.pact .count {
+  color: var(--ink);
+}
+
+.pact-day {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+/* ---------- Finished ---------- */
+
+.result {
+  margin-top: 16px;
+  font: 800 clamp(3.25rem, 16.5vw, 5rem)/0.9 var(--display);
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* ---------- Loading ---------- */
+
+.blank {
+  display: block;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--gray);
+}
+
+.head .blank {
+  background: #e9bd2f;
+}
+
+.button.is-saving {
+  background: var(--muted);
+  cursor: default;
+}
+
+/* ---------- messages.html only: several states on one page ---------- */
+
+.states .screen {
+  min-height: 0;
+}
+
+.state-label {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px var(--side) 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+body.states {
+  background: var(--gray);
+}
+
+/* ---------- Share cards, 1080 x 1920 ---------- */
+
+/* Stories cover about 250px at the top and 300px at the bottom, so no text goes there. */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.card-head {
+  padding: 250px 80px 56px;
+  background: var(--yellow);
+}
+
+.card-app {
+  font: 600 40px/1.2 var(--text);
+}
+
+.card-goal {
+  margin-top: 16px;
+  font: 800 220px/0.88 var(--display);
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+}
+
+.card-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 80px;
+}
+
+.card-name {
+  font: 800 190px/0.95 var(--display);
+  font-stretch: 75%;
+}
+
+.card-line {
+  margin-top: 20px;
+  color: var(--red);
+  font: 800 76px/1.1 var(--display);
+}
+
+.card .misses {
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.card .misses svg {
+  width: 285px;
+  height: 285px;
+}
+
+.card-dare {
+  padding: 56px 80px 300px;
+  background: var(--ink);
+  color: var(--white);
+  font: 600 48px/1.3 var(--text);
+}
+
+.card-dare b {
+  display: block;
+  margin-top: 8px;
+  color: var(--yellow);
+  font: 800 104px/1 var(--display);
+  text-wrap: balance;
+}
+
+.card .row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 48px;
+  min-height: 168px;
+  padding: 0;
+  border-top-width: 3px;
+}
+
+.card .row:first-child {
+  border-top: 0;
+}
+
+.card .row .name {
+  font: 800 112px/1.1 var(--display);
+  font-stretch: 75%;
+}
+
+.card .row .count {
+  font-size: 112px;
+}
+
+.card .row .misses {
+  gap: 14px;
+  margin-top: 0;
+}
+
+.card .row .misses svg {
+  width: 60px;
+  height: 60px;
+}
+
+.card-result {
+  margin-bottom: 24px;
+  font: 800 150px/0.95 var(--display);
+  font-stretch: 75%;
+}
+
+@media (min-width: 520px) {
+  body {
+    background: var(--gray);
+  }
+
+  /* Keep the stamp close to the number on the wider column. */
+  .stamp {
+    right: 36px;
+  }
+}

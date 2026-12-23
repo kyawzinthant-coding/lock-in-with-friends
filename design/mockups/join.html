@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFD23F">
+  <meta name="robots" content="noindex">
+  <title>Join No sugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <h1 class="goal">No sugar</h1>
+    <p class="starts">Starts Jan 1, in 9 days</p>
+  </header>
+
+  <form class="fields" id="join" action="waiting.html">
+    <div class="field is-name">
+      <label for="nickname">What do your friends call you?</label>
+      <input id="nickname" name="nickname" value="May" autocomplete="nickname" autocapitalize="words" enterkeyhint="go" required>
+      <p class="hint">Friends see this name. They never see your email or photo.</p>
+    </div>
+  </form>
+
+  <section class="joined">
+    <h2>Joined</h2>
+    <ul>
+      <li class="name">Aung</li>
+      <li class="name">Su</li>
+    </ul>
+  </section>
+
+  <div class="actions">
+    <button class="button" form="join">I’m in</button>
+  </div>
+</main>
+</body>
+</html>

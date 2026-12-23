@@ -5,9 +5,9 @@ description: Put finished work on a branch, open a pull request, get the final r
 
 # Ship a pull request
 
-1. **Branch.** Never work on `main`. `git switch -c <type>/<short-name>`, for example `feat/pact-rules`.
+1. **Branch.** Never work on `main`. `git switch -c <type>/<short-name>`, for example `feat/pact-rules`. If the branch grew from one that was just squash merged, merge `origin/main` into it as a command of its own, and stop to resolve conflicts before running anything else.
 2. **Commit.** Small commits with a message that says what changed and why. Look at `git status` first, and never add an `.env` file.
-3. **Check.** Run every check CI runs, in the same order as `.github/workflows/ci.yml`. If you changed the hook or the merge script, run their tests too. Fix failures before pushing.
+3. **Check.** Run every check CI runs, in the same order as `.github/workflows/ci.yml`. If you changed the hook or the merge script, run their tests too. Fix failures before pushing. Also run `git grep -nE '^(<<<<<<<|>>>>>>>)'`, which must find nothing, because CI does not notice conflict markers in text files.
 4. **Push.** `git push -u origin <branch>`. Always name the branch.
 5. **Open the pull request** with `gh pr create --base main`. Include a summary, the checks you ran with real results, and anything the reader should know.
 6. **Wait for CI.** `gh pr checks <number> --watch`. If it fails, fix the cause and push again.
