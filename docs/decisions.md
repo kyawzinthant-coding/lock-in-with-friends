@@ -5,6 +5,7 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 ## Waiting for the real Brian
 
+- **GitHub permission, blocks every pull request:** run `gh auth refresh -h github.com -s workflow`. Without it, GitHub refuses pushes that contain `.github/workflows/ci.yml`.
 - **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **Accounts:** create the Supabase, Vercel and Google Cloud projects.
