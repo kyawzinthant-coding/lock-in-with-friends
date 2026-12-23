@@ -1,13 +1,18 @@
 import { expect, test } from 'vitest'
 import { goalSize, needsTallLines } from './goal-size'
 
-test.each(['No sugar', 'Read', 'Sleep early', 'abcdef ghijkl', ' No  sugar ', 'Café', 'Cafe\u0301 creme\u0301'])(
+test.each(['No sugar', 'Read', 'Sleep early', 'Swim', 'Warm up', 'No www', 'Til fifty', ' No  sugar ', 'Café', 'Cafe\u0301'])(
   'huge: %s',
   (goal) => expect(goalSize(goal)).toBe('huge'),
 )
 
 test.each([
-  'No smoking', // 7 letters
+  'No smoking',
+  'Mommy', // "m" is wide
+  'Runner',
+  'HAPPY', // capitals are wider
+  'Ngừng', // two marks on one letter would touch the line above
+  'Kein Öl', // so would a mark on a capital
   'Up by six', // 3 words
   'Run 5k', // not only letters
   'No-sugar',

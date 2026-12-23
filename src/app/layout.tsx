@@ -20,7 +20,13 @@ const myanmar = Noto_Sans_Myanmar({ preload: false, variable: '--font-myanmar' }
 
 const fonts = [bricolage, instrument, thai, myanmar].map((font) => font.variable).join(' ')
 
-export const metadata: Metadata = { title: 'Lock in with friends' }
+// Vercel sets this to our real domain. Link previews need complete addresses.
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL
+
+export const metadata: Metadata = {
+  metadataBase: new URL(domain ? `https://${domain}` : 'http://localhost:3000'),
+  title: 'Lock in with friends',
+}
 
 export const viewport: Viewport = {
   themeColor: '#ffd23f',

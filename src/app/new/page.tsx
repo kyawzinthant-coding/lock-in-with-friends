@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { BottomBar } from '../../components/bottom-bar'
-import { SignedOut, SignInFailed } from '../../components/error-note'
 import { GoogleButton } from '../../components/google-button'
 import { Header } from '../../components/header'
 import { OpenInBrowser } from '../../components/open-in-browser'
 import { Screen } from '../../components/screen'
+import { SignInNote } from '../../components/sign-in-note'
 import { createPath, type CreateFields } from '../../lib/create-path'
 import { isInAppBrowser } from '../../lib/in-app-browser'
 import { formatDay } from '../../lib/pact-view'
@@ -21,18 +21,16 @@ export default async function CreatePage({ searchParams }: PageProps<'/new'>) {
   const { goal, dare, start, nickname, signin } = await searchParams
   const typed: CreateFields = { goal: one(goal), dare: one(dare), start: one(start), nickname: one(nickname) }
   const user = await getUser()
+  // The form sends people here with "expired" when Supabase refused their sign-in. It can still look fine to
+  // us, also after a cancelled try with Google ("failed"), so the form would only be refused again.
+  const mustSignIn = !user || signin === 'expired' || signin === 'failed'
 
   return (
     <Screen>
       <Header title="Start a pact">
         <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">30 days. Miss 3 and you’re out.</p>
       </Header>
-      {/* "expired" comes from the form. Supabase refused the sign-in, even if it still looks fine here. */}
-      {user && signin !== 'expired' ? (
-        <Form typed={typed} firstName={user.firstName} />
-      ) : (
-        <SignInBar path={createPath(typed)} signin={one(signin)} />
-      )}
+      {mustSignIn ? <SignInBar path={createPath(typed)} /> : <Form typed={typed} firstName={user.firstName} />}
     </Screen>
   )
 }
@@ -48,7 +46,7 @@ function Form({ typed, firstName }: { typed: CreateFields; firstName: string }) 
   )
 }
 
-async function SignInBar({ path, signin }: { path: string; signin?: string }) {
+async function SignInBar({ path }: { path: string }) {
   const inApp = isInAppBrowser((await headers()).get('user-agent') ?? '')
   return (
     <BottomBar>
@@ -56,8 +54,7 @@ async function SignInBar({ path, signin }: { path: string; signin?: string }) {
         <OpenInBrowser title="Open in your browser to start" path={path} />
       ) : (
         <>
-          {signin === 'failed' && <SignInFailed />}
-          {signin === 'expired' && <SignedOut />}
+          <SignInNote />
           <form action={signIn.bind(null, path)}>
             <GoogleButton>Continue with Google</GoogleButton>
           </form>

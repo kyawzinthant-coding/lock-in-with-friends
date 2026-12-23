@@ -44,7 +44,7 @@ Both fall back to Noto Sans Thai and Noto Sans Myanmar.
 
 Choosing the invite goal size:
 
-- **Huge:** one or two words in Latin letters, 6 letters or fewer each. "No sugar" fits.
+- **Huge:** one or two short words in Latin letters, if each fits on one line of a 320px phone. That is about 5 letters, fewer with "m" or "w". "No sugar" fits. "Runner" and "Mommy" do not. `src/lib/goal-size.ts` has the measured widths.
 - **Big:** everything else.
 - Goals in Thai or Burmese never use huge, and need 1.5 line height on every screen.
 

@@ -4,18 +4,19 @@ import { createHash, generateKeyPairSync, randomUUID, sign } from 'node:crypto'
 import { once } from 'node:events'
 import { createServer, type IncomingMessage } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { createTestDb } from '../src/db/test-db'
+import { createTestDb, type TestDb } from '../src/db/test-db'
 
 export const KEY = 'sb_publishable_test'
 
 const person = (n: number, name: string) => ({
-  id: `00000000-0000-4000-8000-00000000000${n}`,
+  id: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`,
   name,
   email: `person${n}@example.com`,
   photo: `https://photos.example.com/${n}`,
 })
 export const people = { aung: person(1, 'Aung Kyaw'), may: person(2, 'May Thu') }
 type Person = (typeof people)['aung']
+export const crowd = Array.from({ length: 19 }, (_, i) => person(i + 3, `Friend ${i + 3}`)) // to fill a pact
 
 type Reply = { status: number; body?: unknown; location?: string }
 type Row = { result: unknown }
@@ -26,8 +27,15 @@ const authError = (code: string): Reply => ({ status: 400, body: { error_code: c
 
 export type FakeSupabase = Awaited<ReturnType<typeof startFakeSupabase>>
 
-export async function startFakeSupabase(port: number) {
-  const db = await createTestDb(Object.values(people).map(({ id }) => id))
+/** Starting Postgres takes most of a second, so the tests share one. startFakeSupabase empties it. */
+export const createDb = () => createTestDb([...Object.values(people), ...crowd].map(({ id }) => id))
+
+export async function startFakeSupabase(port: number, db: TestDb) {
+  // Undo everything a test can change: the current person, the pacts and the day.
+  await db.call('reset role')
+  await db.call('truncate public.pacts cascade')
+  await db.call('create or replace function private.today() returns date language sql as $$ select private.bangkok_day(now()) $$')
+
   const { publicKey, privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' })
   const kid = randomUUID() // the app remembers keys by this name, so each fake needs its own
 

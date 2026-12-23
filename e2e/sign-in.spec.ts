@@ -13,6 +13,8 @@ test.beforeEach(async ({ supabase }) => {
 
 const goal = (page: Page) => page.getByRole('heading', { name: 'No sugar' })
 const googleButton = (page: Page) => page.getByRole('button', { name: 'Continue with Google' })
+// Only someone who is signed in sees this box, with the first word of their Google name in it.
+const nickname = (page: Page) => page.getByLabel('What do your friends call you?')
 const didNotLoad = (page: Page) => page.getByRole('heading', { name: 'That didn’t load' })
 
 async function signIn(page: Page, supabase: FakeSupabase, person: typeof aung | null) {
@@ -24,14 +26,17 @@ async function signIn(page: Page, supabase: FakeSupabase, person: typeof aung | 
 test('open a pact signed out, sign in, land back on it, sign out', async ({ page, supabase }) => {
   await page.goto(pact)
   await expect(goal(page)).toBeVisible()
-  await expect(page.getByText('Ko Aung')).toBeVisible()
+  await expect(page.getByRole('listitem')).toHaveText('Ko Aung')
 
   await signIn(page, supabase, may)
-  await expect(page.getByText('Signed in as May', { exact: true })).toBeVisible()
+  await expect(nickname(page)).toHaveValue('May')
   await expect(goal(page)).toBeVisible()
   expect(new URL(page.url()).pathname + new URL(page.url()).search).toBe(pact)
 
+  await page.goto('/')
   await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
+  await page.goto(pact)
   await expect(googleButton(page)).toBeVisible()
   await page.reload()
   await expect(googleButton(page)).toBeVisible()
@@ -39,17 +44,27 @@ test('open a pact signed out, sign in, land back on it, sign out', async ({ page
 
 test('a pact knows which member you are', async ({ page, supabase }) => {
   await signIn(page, supabase, aung)
-  await expect(page.getByText('Ko Aung (you)')).toBeVisible()
+  await expect(page.getByRole('listitem')).toHaveText('Ko Aung You')
+  await expect(page.getByText('You’re in')).toBeVisible()
 })
 
 test('the page never has an ID, email or photo, and scripts cannot read the session', async ({ page, supabase }) => {
-  await signIn(page, supabase, aung)
-  await expect(page.getByText('Signed in as Aung', { exact: true })).toBeVisible()
+  const secrets = [aung, may].flatMap(({ id, email, photo }) => [id, email, photo]).concat('Kyaw', 'Thu')
+  async function expectNoSecrets(proofOfSignIn: string) {
+    const html = await (await page.request.get(pact)).text()
+    expect(html).toContain(proofOfSignIn)
+    for (const secret of secrets) expect(html).not.toContain(secret)
+    expect(await page.evaluate(() => document.cookie)).toBe('')
+  }
 
-  const html = await (await page.request.get(pact)).text()
-  expect(html).toContain('Signed in as')
-  for (const secret of [aung.id, aung.email, aung.photo, 'Kyaw']) expect(html).not.toContain(secret)
-  expect(await page.evaluate(() => document.cookie)).toBe('')
+  await signIn(page, supabase, may)
+  await expect(nickname(page)).toHaveValue('May')
+  await expectNoSecrets('value="May"')
+
+  await page.context().clearCookies()
+  await signIn(page, supabase, aung)
+  await expect(page.getByText('You’re in')).toBeVisible()
+  await expectNoSecrets('You’re in')
 })
 
 test('a cancelled sign-in comes back with a message, and the next try works', async ({ page, supabase }) => {
@@ -60,7 +75,7 @@ test('a cancelled sign-in comes back with a message, and the next try works', as
 
   supabase.google = may
   await googleButton(page).click()
-  await expect(page.getByText('Signed in as May', { exact: true })).toBeVisible()
+  await expect(nickname(page)).toHaveValue('May')
   await expect(page.getByText('Sign-in didn’t work')).toBeHidden()
 })
 
@@ -75,9 +90,9 @@ test('the return address cannot lead to another site', async ({ request, baseURL
 test('people stay signed in when their access token expires', async ({ page, supabase }) => {
   supabase.signInSeconds = -1 // already expired, so the next page must refresh it
   await signIn(page, supabase, may)
-  await expect(page.getByText('Signed in as May', { exact: true })).toBeVisible()
+  await expect(nickname(page)).toHaveValue('May')
   await page.reload()
-  await expect(page.getByText('Signed in as May', { exact: true })).toBeVisible()
+  await expect(nickname(page)).toHaveValue('May')
 })
 
 test('Supabase is down: "That didn’t load", then "Try again" works', async ({ page, supabase }) => {
@@ -101,7 +116,7 @@ test('Supabase goes down when a sign-in needs a refresh: the person is still sig
 
   supabase.failing = null
   await page.getByRole('button', { name: 'Try again' }).click()
-  await expect(page.getByText('Signed in as May', { exact: true })).toBeVisible()
+  await expect(nickname(page)).toHaveValue('May')
 })
 
 test('a wrong link says "No pact here"', async ({ page }) => {

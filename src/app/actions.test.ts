@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import { createServer, type AddressInfo } from 'node:net'
 import { refresh } from 'next/cache'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
-import { KEY, people, startFakeSupabase, type FakeSupabase } from '../../e2e/fake-supabase'
+import { createDb, KEY, people, startFakeSupabase, type FakeSupabase } from '../../e2e/fake-supabase'
 import { getMyPacts, getPact, getUser } from '../lib/pacts'
 import { checkIn, createPact, joinPact, leavePact } from './actions'
 import { signOut } from './auth/actions'
@@ -29,7 +29,7 @@ let supabase: FakeSupabase
 const log = vi.spyOn(console, 'error')
 
 beforeAll(async () => {
-  supabase = await startFakeSupabase(0)
+  supabase = await startFakeSupabase(0, await createDb())
   vi.stubEnv('SUPABASE_URL', `http://localhost:${supabase.port}`)
   vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', KEY)
 }, 30_000)

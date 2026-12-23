@@ -25,12 +25,16 @@ export function Field({ name, label, hint, error, ...props }: Props) {
           error ? 'border-ink bg-yellow' : 'border-empty bg-white'
         }`}
       />
-      {error && (
-        <p id={errorId} className="mt-2 flex items-center gap-1.5 text-status font-semibold">
-          <AlertIcon size={18} />
-          {error}
-        </p>
-      )}
+      {error && <FieldError id={errorId}>{error}</FieldError>}
     </div>
+  )
+}
+
+export function FieldError({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <p id={id} className="mt-2 flex items-center gap-1.5 text-status font-semibold">
+      <AlertIcon size={18} />
+      {children}
+    </p>
   )
 }

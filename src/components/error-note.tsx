@@ -10,11 +10,11 @@ export function ErrorNote({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** For a page that opened because the sign-in ran out while someone was typing. */
-export function SignedOut() {
-  return <ErrorNote>You were signed out. Sign in and your pact will still be here.</ErrorNote>
-}
-
-export function SignInFailed() {
-  return <ErrorNote>Sign-in didn’t work. Try again.</ErrorNote>
+/** For a save that is safe to try again. */
+export function NotSaved() {
+  return (
+    <ErrorNote>
+      <b>That didn’t save.</b> Check your connection and try again.
+    </ErrorNote>
+  )
 }

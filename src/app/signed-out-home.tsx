@@ -3,11 +3,11 @@ import { Board } from '../components/board'
 import { BottomBar } from '../components/bottom-bar'
 import { ButtonLink } from '../components/button'
 import { DareBand } from '../components/dare-band'
-import { SignInFailed } from '../components/error-note'
 import { GoogleButton } from '../components/google-button'
 import { OpenInBrowser } from '../components/open-in-browser'
 import { QuietLink } from '../components/quiet'
 import { Screen } from '../components/screen'
+import { SignInNote } from '../components/sign-in-note'
 import { isInAppBrowser } from '../lib/in-app-browser'
 import type { MemberRow } from '../lib/pact-view'
 import { signIn } from './auth/actions'
@@ -21,7 +21,7 @@ const SAMPLE: MemberRow[] = [
   { ...nobody, id: '3', nickname: 'Ko Ko', checkIns: 3, misses: 3, status: 'out', outOnDay: 6, owesDare: true },
 ]
 
-export async function SignedOutHome({ signInFailed }: { signInFailed: boolean }) {
+export async function SignedOutHome() {
   const inApp = isInAppBrowser((await headers()).get('user-agent') ?? '')
   return (
     <Screen>
@@ -48,7 +48,7 @@ export async function SignedOutHome({ signInFailed }: { signInFailed: boolean })
           <OpenInBrowser title="Open in your browser to start" path="/" />
         ) : (
           <>
-            {signInFailed && <SignInFailed />}
+            <SignInNote />
             <ButtonLink href="/new">Start a pact</ButtonLink>
             <form action={signIn.bind(null, '/')}>
               <GoogleButton look="second">Sign in with Google</GoogleButton>
