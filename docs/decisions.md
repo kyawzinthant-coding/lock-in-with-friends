@@ -8,8 +8,9 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 - **GitHub permission, blocks every pull request:** run `gh auth refresh -h github.com -s workflow`. Without it, GitHub refuses pushes that contain `.github/workflows/ci.yml`.
 - **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
-- **Accounts:** create the Supabase, Vercel and Google Cloud projects.
-- **Docker Desktop:** start it, so the database can be tested on this Mac.
+- **Supabase login:** run `npx supabase login`. Claude found no login on this Mac.
+- **Hook change for Supabase:** the hook still blocks changes to every hosted database. Allow `supabase db push` to the development project only.
+- **Accounts:** create the Vercel and Google Cloud projects.
 
 ## To fix before real keys exist
 
@@ -22,3 +23,4 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 | 2026-12-23 | Spec, file list, public repo | Approved. Launch before Dec 29 | Brian |
 | 2026-12-23 | Trial plan for the pact rules | Approved | Brian |
 | 2026-12-23 | App name on screen | "Lock in with friends". "Pact" stays the word for the thing | brian agent |
+| 2026-12-23 | Database for development | A hosted Supabase project. No Docker | Brian |
