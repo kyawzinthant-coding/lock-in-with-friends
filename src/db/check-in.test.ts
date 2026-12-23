@@ -15,7 +15,7 @@ let db: TestDb
 
 beforeAll(async () => {
   db = await createTestDb(users)
-})
+}, 30_000) // starting Postgres can be slow on a busy machine
 
 // The first users become the members, in order. Leaves the clock on the day before the start.
 async function createPact(memberCount: number) {
@@ -124,31 +124,48 @@ function randomFrom(seed: number) {
   }
 }
 
-// Tries a check-in and undoes it. Returns 'ok' or the error message.
-async function tryCheckIn(user: string, slug: string) {
-  await db.call('begin')
-  try {
-    await checkIn(user, slug)
-    return 'ok'
-  } catch (error) {
-    return (error as Error).message
-  } finally {
-    await db.call('rollback')
-  }
+// Tries a check-in for each person and undoes it. Returns 'ok' or the error message for each.
+// This runs inside the database, because a round trip for every step made the test slow.
+async function tryCheckIns(people: string[], slug: string) {
+  await db.as(people[0]) // try_check_in then switches to each person
+  const rows = await db.call<{ result: string }>(
+    'select public.try_check_in(person, $2) as result from unnest($1::text[]) as person',
+    [people, slug],
+  )
+  return rows.map((row) => row.result)
 }
 
+const TRY_CHECK_IN = `
+  create function public.try_check_in(person text, slug text) returns text language plpgsql as $$
+  begin
+    perform set_config('request.jwt.claim.sub', person, true);
+    perform public.check_in(slug);
+    raise exception 'ok'; -- an error undoes everything since "begin", so the check-in is not saved
+  exception when others then
+    return sqlerrm;
+  end
+  $$
+`
+
 test('the database and getPactState always agree on who can check in', { timeout: 60_000 }, async () => {
+  await db.call('reset role')
+  await db.call(TRY_CHECK_IN)
   const seen = { out: 0, finishedEarly: 0, reachedDay30: 0 }
 
+  const pacts = []
   for (let seed = 1; seed <= 40; seed++) {
     const random = randomFrom(seed)
     const members = users.slice(0, 2 + Math.floor(random() * 5))
     // How often each member checks in. Mixed, so that some pacts end early and some last.
     const habits = members.map(() => [1, 0.97, 0.85, 0.6][Math.floor(random() * 4)])
-    const slug = await createPact(members.length)
+    pacts.push({ seed, random, members, habits, slug: await createPact(members.length) })
+  }
 
-    for (let today = 0; today <= 32; today++) {
-      await db.setToday(day(today))
+  // All pacts share each day, because changing the day makes Postgres plan every query again.
+  for (let today = 0; today <= 32; today++) {
+    await db.setToday(day(today))
+
+    for (const { seed, random, members, habits, slug } of pacts) {
       const pact = await read(slug)
       const state = getPactState({ ...pact, memberIds: pact.members.map((member) => member.id) })
 
@@ -156,8 +173,7 @@ test('the database and getPactState always agree on who can check in', { timeout
         if (state.status !== 'active') return 'not_active'
         return member.outOnDay === null ? 'ok' : 'out'
       })
-      const actual: string[] = []
-      for (const user of members) actual.push(await tryCheckIn(user, slug))
+      const actual = await tryCheckIns(members, slug)
       expect(actual, `seed ${seed}, day ${today}`).toEqual(expected)
 
       if (expected.includes('out')) seen.out++
