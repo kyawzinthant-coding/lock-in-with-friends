@@ -1,10 +1,17 @@
 // These commands are only passed to the hook as text. None of them is ever run.
-import { spawnSync } from 'node:child_process'
-import { test } from 'node:test'
+import { spawn } from 'node:child_process'
+import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 
 const guard = new URL('./guard.mjs', import.meta.url).pathname
-const run = (input) => spawnSync('node', [guard], { input, encoding: 'utf8' })
+const run = (input) =>
+  new Promise((resolve) => {
+    const child = spawn('node', [guard])
+    let stderr = ''
+    child.stderr.on('data', (data) => (stderr += data))
+    child.on('close', (status) => resolve({ status, stderr }))
+    child.stdin.end(input)
+  })
 const bash = (command) => run(JSON.stringify({ tool_name: 'Bash', tool_input: { command } }))
 const file = (tool_name, tool_input) => run(JSON.stringify({ tool_name, tool_input }))
 
@@ -145,38 +152,41 @@ const allowed = [
   'node -e "console.log(process.env.HOME)"',
 ]
 
-for (const [group, commands] of Object.entries(blocked))
-  for (const command of commands)
-    test(`blocks ${group}: ${command}`, () => {
-      const result = bash(command)
-      assert.equal(result.status, 2)
-      assert.match(result.stderr, /^Blocked by/)
+// Each test starts its own process, so running a few at a time saves most of the wait.
+describe('guard', { concurrency: 6 }, () => {
+  for (const [group, commands] of Object.entries(blocked))
+    for (const command of commands)
+      test(`blocks ${group}: ${command}`, async () => {
+        const result = await bash(command)
+        assert.equal(result.status, 2)
+        assert.match(result.stderr, /^Blocked by/)
+      })
+
+  for (const command of allowed)
+    test(`allows: ${command}`, async () => {
+      const result = await bash(command)
+      assert.equal(result.status, 0, result.stderr)
     })
 
-for (const command of allowed)
-  test(`allows: ${command}`, () => {
-    const result = bash(command)
-    assert.equal(result.status, 0, result.stderr)
+  test('blocks file tools on .env files', async () => {
+    assert.equal((await file('Read', { file_path: '/app/.env' })).status, 2)
+    assert.equal((await file('Edit', { file_path: '/app/.env.local' })).status, 2)
+    assert.equal((await file('Write', { file_path: '/app/.env.local' })).status, 2)
+    assert.equal((await file('Grep', { pattern: 'KEY', path: '/app/.env' })).status, 2)
+    for (const glob of ['.env*', '*', '**/*', '.*', '**/.e*', '*.local', '*.{ts,local}', '**'])
+      assert.equal((await file('Grep', { pattern: 'KEY', glob })).status, 2, glob)
   })
 
-test('blocks file tools on .env files', () => {
-  assert.equal(file('Read', { file_path: '/app/.env' }).status, 2)
-  assert.equal(file('Edit', { file_path: '/app/.env.local' }).status, 2)
-  assert.equal(file('Write', { file_path: '/app/.env.local' }).status, 2)
-  assert.equal(file('Grep', { pattern: 'KEY', path: '/app/.env' }).status, 2)
-  for (const glob of ['.env*', '*', '**/*', '.*', '**/.e*', '*.local', '*.{ts,local}', '**'])
-    assert.equal(file('Grep', { pattern: 'KEY', glob }).status, 2, glob)
-})
+  test('allows file tools on other files', async () => {
+    assert.equal((await file('Read', { file_path: '/app/.env.example' })).status, 0)
+    assert.equal((await file('Read', { file_path: '/app/src/env.ts' })).status, 0)
+    assert.equal((await file('Grep', { pattern: '.env' })).status, 0)
+    for (const glob of ['*.ts', '**/*.{ts,tsx}', 'src/**/*.test.ts', '.env.example', '*.md'])
+      assert.equal((await file('Grep', { pattern: 'KEY', glob })).status, 0, glob)
+  })
 
-test('allows file tools on other files', () => {
-  assert.equal(file('Read', { file_path: '/app/.env.example' }).status, 0)
-  assert.equal(file('Read', { file_path: '/app/src/env.ts' }).status, 0)
-  assert.equal(file('Grep', { pattern: '.env' }).status, 0)
-  for (const glob of ['*.ts', '**/*.{ts,tsx}', 'src/**/*.test.ts', '.env.example', '*.md'])
-    assert.equal(file('Grep', { pattern: 'KEY', glob }).status, 0, glob)
-})
-
-test('blocks when the hook itself fails', () => {
-  assert.equal(run('not json').status, 2)
-  assert.equal(run('{"tool_name":"Bash"}').status, 2)
+  test('blocks when the hook itself fails', async () => {
+    assert.equal((await run('not json')).status, 2)
+    assert.equal((await run('{"tool_name":"Bash"}')).status, 2)
+  })
 })
