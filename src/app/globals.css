@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/* The values from DESIGN.md. Each one makes utility classes: --color-ink gives bg-ink and text-ink. */
+@theme {
+  --color-*: initial; /* removes Tailwind's own colors, so only ours can be used */
+  --color-yellow: #ffd23f;
+  --color-ink: #171717;
+  --color-white: #ffffff;
+  --color-gray: #f4f4f1;
+  --color-green: #147a4b; /* only for "done" */
+  --color-red: #d92d20; /* only for misses and "out" */
+  --color-muted: #5c5c57; /* quieter text on white */
+  --color-line: #deded8; /* row dividers */
+  --color-empty: #85857e; /* outline of a miss that has not happened */
+
+  --text-day: clamp(10rem, 52vw, 13rem);
+  --text-huge: clamp(6rem, min(43vw, 19svh), 12.5rem); /* invite goal, short words */
+  --text-big: clamp(2.5rem, 12.5vw, 3.5rem); /* invite goal, everything else */
+  --text-result: clamp(3.25rem, 16.5vw, 5rem);
+  --text-app-name: clamp(3.5rem, 18.5vw, 5.5rem); /* signed-out Home */
+  --text-goal: 2.5rem; /* also the check-in count */
+  --text-dare: 2rem;
+  --text-name: 1.1875rem;
+  --text-button: 1.125rem; /* also fields and the rule line in the header */
+  --text-status: 0.9375rem; /* also hints and errors */
+  --text-label: 0.8125rem;
+
+  --radius-button: 14px; /* also the stamp */
+  --radius-tag: 6px;
+
+  --container-column: 480px;
+}
+
+/* "inline" because next/font sets these variables on <html>, in src/app/layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-instrument), var(--font-thai), var(--font-myanmar), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-thai), var(--font-myanmar), sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}

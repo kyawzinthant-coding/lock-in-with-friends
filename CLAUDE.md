@@ -25,6 +25,9 @@ Friends make a 30-day pact, check in daily, and the first one out does a dare.
 ## Commands
 
 - `pnpm install`: install dependencies.
+- `pnpm dev`: run the app while you work on it.
+- `pnpm build`: build the app for production.
+- `pnpm start`: run the built app.
 - `pnpm lint`: check the code with ESLint.
 - `pnpm typecheck`: check types with TypeScript.
 - `pnpm test`: run the unit tests in `src`.
