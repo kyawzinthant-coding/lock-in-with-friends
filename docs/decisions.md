@@ -18,6 +18,7 @@ These are more likely to delay the launch than the code. In the order to do them
 
 Not blocking anything:
 
+- **Which database at launch:** if friends use `lock-in-with-friends-dev`, the hook's exception must be removed before the first real pact. If launch gets its own project, the migration must be applied there too.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **The look:** see `design/screenshots/board-done-390.png` and `invite-390.png`.
 
