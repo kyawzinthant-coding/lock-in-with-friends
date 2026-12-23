@@ -31,4 +31,5 @@ Friends make a 30-day pact, check in daily, and the first one out does a dare.
 - `pnpm lint`: check the code with ESLint.
 - `pnpm typecheck`: check types with TypeScript.
 - `pnpm test`: run the unit tests in `src`.
+- `pnpm e2e`: build the app and run the tests in `e2e` in this Mac's Chrome. CI does not run them.
 - `node --test .claude/hooks/*.test.mjs scripts/*.test.mjs`: test the hook and merge script. Run it after changing either.
