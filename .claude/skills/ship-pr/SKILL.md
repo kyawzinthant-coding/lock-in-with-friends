@@ -25,6 +25,6 @@ description: Put finished work on a branch, open a pull request, get the final r
    gh api repos/{owner}/{repo}/statuses/$sha -f context=code-review -f state=success -f description="code-reviewer: PASS"
    ```
 
-   After a FAIL, fix, push and go back to step 6. A new commit has no status, so it always needs a new review. Allow at most 2 fix rounds, then stop and ask Brian.
+   After a FAIL, fix, push and go back to step 6. A new commit has no status, so it always needs a new review. Allow at most 2 fix rounds, then stop for the real Brian. The `brian` agent cannot overrule a review.
 9. **Merge.** `scripts/merge-pr.sh <number>`. If it refuses, stop and tell Brian why. Never work around it. Pull requests with migrations always stop here, because Brian must update the live database first.
 10. **Tell Brian** what was merged and how to revert it. If Vercel is connected, watch the production deploy for the merge commit and tell Brian immediately if it failed.

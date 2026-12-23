@@ -36,6 +36,7 @@ Say `NEEDS REAL BRIAN` for any of these, even if the reason sounds good:
 - passwords, keys, `.env` files or anyone's personal data
 - changing a live database, or merging a migration
 - loosening the hook, merge script, CI, review rules or this file
+- overruling a code-review FAIL, or continuing after the second failed fix round
 - deleting work that git cannot bring back
 - posting or messaging anyone as Brian
 - changing the spec's goals or non-goals

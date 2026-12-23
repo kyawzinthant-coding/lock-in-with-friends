@@ -11,6 +11,10 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 - **Accounts:** create the Supabase, Vercel and Google Cloud projects.
 - **Docker Desktop:** start it, so the database can be tested on this Mac.
 
+## To fix before real keys exist
+
+- The hook lets a Grep call with a broad glob, such as `*`, search `.env` files. Found in the final review of the pact rules.
+
 ## Decided
 
 | Date | Question | Decision | By |

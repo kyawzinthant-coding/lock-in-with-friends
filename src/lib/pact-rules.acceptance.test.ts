@@ -38,7 +38,8 @@ test.each([
   expect(state.members.every((m) => m.misses === 0 && m.outOnDay === null)).toBe(true)
 })
 
-// The last one spans the clock changes in the US and Europe.
+// The clock-change case only proves something in a time zone that has one:
+// TZ=America/New_York pnpm test
 test.each([
   ['February', '2027-02-15', '2027-03-01', 15],
   ['a leap day', '2028-02-15', '2028-03-01', 16],
