@@ -5,19 +5,18 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 ## Waiting for the real Brian
 
-These are more likely to delay the launch than the code. In the order to do them. Items 5, 6 and 8 need no setup, so they can be answered any time.
+These are more likely to delay the launch than the code. In the order to do them. Items 4, 5 and 7 need no setup, so they can be answered any time.
 
-1. **GitHub permission, blocks every pull request:** run `gh auth refresh -h github.com -s workflow`. Without it, GitHub refuses pushes that contain `.github/workflows/ci.yml`.
-2. **Supabase login:** run `npx supabase login`. Claude found no login on this Mac, and does not know of a project for this app yet.
-3. **Supabase project:** may Claude create a free one, and may the hook allow `supabase db push` to that project only? If friends will use the same project at launch, the hook closes again before the first real pact. If launch gets its own project, the migration must be applied there too.
-4. **Database:** look at the migration, let it be applied, and merge its pull request. The app cannot be merged before that.
-5. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
-6. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
-7. **Accounts and settings,** which only Brian should handle:
+1. **Supabase login:** run `npx supabase login`. Claude found no login on this Mac, and does not know of a project for this app yet.
+2. **Supabase project:** may Claude create a free one, and may the hook allow `supabase db push` to that project only? If friends will use the same project at launch, the hook closes again before the first real pact. If launch gets its own project, the migration must be applied there too.
+3. **Database:** look at the migration, let it be applied, and merge its pull request. The app cannot be merged before that.
+4. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
+5. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
+6. **Accounts and settings,** which only Brian should handle:
    - Google Cloud: create the sign-in client, and publish the consent screen. In "Testing", only listed people can sign in.
    - Supabase: add the Google client ID and secret, and allow the return address `/auth/callback` with a `?next=` part.
    - Vercel: create the project, and add the Supabase address and key.
-8. **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
+7. **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
 
 Not blocking anything:
 
