@@ -39,8 +39,11 @@ export async function createTestDb(users: string[]): Promise<TestDb> {
 
   return {
     async as(user) {
-      await db.query(`select set_config('request.jwt.claim.sub', $1, false)`, [user ?? ''])
-      await db.exec(`set role ${user === null ? 'anon' : 'authenticated'}`)
+      // Setting "role" is the same as "set role". One query, because the tests do this thousands of times.
+      await db.query(
+        `select set_config('request.jwt.claim.sub', $1, false), set_config('role', $2, false)`,
+        [user ?? '', user === null ? 'anon' : 'authenticated'],
+      )
     },
     async setToday(day) {
       // "set local" lasts until the transaction ends, so the current person stays the same.

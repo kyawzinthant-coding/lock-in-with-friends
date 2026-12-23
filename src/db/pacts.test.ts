@@ -7,6 +7,7 @@ type Pact = {
   dare: string
   startDate: string
   today: string
+  createdBy: string | null
   members: { id: string; nickname: string; isYou: boolean }[]
   checkIns: { memberId: string; day: string }[]
 }
@@ -108,6 +109,7 @@ describe('creating and reading', () => {
       dare: 'sing karaoke',
       startDate: START,
       today: TODAY,
+      createdBy: '1',
       members: [{ id: '1', nickname: 'Aung', isYou: false }],
       checkIns: [],
     })
@@ -120,6 +122,18 @@ describe('creating and reading', () => {
     expect(await isYou(aung)).toEqual([true, false])
     expect(await isYou(may)).toEqual([false, true])
     expect(await isYou(koko)).toEqual([false, false])
+  })
+
+  test('createdBy is the member who created the pact, or null once they have left', async () => {
+    const slug = await create(may)
+    await join(aung, slug)
+    await leave(may, slug)
+    expect(await read(null, slug)).toMatchObject({ createdBy: null, members: [{ id: '1' }] })
+    await join(may, slug, 'May') // now second in joining order
+    expect(await read(null, slug)).toMatchObject({
+      createdBy: '2',
+      members: [{ id: '1' }, { id: '2', nickname: 'May' }],
+    })
   })
 
   test('the response contains no user ID', async () => {
@@ -154,6 +168,12 @@ describe('creating and reading', () => {
   test('my_pacts lists only the pacts you are in, newest first', async () => {
     expect(await myPacts(listMaker)).toEqual([])
     const older = await create(listMaker)
+    // The test database's clock counts whole milliseconds, so two pacts can get the same time.
+    await db.call('reset role')
+    await db.call(
+      `update public.pacts set created_at = created_at - interval '1 minute' where slug = $1`,
+      [older],
+    )
     const newer = await create(listFriend)
     await join(listMaker, newer)
     await create(listFriend)
@@ -178,6 +198,16 @@ describe('joining and leaving', () => {
       await expectError(join(may, slug, nickname), 'bad_nickname')
     }
     await join(may, slug, 'x'.repeat(24))
+  })
+
+  test('only the ends of a nickname are trimmed, including invisible characters', async () => {
+    const slug = await create(aung)
+    const invisible = ' \t\n\r\u00A0\u3000\u200B\uFEFF'
+    await expectError(join(may, slug, '\t\r\n\t'), 'bad_nickname')
+    await expectError(join(may, slug, invisible), 'bad_nickname')
+    // Burmese text uses zero-width spaces between words, so the one inside must stay.
+    await join(may, slug, `${invisible}မေ\u200Bသူ${invisible}`)
+    expect(await nicknames(slug)).toEqual(['Aung', 'မေ\u200Bသူ'])
   })
 
   test('a pact has at most 20 members', async () => {
@@ -239,6 +269,7 @@ describe('access', () => {
       `public.create_pact('No sugar', 'sing', '${START}', 'Aung')`,
       `public.join_pact('${slug}', 'Aung')`,
       `public.leave_pact('${slug}')`,
+      `public.check_in('${slug}')`,
       `public.my_pacts()`,
     ]) {
       await expectError(db.call(`select ${call}`), 'not_signed_in')
@@ -284,6 +315,7 @@ describe('access', () => {
       from pg_proc where pronamespace = 'public'::regnamespace order by proname
     `)
     expect(functions).toEqual([
+      { name: 'check_in', signedOut: false, signedIn: true },
       { name: 'create_pact', signedOut: false, signedIn: true },
       { name: 'get_pact', signedOut: true, signedIn: true },
       { name: 'join_pact', signedOut: false, signedIn: true },
@@ -319,6 +351,7 @@ test('deleting an account removes that person, and the pact still works', async 
   await db.call('delete from auth.users where id = $1', [leaver])
   expect(await db.call('select 1 from public.check_ins where user_id = $1', [leaver])).toEqual([])
   expect(await read(may, slug)).toMatchObject({
+    createdBy: null,
     members: [{ id: '1', nickname: 'May', isYou: true }],
     checkIns: [{ memberId: '1', day: START }],
   })

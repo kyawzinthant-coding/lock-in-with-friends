@@ -57,11 +57,15 @@ $$;
 create function private.clean_text(value text, max_length int, error text) returns text
 language plpgsql immutable set search_path = ''
 as $$
+declare
+  -- Space, tab, line breaks, and wide or invisible spaces. Only the ends are trimmed, because
+  -- Burmese text and joined emoji can need invisible characters inside.
+  cleaned text := btrim(value, E' \t\n\r\u00A0\u3000\u200B\uFEFF');
 begin
-  if coalesce(length(trim(value)), 0) not between 1 and max_length then
+  if coalesce(length(cleaned), 0) not between 1 and max_length then
     raise exception '%', error;
   end if;
-  return trim(value);
+  return cleaned;
 end
 $$;
 
@@ -156,6 +160,62 @@ begin
 end
 $$;
 
+-- Saves a check-in for today. It needs no lock: nothing here depends on other check-ins of today,
+-- and if two taps arrive together, the primary key lets one in and the other does nothing.
+create function public.check_in(slug text) returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  me uuid := auth.uid();
+  today date := private.today();
+  pact public.pacts;
+  days_finished int;
+  my_misses int;
+  still_in int;
+begin
+  if me is null then
+    raise exception 'not_signed_in';
+  end if;
+
+  select * into pact from public.pacts p where p.slug = check_in.slug;
+  if not found then
+    raise exception 'not_found';
+  end if;
+  if not exists (select from public.members m where m.pact_id = pact.id and m.user_id = me) then
+    raise exception 'not_member';
+  end if;
+
+  days_finished := today - pact.start_date;
+
+  -- Nobody can check in after going out, so misses = days finished - check-ins before today.
+  with member_misses as (
+    select m.user_id, days_finished - count(c.day) as misses
+    from public.members m
+    left join public.check_ins c
+      on c.pact_id = m.pact_id and c.user_id = m.user_id and c.day < today
+    where m.pact_id = pact.id
+    group by m.user_id
+  )
+  select
+    max(misses) filter (where user_id = me),
+    count(*) filter (where misses < 3)
+  into my_misses, still_in
+  from member_misses;
+
+  -- Not started, over after day 30, or one or zero members are still in.
+  if days_finished not between 0 and 29 or still_in <= 1 then
+    raise exception 'not_active';
+  end if;
+  if my_misses >= 3 then
+    raise exception 'out';
+  end if;
+
+  insert into public.check_ins (pact_id, user_id, day)
+  values (pact.id, me, today)
+  on conflict do nothing;
+end
+$$;
+
 -- Anyone with the link can call this, even signed out. It must never return a user ID.
 create function public.get_pact(slug text) returns jsonb
 language sql stable security definer set search_path = ''
@@ -177,6 +237,10 @@ as $$
     'dare', pact.dare,
     'startDate', pact.start_date,
     'today', private.today(),
+    -- Null if the creator has left or deleted their account.
+    'createdBy', (
+      select m.place::text from numbered_members m where m.user_id = pact.creator_id
+    ),
     'members', (
       -- Signed out, auth.uid() is null. "is not distinct from" then gives false, "=" gives null.
       select coalesce(jsonb_agg(jsonb_build_object(
@@ -222,10 +286,11 @@ $$;
 -- Postgres lets everyone ("public") run a new function, and Supabase may add its own roles.
 -- Take all of that away, then give back only what the app needs.
 revoke execute on function
-  public.create_pact, public.join_pact, public.leave_pact, public.get_pact, public.my_pacts
+  public.create_pact, public.join_pact, public.leave_pact, public.check_in,
+  public.get_pact, public.my_pacts
 from public, anon, authenticated;
 
 grant execute on function public.get_pact to anon, authenticated;
 grant execute on function
-  public.create_pact, public.join_pact, public.leave_pact, public.my_pacts
+  public.create_pact, public.join_pact, public.leave_pact, public.check_in, public.my_pacts
 to authenticated;
