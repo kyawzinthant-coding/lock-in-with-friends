@@ -26,7 +26,7 @@ export function JoinedList({ rows }: { rows: MemberRow[] }) {
 
 export function YouTag() {
   return (
-    <span className="inline-block rounded-tag bg-ink px-2 py-px align-[1px] text-label leading-[1.4] font-semibold text-white">
+    <span className="ml-1 inline-block rounded-tag bg-ink px-2 py-px align-[1px] text-label leading-[1.4] font-semibold text-white">
       You
     </span>
   )

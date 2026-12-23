@@ -37,6 +37,7 @@ export type PactView = {
   startDay: string // "Jan 1"
   startLine: string // "Starts Jan 1, in 9 days", "Starts tomorrow", "Started Jan 1" or "Didn’t start"
   you: MemberRow | null
+  savedYesterday: boolean // you checked in yesterday. For the message when a tap comes after midnight
   rows: MemberRow[]
   isFull: boolean
   inviter: string | null
@@ -68,6 +69,7 @@ export function getPactView(data: PactData): PactView {
     })
     .sort(byRank)
 
+  const you = rows.find((row) => row.isYou) ?? null
   const startDay = formatDay(startDate)
   const daysToStart = stage === 'waiting' ? daysBetween(today, startDate) : null
 
@@ -81,7 +83,8 @@ export function getPactView(data: PactData): PactView {
     daysToStart,
     startDay,
     startLine: getStartLine(stage, startDay, daysToStart),
-    you: rows.find((row) => row.isYou) ?? null,
+    you,
+    savedYesterday: checkIns.some(({ memberId, day }) => memberId === you?.id && daysBetween(day, today) === 1),
     rows,
     isFull: members.length >= MAX_MEMBERS,
     inviter: members.find((m) => m.id === createdBy)?.nickname ?? null,

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { BottomBar } from '../../components/bottom-bar'
+import { CleanAddress } from '../../components/clean-address'
 import { GoogleButton } from '../../components/google-button'
 import { Header } from '../../components/header'
 import { OpenInBrowser } from '../../components/open-in-browser'
@@ -27,6 +28,7 @@ export default async function CreatePage({ searchParams }: PageProps<'/new'>) {
 
   return (
     <Screen>
+      <CleanAddress part="signin" />
       <Header title="Start a pact">
         <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">30 days. Miss 3 and you’re out.</p>
       </Header>

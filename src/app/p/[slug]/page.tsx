@@ -2,17 +2,20 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
+import { CleanAddress } from '../../../components/clean-address'
 import { RefreshOnReturn } from '../../../components/refresh-on-return'
 import { Screen } from '../../../components/screen'
 import { isInAppBrowser } from '../../../lib/in-app-browser'
 import { getPactView, type PactData } from '../../../lib/pact-view'
 import { getPact, getUser } from '../../../lib/pacts'
 import { DidNotStart } from './did-not-start'
+import { Finished } from './finished'
 import { Full } from './full'
 import { Invite } from './invite'
 import { Join } from './join'
-import { Started } from './started'
+import { Playing } from './playing'
 import { Waiting } from './waiting'
+import { Watching } from './watching'
 
 type Props = PageProps<'/p/[slug]'>
 
@@ -35,28 +38,38 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   return { title: goal, description, robots, openGraph: { title: goal, description, images, url: `/p/${slug}` } }
 }
 
-export default async function PactPage({ params }: Props) {
+export default async function PactPage({ params, searchParams }: Props) {
   const { slug } = await params
+  const { nickname } = await searchParams
   const [pact, user] = await load(slug)
   if (!pact) notFound()
 
   return (
     <Screen>
       <RefreshOnReturn />
-      <Stage pact={pact} user={user} />
+      <CleanAddress part="signin" />
+      {user && <CleanAddress part="nickname" />}
+      <Stage pact={pact} user={user} typedNickname={typeof nickname === 'string' ? nickname : undefined} />
     </Screen>
   )
 }
 
+type StageProps = {
+  pact: PactData
+  user: { firstName: string } | null
+  typedNickname?: string // typed before the sign-in expired, see useShowNewState
+}
+
 // "Who sees what" in DESIGN.md. Each screen has its own file.
-async function Stage({ pact, user }: { pact: PactData; user: { firstName: string } | null }) {
+async function Stage({ pact, user, typedNickname }: StageProps) {
   const view = getPactView(pact)
   if (view.stage === 'did-not-start') return <DidNotStart view={view} />
-  if (view.stage !== 'waiting') return <Started view={view} />
-  if (view.you) return <Waiting view={view} />
+  if (view.stage === 'finished') return <Finished view={view} />
+  if (view.you) return view.stage === 'active' ? <Playing view={view} you={view.you} /> : <Waiting view={view} />
 
   const inApp = isInAppBrowser((await headers()).get('user-agent') ?? '')
+  if (view.stage === 'active') return <Watching view={view} signedIn={user !== null} inApp={inApp} />
   if (view.isFull) return <Full view={view} signedIn={user !== null} inApp={inApp} />
-  if (user) return <Join view={view} firstName={user.firstName} />
-  return <Invite view={view} inApp={inApp} />
+  if (user) return <Join view={view} nickname={typedNickname ?? user.firstName} />
+  return <Invite view={view} inApp={inApp} typedNickname={typedNickname} />
 }

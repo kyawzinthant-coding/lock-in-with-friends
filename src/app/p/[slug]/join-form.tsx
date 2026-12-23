@@ -9,15 +9,17 @@ import { textError } from '../../../lib/text-error'
 import { joinPact, type ActionResult } from '../../actions'
 import { useShowNewState } from './use-show-new-state'
 
-type Props = { slug: string; firstName: string; children: React.ReactNode }
+type Props = { slug: string; filled: string; children: React.ReactNode }
 
-/** One big box for the nickname. "children" goes between the box and the button. */
-export function JoinForm({ slug, firstName, children }: Props) {
+/** One big box for the nickname, already filled in. "children" goes between the box and the button. */
+export function JoinForm({ slug, filled, children }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const showNewState = useShowNewState(slug)
   // "saving" stays true until the page has changed too, so the button never comes back for a moment.
   const [saving, startSaving] = useTransition()
   const [notSaved, setNotSaved] = useState(false)
+  // The first value only. It can change later, and would then replace a name nobody has touched.
+  const [startValue] = useState(filled)
   const [badNickname, setBadNickname] = useState<string | null>(null) // the one that was refused
 
   // Runs after the error is on the page.
@@ -41,7 +43,7 @@ export function JoinForm({ slug, firstName, children }: Props) {
       const [error] = result.errors
       if (error === 'bad_nickname') setBadNickname(nickname)
       else if (error === 'failed') setNotSaved(true)
-      else await showNewState(error)
+      else await showNewState(error, { nickname })
     })
   }
 
@@ -56,7 +58,7 @@ export function JoinForm({ slug, firstName, children }: Props) {
           ref={input}
           id="nickname"
           name="nickname"
-          defaultValue={firstName}
+          defaultValue={startValue}
           autoComplete="nickname"
           autoCapitalize="words"
           enterKeyHint="go"

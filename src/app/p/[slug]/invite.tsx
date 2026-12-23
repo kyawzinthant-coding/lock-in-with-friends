@@ -10,9 +10,12 @@ import { goalSize, needsTallLines } from '../../../lib/goal-size'
 import type { PactView } from '../../../lib/pact-view'
 import { signIn } from '../../auth/actions'
 
+type Props = { view: PactView; inApp: boolean; typedNickname?: string }
+
 /** Before the start, for someone who is signed out. */
-export function Invite({ view, inApp }: { view: PactView; inApp: boolean }) {
+export function Invite({ view, inApp, typedNickname }: Props) {
   const path = `/p/${view.slug}`
+  const afterSignIn = typedNickname ? `${path}?${new URLSearchParams({ nickname: typedNickname })}` : path
   return (
     <>
       <HeaderBand>
@@ -34,7 +37,7 @@ export function Invite({ view, inApp }: { view: PactView; inApp: boolean }) {
         ) : (
           <>
             <SignInNote />
-            <form action={signIn.bind(null, path)}>
+            <form action={signIn.bind(null, afterSignIn)}>
               <GoogleButton>Continue with Google</GoogleButton>
             </form>
           </>

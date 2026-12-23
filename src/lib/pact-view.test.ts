@@ -229,3 +229,13 @@ test('the share texts', () => {
   expect(shareText('out', view(board, 12, { you: 'Ko Ko' }))).toBe("I'm out of No sugar. Day 6.")
   expect(shareText('result', view({ Aung: x(30), Su: x(30) }, 31))).toBe('No sugar is over. See who won.')
 })
+
+test('savedYesterday: did you check in yesterday?', () => {
+  const saved = (line: string, today: number, you?: string) => view({ May: line, Su: x(9) }, today, { you }).savedYesterday
+  expect(saved('xxx', 4, 'May')).toBe(true)
+  expect(saved('xx.', 4, 'May')).toBe(false)
+  expect(saved('xx.x', 4, 'May')).toBe(false) // today does not count
+  expect(saved('xxx', 5, 'May')).toBe(false) // two days ago
+  expect(saved('', 1, 'May')).toBe(false)
+  expect(saved('xxx', 4)).toBe(false) // not a member, though May was there
+})

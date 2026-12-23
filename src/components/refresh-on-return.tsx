@@ -2,8 +2,14 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import { bangkokDay } from '../lib/start-dates'
 
-/** Loads the page's data again when someone comes back to a tab they left open. It shows nothing. */
+const MINUTE = 60 * 1000
+
+/**
+ * Loads the page's data again when someone comes back to a tab they left open, and after midnight in
+ * Bangkok if the page stays on the screen. It shows nothing.
+ */
 export function RefreshOnReturn() {
   const router = useRouter()
 
@@ -17,10 +23,20 @@ export function RefreshOnReturn() {
       if (document.visibilityState === 'visible') cancel = onceAppAnswers(() => router.refresh())
     }
 
+    // One minute late, because a phone's clock can be a bit fast, and then the server is still on the old day.
+    const today = () => bangkokDay(new Date(Date.now() - MINUTE))
+    let day = today()
+    const clock = window.setInterval(() => {
+      if (today() === day) return
+      day = today()
+      startOver()
+    }, MINUTE)
+
     document.addEventListener('visibilitychange', startOver)
     window.addEventListener('online', startOver)
     return () => {
       cancel()
+      window.clearInterval(clock)
       document.removeEventListener('visibilitychange', startOver)
       window.removeEventListener('online', startOver)
     }

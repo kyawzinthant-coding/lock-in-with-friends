@@ -36,7 +36,7 @@ function Countdown({ view: { daysToStart, startDay, startLine } }: { view: PactV
   }
   return (
     <DayNumber before={`Starts ${startDay}, in`} number={daysToStart} after="days">
-      <Stamp>You’re in</Stamp>
+      <Stamp look="joined">You’re in</Stamp>
     </DayNumber>
   )
 }

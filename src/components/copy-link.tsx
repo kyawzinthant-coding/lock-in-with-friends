@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { Button } from './button'
 
 /** Copies the full address of a path on this site. */
-export function CopyLink({ path }: { path: string }) {
+export function CopyLink({ path, look }: { path: string; look?: 'main' | 'second' }) {
   const [copied, setCopied] = useState(false)
   const [linkToSelect, setLinkToSelect] = useState('') // only when copying does not work
   const timer = useRef(0)
@@ -26,7 +26,7 @@ export function CopyLink({ path }: { path: string }) {
 
   return (
     <>
-      <Button type="button" onClick={copy}>
+      <Button type="button" look={look} onClick={copy}>
         {copied ? 'Link copied' : 'Copy link'}
       </Button>
       {/* Always on the page, because screen readers only read out changes inside something they know. */}

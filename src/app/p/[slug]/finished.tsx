@@ -1,18 +1,18 @@
+import { Board } from '../../../components/board'
 import { DareBand } from '../../../components/dare-band'
 import { Header, StartLine } from '../../../components/header'
-import { JoinedList } from '../../../components/joined-list'
 import type { PactView } from '../../../lib/pact-view'
 
-/** A plain placeholder for pacts that are running or over. The real board replaces it. */
-export function Started({ view }: { view: PactView }) {
+/** A plain page for pacts that are over, the same for everyone. The real one replaces it. */
+export function Finished({ view }: { view: PactView }) {
   return (
     <>
       <Header title={view.goal}>
         <StartLine>
-          <bdi>{view.result?.headline ?? view.startLine}</bdi>
+          <bdi>{view.result?.headline}</bdi>
         </StartLine>
       </Header>
-      <JoinedList rows={view.rows} />
+      <Board rows={view.rows} />
       <DareBand {...view.dareBand} />
     </>
   )

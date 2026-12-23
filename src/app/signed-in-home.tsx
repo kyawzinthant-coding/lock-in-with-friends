@@ -3,6 +3,7 @@ import { BottomBar } from '../components/bottom-bar'
 import { ButtonLink } from '../components/button'
 import { Count } from '../components/count'
 import { Header } from '../components/header'
+import { LoadingBoard } from '../components/loading-board'
 import { Message } from '../components/message'
 import { QuietButton, QuietLink } from '../components/quiet'
 import { RefreshOnReturn } from '../components/refresh-on-return'
@@ -71,6 +72,7 @@ function PactLink({ pact }: { pact: PactView }) {
           {days.label}
         </div>
       )}
+      <LoadingBoard />
     </Link>
   )
 }

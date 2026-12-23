@@ -16,6 +16,22 @@ export function DoneIcon() {
   )
 }
 
+/** The check mark in the "Done today" button. */
+export function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[22px] flex-none">
+      <path
+        d="M4.5 12.5l5 5 10-11"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function NotYetIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 flex-none">

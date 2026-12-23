@@ -23,6 +23,7 @@ const googleButton = (page: Page) => button(page, 'Continue with Google')
 const joinButton = (page: Page) => button(page, 'I’m in')
 const nickname = (page: Page) => page.getByLabel('What do your friends call you?')
 const stamp = (page: Page) => page.getByText('You’re in', { exact: true })
+const comeBack = (page: Page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
 
 async function openAs(page: Page, supabase: FakeSupabase, person: typeof aung) {
   supabase.google = person
@@ -96,7 +97,7 @@ test('alone in a pact, then a friend joins while the tab is open', async ({ page
   await expect(page.getByText('If nobody joins before Jan 1, it won’t start.')).toBeVisible()
 
   await supabase.as(may, 'join_pact', { slug, nickname: 'May' })
-  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await comeBack(page)
   await expect(page.getByRole('listitem')).toHaveText(['Ko Aung You', 'May'])
   await expect(heading(page, 'Only you so far')).toBeHidden()
 })
@@ -180,28 +181,36 @@ test.describe('joining goes wrong', () => {
     await openAs(page, supabase, may)
     await supabase.setToday('2027-01-01')
     await joinButton(page).click()
-    await expect(page.getByText('Started Jan 1')).toBeVisible()
+    await expect(page.getByText('Day 1 of 30')).toBeVisible()
+    await expect(page.getByText('Too late to join, but you can watch.')).toBeVisible()
     await expect(joinButton(page)).toBeHidden()
   })
 
   for (const ending of ['the cookies are gone', 'Supabase refuses the sign-in']) {
     test(`signed out (${ending}): sign in again and join`, async ({ page, context, supabase }) => {
       await openAs(page, supabase, may)
+      await nickname(page).fill('Ma May & မေ')
       if (ending === 'the cookies are gone') await context.clearCookies()
       else supabase.refuseTokens()
       await joinButton(page).click()
       await expect(page.getByText('You were signed out.')).toBeVisible()
-      await expect(page).toHaveURL(pact)
+      await expect(page).not.toHaveURL(/signin/)
 
       supabase.google = null
       await googleButton(page).click()
       await expect(page.getByText('Sign-in didn’t work. Try again.')).toBeVisible()
-      await expect(page).toHaveURL(pact)
+      await expect(page).not.toHaveURL(/signin/)
 
       supabase.google = may
       await googleButton(page).click()
+      await expect(nickname(page)).toHaveValue('Ma May & မေ')
+      await expect(page).toHaveURL(pact) // so a copied link does not have the name in it
+      await comeBack(page)
+      await page.waitForTimeout(500)
+      await expect(nickname(page)).toHaveValue('Ma May & မေ')
       await joinButton(page).click()
       await expect(stamp(page)).toBeVisible()
+      await expect(page.getByRole('listitem')).toHaveText(['Ko Aung', 'Ma May & မေ You'])
     })
   }
 })
@@ -211,7 +220,8 @@ test('leaving after the start changes nothing and shows the started pact', async
   await openAs(page, supabase, may)
   await supabase.setToday('2027-01-01')
   await button(page, 'Leave this pact').click()
-  await expect(page.getByText('Started Jan 1')).toBeVisible()
+  await expect(page.getByText('Day 1 of 30')).toBeVisible()
+  await expect(button(page, 'I did it today')).toBeVisible()
   expect(await members(supabase)).toHaveLength(2)
 })
 
@@ -255,7 +265,7 @@ test('a pact that is running or over shows something true, never an error', asyn
   await supabase.setToday('2027-01-02')
   await page.goto(pact)
   await expect(heading(page, 'No sugar')).toBeVisible()
-  await expect(page.getByText('Started Jan 1')).toBeVisible()
+  await expect(page.getByText('Day 2 of 30')).toBeVisible()
 
   await supabase.setToday('2027-02-10')
   await page.reload()
@@ -357,6 +367,25 @@ test.describe('the message after a sign-in that failed', () => {
       await expect(button(page, name)).toBeVisible()
       await expect(failed(page)).toBeHidden()
     }
+  })
+
+  test('leaves the address also for people who are signed in, whatever screen they get', async ({ page, supabase }) => {
+    await openAs(page, supabase, aung)
+    const clean = async (path: string) => {
+      await page.goto(`${path}?signin=failed`)
+      await expect(page).toHaveURL(path)
+      await expect(failed(page)).toBeHidden()
+    }
+    await clean('/')
+    await clean(pact) // waiting
+    await supabase.setToday('2027-01-01')
+    await clean(pact) // didn't start
+    await supabase.setToday('2026-12-23')
+    await supabase.as(may, 'join_pact', { slug, nickname: 'May' })
+    await supabase.setToday('2027-01-01')
+    await clean(pact) // the board
+    await supabase.setToday('2027-02-10')
+    await clean(pact) // finished
   })
 
   test('Back does not show it again, and still goes back', async ({ page, supabase }) => {

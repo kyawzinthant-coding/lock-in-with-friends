@@ -4,13 +4,12 @@ import { useState, useSyncExternalStore } from 'react'
 import { Button } from './button'
 import { CopyLink } from './copy-link'
 
-type Props = { path: string; text: string; children: React.ReactNode }
+type Props = { path: string; text: string; look?: 'main' | 'second'; children: React.ReactNode }
 
 /** Opens the phone's share sheet with the text and the link. Browsers without one get "Copy link". */
-export function ShareButton({ path, text, children }: Props) {
+export function ShareButton({ path, text, look, children }: Props) {
   const [refused, setRefused] = useState(false)
-  // The server cannot know, so it draws the share button, and the browser corrects that if needed.
-  const hasShareSheet = useSyncExternalStore(neverChanges, () => 'share' in navigator, () => true)
+  const hasShareSheet = useHasShareSheet()
 
   async function share() {
     try {
@@ -23,12 +22,17 @@ export function ShareButton({ path, text, children }: Props) {
     }
   }
 
-  if (!hasShareSheet || refused) return <CopyLink path={path} />
+  if (!hasShareSheet || refused) return <CopyLink path={path} look={look} />
   return (
-    <Button type="button" onClick={share}>
+    <Button type="button" look={look} onClick={share}>
       {children}
     </Button>
   )
+}
+
+/** The server cannot know, so it draws the share button, and the browser corrects that if needed. */
+export function useHasShareSheet() {
+  return useSyncExternalStore(neverChanges, () => 'share' in navigator, () => true)
 }
 
 const neverChanges = () => () => {}

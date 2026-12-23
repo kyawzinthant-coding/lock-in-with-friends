@@ -3,6 +3,7 @@ import { MAX_MISSES } from '../lib/pact-rules'
 import type { MemberRow } from '../lib/pact-view'
 import { memberStatus } from '../lib/status'
 import { Count } from './count'
+import { YouTag } from './joined-list'
 import { StatusLine } from './status-line'
 
 const columns = 'grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-4'
@@ -34,19 +35,22 @@ function Row({ row }: { row: MemberRow }) {
     <li className={`${columns} min-h-16 items-center border-t border-line pt-2 ${isOut ? 'pb-3' : 'pb-2'}`}>
       <div>
         <p className={`text-name font-bold wrap-anywhere ${lines} ${color}`}>
-          <bdi>{row.nickname}</bdi>
+          <bdi>{row.nickname}</bdi> {row.isYou && <YouTag />}
         </p>
         <StatusLine status={memberStatus(row)} />
       </div>
       <p className={color}>
         <Count>{row.checkIns}</Count>
-        <span className="sr-only"> check-ins</span>
+        <span className="sr-only">{row.checkIns === 1 ? ' check-in' : ' check-ins'}</span>
       </p>
       <Misses count={row.misses} />
+      {row.lastChance && (
+        <p className="col-span-full text-status leading-[1.3] font-semibold text-red">One more miss and you’re out</p>
+      )}
       {row.owesDare && (
         <p className="col-span-full">
           <span className="mt-1 inline-block -rotate-3 rounded-tag border-2 border-red px-2 py-[3px] font-display leading-[1.1] font-extrabold text-red">
-            Owes the dare
+            {row.isYou ? 'You owe the dare' : 'Owes the dare'}
           </span>
         </p>
       )}
