@@ -14,7 +14,11 @@ At each STOP, and wherever this skill or `ship-pr` says to ask Brian, call the `
 
 - Add each decision to `docs/decisions.md`, marked "brian agent". Never report it as Brian's own approval.
 - On `CHANGES NEEDED`, make the changes and ask again, at most twice. Then take the simplest option that fits the spec and log it as unresolved. This never applies to a code-review FAIL.
+<<<<<<< HEAD
 - Two failed fix rounds always wait for the real Brian, because the `brian` agent cannot overrule a review. Set the work aside with `git stash push -u -m "<task>"`, so it does not mix with the next task, and log the stash name.
+=======
+- Two failed fix rounds always wait for the real Brian, because the `brian` agent cannot overrule a review. Leave that task uncommitted and log it.
+>>>>>>> origin/main
 - On `NEEDS REAL BRIAN`, add it to "Waiting for the real Brian" and continue with work that does not depend on it. If nothing is left, end your turn and list what is waiting.
 
 ## 1. Spec
