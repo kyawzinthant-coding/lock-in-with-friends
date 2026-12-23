@@ -5,7 +5,6 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 ## Waiting for the real Brian
 
-<<<<<<< HEAD
 These are more likely to delay the launch than the code. In the order to do them. Items 4, 5 and 7 need no setup, so they can be answered any time.
 
 1. **Supabase login:** run `npx supabase login`. Claude found no login on this Mac, and does not know of a project for this app yet.
@@ -23,17 +22,6 @@ Not blocking anything:
 
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **The look:** see `design/screenshots/board-done-390.png` and `invite-390.png`.
-=======
-- **GitHub permission, blocks every pull request:** run `gh auth refresh -h github.com -s workflow`. Without it, GitHub refuses pushes that contain `.github/workflows/ci.yml`.
-- **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
-- **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
-- **Accounts:** create the Supabase, Vercel and Google Cloud projects.
-- **Docker Desktop:** start it, so the database can be tested on this Mac.
-
-## To fix before real keys exist
-
-- The hook lets a Grep call with a broad glob, such as `*`, search `.env` files. Found in the final review of the pact rules.
->>>>>>> origin/main
 
 ## Decided
 
@@ -42,7 +30,6 @@ Not blocking anything:
 | 2026-12-23 | Spec, file list, public repo | Approved. Launch before Dec 29 | Brian |
 | 2026-12-23 | Trial plan for the pact rules | Approved | Brian |
 | 2026-12-23 | App name on screen | "Lock in with friends". "Pact" stays the word for the thing | brian agent |
-<<<<<<< HEAD
 | 2026-12-23 | Database for development | A hosted Supabase project. No Docker | Brian |
 | 2026-12-23 | Look of the first three screens | Approved with six fixes. Brian should still look at the board and invite | brian agent |
 | 2026-12-23 | Invite start line | Date and days left, such as "Starts Jan 1, in 9 days" | brian agent |
@@ -56,5 +43,3 @@ Not blocking anything:
 | 2026-12-23 | App plan | Approved after nine changes. Endings ship as a second pull request | brian agent |
 | 2026-12-23 | Tab left open past midnight | The page refreshes when people come back to it. A late tap is refused with a short message | brian agent |
 | 2026-12-23 | Name on the invite | The database says who created the pact, so "Aung wants you in" is always true. Replaces the idea of using the first person on the list | Claude, agreed by brian agent |
-=======
->>>>>>> origin/main
