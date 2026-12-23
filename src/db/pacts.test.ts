@@ -27,7 +27,7 @@ let db: TestDb
 
 beforeAll(async () => {
   db = await createTestDb(users)
-})
+}, 30_000) // starting Postgres can be slow on a busy machine
 
 beforeEach(async () => {
   await db.setToday(TODAY)
@@ -87,7 +87,7 @@ describe('days in Bangkok', () => {
     expect(await db.call('select private.bangkok_day($1)::text as day', [moment])).toEqual([{ day }])
   })
 
-  test('today is the day in Bangkok, whatever the time zone of the connection', async () => {
+  test('today is the day in Bangkok, whatever the time zone of the connection', { timeout: 30_000 }, async () => {
     const untouched = await createTestDb([]) // setToday has replaced today() in the shared one
     // These zones are 26 hours apart, so at least one of them is on another day than Bangkok.
     for (const zone of ['Etc/GMT+12', 'Etc/GMT-14']) {
@@ -163,6 +163,46 @@ describe('creating and reading', () => {
 
     const pact = await read(null, await create(aung, { [field]: `  ${longest}  ` }))
     expect({ ...pact, nickname: pact.members[0].nickname }).toMatchObject({ [field]: longest })
+  })
+
+  test.each([
+    { field: 'goal', error: 'bad_goal' },
+    { field: 'dare', error: 'bad_dare' },
+    { field: 'nickname', error: 'bad_nickname' },
+  ])('$field must show something and stay on its own line', async ({ field, error }) => {
+    const blank = [...'\u3164\u200C\u200D\u2060\u00AD\u200E\u2003\u2028\u2800', '\u3164 \u200D']
+    const unsafe = [...'\n\r\t\u0007\u007F\u0085\u2028\u2029\u202A\u202E\u2066\u2069']
+    for (const text of [...blank, ...unsafe.map((char) => `Au${char}ng`)]) {
+      await expectError(create(aung, { [field]: text }), error)
+    }
+  })
+
+  test('every invisible or control character in Unicode is covered', async () => {
+    const chars = Array.from({ length: 0x10ffff }, (_, i) => i + 1) // Postgres cannot store U+0000
+      .filter((code) => code < 0xd800 || code > 0xdfff) // halves of a character, not real ones
+      .map((code) => String.fromCodePoint(code))
+    const unsafe = chars.filter((char) => /[\p{Cc}\u2028-\u202E\u2066-\u2069]/u.test(char))
+    const invisible = chars.filter(
+      (char) =>
+        /[\p{White_Space}\p{Default_Ignorable_Code_Point}]/u.test(char) && !unsafe.includes(char),
+    )
+    const clean = (text: string) => db.call(`select private.clean_text($1, 9999, 'bad')`, [text])
+
+    await db.call('reset role')
+    await expectError(clean(invisible.join('')), 'bad')
+    for (const char of unsafe) await expectError(clean(`Au${char}ng`), 'bad')
+  })
+
+  test.each([
+    ['Burmese with a zero-width space and joiners', 'မေ\u200Bသူ က\u200Cခ\u200Dဂ'],
+    ['Thai', 'น้องฟ้า ไม่กินน้ำตาล'],
+    ['a family emoji', '👨\u200D👩\u200D👧\u200D👦'],
+    ['a heart, a keycap and the flag of Scotland', '❤\uFE0F 1\uFE0F⃣ 🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}'],
+    ['Arabic with a direction mark', 'محمد\u200E 7'],
+    ['an ordinary name', "Zoë O'Brien-Smith"],
+  ])('%s is kept as it is', async (_, text) => {
+    const pact = await read(null, await create(aung, { goal: text, dare: text, nickname: text }))
+    expect(pact).toMatchObject({ goal: text, dare: text, members: [{ nickname: text }] })
   })
 
   test('my_pacts lists only the pacts you are in, newest first', async () => {
@@ -274,6 +314,14 @@ describe('access', () => {
     ]) {
       await expectError(db.call(`select ${call}`), 'not_signed_in')
     }
+  })
+
+  test('a session whose account was deleted is not signed in', async () => {
+    const slug = await create(aung)
+    const deleted = '00000000-0000-4000-8000-999999999999' // never had a row in auth.users
+    await expectError(create(deleted), 'not_signed_in')
+    await expectError(join(deleted, slug), 'not_signed_in')
+    expect(await nicknames(slug)).toEqual(['Aung'])
   })
 
   test.each([

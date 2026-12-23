@@ -53,7 +53,7 @@ as $$
   select private.bangkok_day(now())
 $$;
 
--- Trims the text, and raises the given error if it is missing, empty or too long.
+-- Trims the text, and raises the given error if it is missing, too long or not safe to show.
 create function private.clean_text(value text, max_length int, error text) returns text
 language plpgsql immutable set search_path = ''
 as $$
@@ -61,8 +61,16 @@ declare
   -- Space, tab, line breaks, and wide or invisible spaces. Only the ends are trimmed, because
   -- Burmese text and joined emoji can need invisible characters inside.
   cleaned text := btrim(value, E' \t\n\r\u00A0\u3000\u200B\uFEFF');
+  -- Control characters, line breaks, and overrides that could reverse the text around them.
+  unsafe text := E'[\u0001-\u001F\u007F-\u009F\u2028-\u202E\u2066-\u2069]';
+  -- Everything Unicode treats as a space or as invisible, and the blank Braille character.
+  -- This is fine inside a text, but there must be something else to see.
+  only_invisible text := E'^[ \u00A0\u00AD\u034F\u061C\u115F\u1160\u1680\u17B4\u17B5\u180B-\u180F'
+    || E'\u2000-\u200F\u202F\u205F-\u206F\u2800\u3000\u3164\uFE00-\uFE0F\uFEFF\uFFA0\uFFF0-\uFFF8'
+    || E'\U0001BCA0-\U0001BCA3\U0001D173-\U0001D17A\U000E0000-\U000E0FFF]*$';
 begin
-  if coalesce(length(cleaned), 0) not between 1 and max_length then
+  if cleaned is null or length(cleaned) > max_length
+    or cleaned ~ unsafe or cleaned ~ only_invisible then
     raise exception '%', error;
   end if;
   return cleaned;
@@ -100,6 +108,9 @@ begin
   values (new_pact.id, me, private.clean_text(nickname, 24, 'bad_nickname'));
 
   return new_pact.slug;
+exception when foreign_key_violation then
+  -- The account was deleted, but its session still works.
+  raise exception 'not_signed_in';
 end
 $$;
 
@@ -134,6 +145,9 @@ begin
 
   insert into public.members (pact_id, user_id, nickname)
   values (pact.id, me, private.clean_text(nickname, 24, 'bad_nickname'));
+exception when foreign_key_violation then
+  -- The account was deleted, but its session still works.
+  raise exception 'not_signed_in';
 end
 $$;
 
