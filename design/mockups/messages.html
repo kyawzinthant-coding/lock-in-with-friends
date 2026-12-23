@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFD23F">
+  <meta name="robots" content="noindex">
+  <title>Messages and loading</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="states">
+<main>
+<p class="state-label">The pact didn’t start</p>
+<article class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <h2 class="goal">No sugar</h2>
+  </header>
+
+  <section class="message">
+    <h2>This pact didn’t start</h2>
+    <p>Only Aung joined before Jan 1, and a pact needs 2 people.</p>
+  </section>
+
+  <div class="actions">
+    <form action="create.html">
+      <button class="button">Start a pact</button>
+    </form>
+  </div>
+</article>
+
+<p class="state-label">The pact is full, signed out</p>
+<article class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <h2 class="goal">No sugar</h2>
+    <p class="starts">Starts Jan 1, in 9 days</p>
+  </header>
+
+  <section class="message">
+    <h2>This pact is full</h2>
+    <p>All 20 spots are taken. You can start your own.</p>
+  </section>
+
+  <div class="actions">
+    <form action="create.html">
+      <button class="button">Start a pact</button>
+    </form>
+    <p class="bar-note">Already in? Sign in.</p>
+    <form action="waiting.html">
+      <button class="button google is-second">
+        <img src="google-g.png" alt="">
+        Continue with Google
+      </button>
+    </form>
+  </div>
+</article>
+
+<p class="state-label">Pact not found</p>
+<article class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <h2 class="goal">No pact here</h2>
+  </header>
+
+  <section class="message">
+    <h2>Check the link</h2>
+    <p>Part of it may be missing. Ask your friend to send it again.</p>
+  </section>
+
+  <div class="actions">
+    <form action="create.html">
+      <button class="button">Start a pact</button>
+    </form>
+  </div>
+</article>
+
+<p class="state-label">Check-in failed. The rest of the board stays as it was</p>
+<article class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <h2 class="goal">No sugar</h2>
+    <p class="day">
+      <span class="day-label">Day</span>
+      <span class="day-number">12</span>
+      <span class="day-total">of 30</span>
+      <span class="slot">Not yet<br>today</span>
+    </p>
+  </header>
+
+  <div class="actions">
+    <p class="bar-note" role="alert"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg> <span><b>That didn’t save.</b> Check your connection and try again.</span></p>
+    <button class="button" type="button">Try again</button>
+    <button class="button is-second" type="button">Nudge the group</button>
+  </div>
+</article>
+
+<p class="state-label">Saving a check-in</p>
+<article class="screen">
+  <div class="actions">
+    <button class="button is-saving" type="button" aria-disabled="true">Saving…</button>
+    <button class="button is-second" type="button">Nudge the group</button>
+  </div>
+</article>
+
+<p class="state-label">Loading</p>
+<article class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <span class="blank" style="width:180px;height:40px;margin-top:4px"></span>
+    <span class="blank" style="width:150px;height:140px;margin-top:36px"></span>
+  </header>
+
+  <section class="board" aria-busy="true">
+    <p class="status" role="status">Loading the board</p>
+    <ul aria-hidden="true" style="margin-top:8px">
+      <li class="row"><span class="blank" style="width:90px"></span><span class="blank" style="width:40px;height:32px"></span><span class="blank" style="width:76px"></span></li>
+      <li class="row"><span class="blank" style="width:60px"></span><span class="blank" style="width:40px;height:32px"></span><span class="blank" style="width:76px"></span></li>
+      <li class="row"><span class="blank" style="width:80px"></span><span class="blank" style="width:40px;height:32px"></span><span class="blank" style="width:76px"></span></li>
+    </ul>
+  </section>
+</article>
+
+</main>
+</body>
+</html>

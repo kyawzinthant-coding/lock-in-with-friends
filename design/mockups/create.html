@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFD23F">
+  <meta name="robots" content="noindex">
+  <title>Start a pact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <h1 class="goal">Start a pact</h1>
+    <p class="rule">30 days. Miss 3 and you’re out.</p>
+  </header>
+
+  <form class="fields" id="create" action="waiting-alone.html" novalidate>
+    <div class="field">
+      <label for="goal">Goal</label>
+      <p class="hint" id="goal-hint">Like “No sugar”</p>
+      <input id="goal" name="goal" type="text" value="" aria-describedby="goal-hint">
+    </div>
+    <div class="field">
+      <label for="dare">Dare for the first one out</label>
+      <p class="hint" id="dare-hint">Like “sing karaoke at Siam”</p>
+      <input id="dare" name="dare" type="text" value="" aria-describedby="dare-hint">
+    </div>
+    <div class="field">
+      <label for="start">First day</label>
+      <p class="hint" id="start-hint">From tomorrow to Jan 22</p>
+      <input id="start" name="start" type="date" value="2027-01-01" aria-describedby="start-hint" min="2026-12-24" max="2027-01-22">
+    </div>
+    <div class="field">
+      <label for="nickname">Your nickname</label>
+      <p class="hint" id="nickname-hint">Friends see this, never your email or photo</p>
+      <input id="nickname" name="nickname" type="text" value="Aung" aria-describedby="nickname-hint" autocomplete="nickname">
+    </div>
+  </form>
+
+  <div class="actions">
+    <button class="button" form="create">Create pact</button>
+  </div>
+</main>
+</body>
+</html>
