@@ -146,6 +146,7 @@ for (const command of allowed)
 test('blocks file tools on .env files', () => {
   assert.equal(file('Read', { file_path: '/app/.env' }).status, 2)
   assert.equal(file('Edit', { file_path: '/app/.env.local' }).status, 2)
+  assert.equal(file('Write', { file_path: '/app/.env.local' }).status, 2)
   assert.equal(file('Grep', { pattern: 'KEY', path: '/app/.env' }).status, 2)
   assert.equal(file('Grep', { pattern: 'KEY', glob: '.env*' }).status, 2)
 })

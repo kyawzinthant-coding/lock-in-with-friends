@@ -3,6 +3,11 @@
 A starting direction proposed by Claude. Brian has not approved the look yet.
 The rules and screen states come from the design spec, which wins if they disagree.
 
+Name on screen: "Lock in with friends". "Pact" is the thing friends join. The goal is
+the headline on pact pages and share cards, with the app name as one small line. The
+name is large only on signed-out Home, where it may wrap to two lines. Home-screen
+icon label: "Lock in".
+
 ## Feel
 
 Friends in their 20s in Bangkok open a link from a group chat. It should feel like
