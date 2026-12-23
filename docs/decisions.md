@@ -24,3 +24,5 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 | 2026-12-23 | Trial plan for the pact rules | Approved | Brian |
 | 2026-12-23 | App name on screen | "Lock in with friends". "Pact" stays the word for the thing | brian agent |
 | 2026-12-23 | Database for development | A hosted Supabase project. No Docker | Brian |
+| 2026-12-23 | Look of the first three screens | Approved with six fixes. Brian should still look at the board and invite | brian agent |
+| 2026-12-23 | Invite start line | Date and days left, such as "Starts Jan 1, in 9 days" | brian agent |
