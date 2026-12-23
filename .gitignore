@@ -1,0 +1,20 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Secrets. Only the example file, which has no real values, is committed.
+.env*
+!.env.example
+
+# Diffs saved for the code-reviewer agent
+.review/
+
+.claude/settings.local.json
+.DS_Store
