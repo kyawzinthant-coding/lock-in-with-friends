@@ -36,6 +36,8 @@ const blocked = {
     'timeout 10 git push origin main',
     '{ git push origin main; }',
     'for b in main; do git push origin main; done',
+    'env -C dir git push origin main',
+    'nohup nice -n 5 git push origin main',
     'git push --all origin',
     'gh repo create x --public --source . --push',
   ],
@@ -73,12 +75,23 @@ const blocked = {
     'vercel deploy --prod',
     'npx vercel@latest --prod',
     'pnpm dlx vercel deploy --target=production',
+    'pnpm -C dir dlx vercel --prod',
     'vercel promote abc',
     'vercel rollback',
   ],
   'remote database change': [
     'supabase db push',
     'pnpm supabase db push',
+    'pnpm -C .worktrees/app dlx supabase db push',
+    'pnpm --filter web supabase db push',
+    'env -u FOO supabase db push',
+    'timeout -s KILL 60 supabase db push',
+    'npx -c "supabase db push"',
+    'npm exec --call="supabase db push"',
+    'env -S "supabase db push"',
+    'sudo -u me -H supabase db push',
+    'curl -sX DELETE https://api.supabase.com/v1/projects/abc',
+    "curl -sSLd '{}' https://api.supabase.com/v1/projects",
     'npx supabase@latest db push --include-all',
     'supabase db reset --linked',
     'supabase db reset --remote',
@@ -139,6 +152,15 @@ const allowed = [
   'supabase db reset --db-url postgres://postgres:postgres@127.0.0.1:54322/postgres',
   'supabase db push --local',
   'supabase login',
+  'supabase help db',
+  'supabase functions new hello',
+  'pnpm add -D supabase vercel',
+  'npm view vercel version',
+  'time grep -rn vercel docs',
+  'pnpm -C dir test',
+  'pnpm --filter web build',
+  'env -u FOO node server.js',
+  'curl -fsSL https://api.github.com/repos/me/app',
   'supabase projects list',
   'supabase migration list --remote',
   'npx supabase@latest --output-format json projects list',
@@ -173,7 +195,7 @@ describe('guard', { concurrency: 6 }, () => {
     assert.equal((await file('Edit', { file_path: '/app/.env.local' })).status, 2)
     assert.equal((await file('Write', { file_path: '/app/.env.local' })).status, 2)
     assert.equal((await file('Grep', { pattern: 'KEY', path: '/app/.env' })).status, 2)
-    for (const glob of ['.env*', '*', '**/*', '.*', '**/.e*', '*.local', '*.{ts,local}', '**'])
+    for (const glob of ['.env*', '*', '**/*', '.*', '**/.e*', '*.local', '*.{ts,local}', '**', '*.ts,.env.local', '*.json .env*', '*.md,*', '{src/*,.env}', '{app/.env,x}', '{a,{.env,b}}'])
       assert.equal((await file('Grep', { pattern: 'KEY', glob })).status, 2, glob)
   })
 
@@ -181,7 +203,7 @@ describe('guard', { concurrency: 6 }, () => {
     assert.equal((await file('Read', { file_path: '/app/.env.example' })).status, 0)
     assert.equal((await file('Read', { file_path: '/app/src/env.ts' })).status, 0)
     assert.equal((await file('Grep', { pattern: '.env' })).status, 0)
-    for (const glob of ['*.ts', '**/*.{ts,tsx}', 'src/**/*.test.ts', '.env.example', '*.md'])
+    for (const glob of ['*.ts', '**/*.{ts,tsx}', 'src/**/*.test.ts', '.env.example', '*.md', '*.ts,*.tsx', '*.{css,md} *.json', 'src/**/{a,b}.ts'])
       assert.equal((await file('Grep', { pattern: 'KEY', glob })).status, 0, glob)
   })
 
