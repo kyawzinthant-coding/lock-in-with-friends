@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFD23F">
+  <meta name="robots" content="noindex">
+  <title>Your pacts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="screen">
+  <header class="head">
+    <p class="app-name">Lock in with friends</p>
+    <h1 class="goal">Your pacts</h1>
+  </header>
+
+  <section class="board" aria-label="Your pacts">
+    <ul>
+      <li>
+        <a class="pact" href="board-before.html">
+          <span>
+            <span class="name">No sugar</span>
+            <span class="status"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.8 2.7"/></svg> Not yet today</span>
+          </span>
+          <span class="pact-day"><span class="count">12</span><br>of 30 days</span>
+        </a>
+      </li>
+      <li>
+        <a class="pact" href="board-done.html">
+          <span>
+            <span class="name">Read 10 pages</span>
+            <span class="status is-done"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.2l2.4 2.4 4.6-4.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Done today</span>
+          </span>
+          <span class="pact-day"><span class="count">5</span><br>of 30 days</span>
+        </a>
+      </li>
+      <li>
+        <a class="pact" href="waiting.html">
+          <span>
+            <span class="name">Up by 6</span>
+            <span class="status">Starts Jan 20</span>
+          </span>
+          <span class="pact-day"><span class="count">8</span><br>days to go</span>
+        </a>
+      </li>
+      <li>
+        <a class="pact" href="eliminated.html">
+          <span>
+            <span class="name">No phone in bed</span>
+            <span class="status is-out">You’re out</span>
+          </span>
+          <span class="pact-day"><span class="count">9</span><br>of 30 days</span>
+        </a>
+      </li>
+      <li>
+        <a class="pact" href="finished.html">
+          <span>
+            <span class="name">Walk every day</span>
+            <span class="status is-won">Finished. You won</span>
+          </span>
+          <span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <div class="quiet-row is-low">
+    <a class="quiet" href="privacy.html">Privacy</a>
+    <button class="quiet" type="button">Sign out</button>
+  </div>
+
+  <div class="actions">
+    <form action="create.html">
+      <button class="button">Start a pact</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>
