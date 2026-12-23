@@ -173,7 +173,7 @@ function daysBetween(from: string, to: string) {
   return (Date.parse(to) - Date.parse(from)) / (24 * 60 * 60 * 1000)
 }
 
-// The language and time zone are fixed, so the server and every phone write the same text.
-function formatDay(date: string) {
+// "Jan 1". The language and time zone are fixed, so the server and every phone write the same text.
+export function formatDay(date: string) {
   return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 }

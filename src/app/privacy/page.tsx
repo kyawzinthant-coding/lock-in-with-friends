@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Header } from '../../components/header'
+import { QuietLink } from '../../components/quiet'
 import { Screen } from '../../components/screen'
 
 // Placeholder. The app cannot launch until this is a real address.
@@ -54,12 +54,7 @@ export default function PrivacyPage() {
       </div>
 
       <div className="px-5 py-1">
-        <Link
-          href="/"
-          className="inline-flex min-h-12 items-center text-status leading-[1.3] text-muted underline underline-offset-3"
-        >
-          Back to home
-        </Link>
+        <QuietLink href="/">Back to home</QuietLink>
       </div>
     </Screen>
   )
