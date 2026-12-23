@@ -5,21 +5,20 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 ## Waiting for the real Brian
 
-These are more likely to delay the launch than the code. In the order to do them. Items 4, 5 and 7 need no setup, so they can be answered any time.
+These are more likely to delay the launch than the code. In the order to do them. Items 2, 3 and 5 need no setup, so they can be answered any time.
 
-1. **Supabase login:** run `npx supabase login`. Claude found no login on this Mac, and does not know of a project for this app yet.
-2. **Supabase project:** may Claude create a free one, and may the hook allow `supabase db push` to that project only? If friends will use the same project at launch, the hook closes again before the first real pact. If launch gets its own project, the migration must be applied there too.
-3. **Database:** look at the migration, let it be applied, and merge its pull request. The app cannot be merged before that.
-4. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
-5. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
-6. **Accounts and settings,** which only Brian should handle:
+1. **Database:** merge pull request 3. Its migration is already applied to the development project, and the hosted checks are in the pull request. The app cannot be merged before that.
+2. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
+3. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
+4. **Accounts and settings,** which only Brian should handle:
    - Google Cloud: create the sign-in client, and publish the consent screen. In "Testing", only listed people can sign in.
    - Supabase: add the Google client ID and secret, and allow the return address `/auth/callback` with a `?next=` part.
    - Vercel: create the project, and add the Supabase address and key.
-7. **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
+5. **Launch without some images?** Can we launch with a text link preview and one fixed image, and add the per-pact preview and the story images in January? The stand-in recommends yes. It delays two things the spec lists under "Sharing", so only Brian can decide. Until then they stay in scope and are built last.
 
 Not blocking anything:
 
+- **Which database at launch:** if friends use `lock-in-with-friends-dev`, the hook's exception must be removed before the first real pact. If launch gets its own project, the migration must be applied there too.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **The look:** see `design/screenshots/board-done-390.png` and `invite-390.png`.
 - **Security updates:** turn on Dependabot alerts in the GitHub repo settings. They warn when Next.js or another package needs a security update.
@@ -49,3 +48,5 @@ Not blocking anything:
 | 2026-12-23 | Database tests | Run in PGlite, a Postgres inside Node. The app itself uses only Supabase | brian agent |
 | 2026-12-23 | Text limits | Goal 60 characters, dare 80, nickname 24 | brian agent |
 | 2026-12-23 | Joining twice, creator leaving | Joining twice changes nothing. The creator can leave before the start | brian agent |
+| 2026-12-23 | Supabase setup | A new free organization, and the project `lock-in-with-friends-dev` in Singapore. The hook allows `supabase db push` to that project only | Brian |
+| 2026-12-23 | Pull request 3's migration | Claude may apply it to that project | Brian |

@@ -216,7 +216,12 @@ function checkBash(command) {
   return parse(command).map(checkCommand).find(Boolean)
 }
 
+// Brian allowed migrations on the development project on 2026-12-23. The whole command must match,
+// before any parsing, so nothing else can be added to it. Remove this before real people use that database.
+const DEV_PUSH = /^npx --yes supabase@3\.8\.0 db push --remote=ohocukocfuurqlomrybn --(dry-run|yes)$/
+
 function check({ tool_name: tool, tool_input: input }) {
+  if (tool === 'Bash' && DEV_PUSH.test(input.command)) return
   if (tool === 'Bash') return checkBash(input.command)
   if ([input.file_path, input.path].some((p) => p && isEnvFile(p))) return 'Do not read or edit .env files. Use .env.example.'
   if (input.glob && globHitsEnvFile(input.glob)) return 'This would search .env files. Name the file type, such as "*.ts".'
