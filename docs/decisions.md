@@ -7,7 +7,7 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 These are more likely to delay the launch than the code. In the order to do them. Items 2, 3 and 5 need no setup, so they can be answered any time.
 
-1. **Database:** merge pull request 3 once Claude has applied its migration and reported the checks. The app cannot be merged before that.
+1. **Database:** merge pull request 3. Its migration is already applied to the development project, and the hosted checks are in the pull request. The app cannot be merged before that.
 2. **Contact address** for the privacy page, where people ask for deletion. It will be public. The app cannot launch without it.
 3. **App name:** confirm "Lock in with friends" before Google sign-in and Vercel are set up, because friends may see it in both.
 4. **Accounts and settings,** which only Brian should handle:
@@ -21,6 +21,8 @@ Not blocking anything:
 - **Which database at launch:** if friends use `lock-in-with-friends-dev`, the hook's exception must be removed before the first real pact. If launch gets its own project, the migration must be applied there too.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **The look:** see `design/screenshots/board-done-390.png` and `invite-390.png`.
+- **Security updates:** turn on Dependabot alerts in the GitHub repo settings. They warn when Next.js or another package needs a security update.
+- **Deleting an account mid-pact** removes that person and their check-ins, which can change the result. In a two-person pact, the other person then sees "didn't start". If the person who owes the dare is deleted, the dare moves to the next one out. The alternative is to keep an unnamed "Someone" in their place.
 
 ## Decided
 
@@ -42,5 +44,9 @@ Not blocking anything:
 | 2026-12-23 | App plan | Approved after nine changes. Endings ship as a second pull request | brian agent |
 | 2026-12-23 | Tab left open past midnight | The page refreshes when people come back to it. A late tap is refused with a short message | brian agent |
 | 2026-12-23 | Name on the invite | The database says who created the pact, so "Aung wants you in" is always true. Replaces the idea of using the first person on the list | Claude, agreed by brian agent |
+| 2026-12-23 | Database plan | Approved with six changes, for writing and testing the code only | brian agent |
+| 2026-12-23 | Database tests | Run in PGlite, a Postgres inside Node. The app itself uses only Supabase | brian agent |
+| 2026-12-23 | Text limits | Goal 60 characters, dare 80, nickname 24 | brian agent |
+| 2026-12-23 | Joining twice, creator leaving | Joining twice changes nothing. The creator can leave before the start | brian agent |
 | 2026-12-23 | Supabase setup | A new free organization, and the project `lock-in-with-friends-dev` in Singapore. The hook allows `supabase db push` to that project only | Brian |
 | 2026-12-23 | Pull request 3's migration | Claude may apply it to that project | Brian |
