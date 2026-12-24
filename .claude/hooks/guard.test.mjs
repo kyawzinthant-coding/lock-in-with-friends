@@ -4,9 +4,6 @@ import { describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 
 const guard = new URL('./guard.mjs', import.meta.url).pathname
-// The one approved way to change a hosted database.
-const PUSH = 'npx --yes supabase@3.8.0 db push --remote=ohocukocfuurqlomrybn'
-
 const run = (input) =>
   new Promise((resolve) => {
     const child = spawn('node', [guard])
@@ -84,32 +81,10 @@ const blocked = {
   ],
   'remote database change': [
     'supabase db push',
+    // Both were allowed until the app went live.
+    'npx --yes supabase@3.8.0 db push --remote=ohocukocfuurqlomrybn --dry-run',
+    'npx --yes supabase@3.8.0 db push --remote=ohocukocfuurqlomrybn --yes',
     'supabase db push --remote',
-    'supabase db push --remote=abcdefghijklmnopqrst',
-    'supabase db push --remote=ohocukocfuurqlomrybnx',
-    PUSH,
-    `${PUSH} --include-all`,
-    // Each of these is an approved command with one thing added.
-    `${PUSH} --yes --dry-run`,
-    `${PUSH} --yes --include-all`,
-    `${PUSH} --yes --include-roles`,
-    `${PUSH} --yes --include-seed`,
-    `${PUSH} --yes --skip-vault`,
-    `${PUSH} --yes --password x`,
-    `${PUSH} --yes --workdir /tmp`,
-    `${PUSH} --yes --profile x`,
-    `${PUSH} --yes --remote=abcdefghijklmnopqrst`,
-    `${PUSH} --yes >| log --remote=abcdefghijklmnopqrst`,
-    `${PUSH} --yes > >(tee log) --include-all`,
-    `${PUSH} --yes \`echo --include-seed\``,
-    `${PUSH} --yes \`true\` --include-all`,
-    `${PUSH} --yes $FLAGS`,
-    `${PUSH} --yes && supabase db reset --linked`,
-    `${PUSH} --yes\nsupabase db reset --linked`,
-    `echo --include-all | xargs ${PUSH} --yes`,
-    `SUPABASE_WORKDIR=/tmp ${PUSH} --yes`,
-    `supabase db reset --linked\n${PUSH} --yes`,
-    'supabase db push --remote=ohocukocfuurqlomrybn',
     'supabase db reset --remote=ohocukocfuurqlomrybn',
     'supabase migration down --remote=ohocukocfuurqlomrybn',
     'supabase db query --remote=ohocukocfuurqlomrybn "drop table pacts"',
@@ -184,8 +159,6 @@ const allowed = [
   'supabase db reset --local',
   'supabase db reset --db-url postgres://postgres:postgres@127.0.0.1:54322/postgres',
   'supabase db push --local',
-  `${PUSH} --dry-run`,
-  `${PUSH} --yes`,
   'supabase login',
   'supabase help db',
   'supabase functions new hello',
