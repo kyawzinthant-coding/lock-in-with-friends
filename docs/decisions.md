@@ -12,7 +12,6 @@ These are more likely to delay the launch than the code. In the order to do them
 
 Not blocking anything:
 
-- **Before the first real pact:** Claude removes the hook's exception for `lock-in-with-friends-dev`, because friends will use that project.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **The look:** see `design/screenshots/board-done-390.png` and `invite-390.png`.
 - **Security updates:** turn on Dependabot alerts in the GitHub repo settings. They warn when Next.js or another package needs a security update.
@@ -52,3 +51,4 @@ Not blocking anything:
 | 2026-12-24 | Where "One more miss and you're out" shows | Only in the bottom bar, above the button | brian agent |
 | 2026-12-24 | App name as a link to Home | On every pact screen except the invite. Not on Create, where a stray tap could lose typed text | brian agent |
 | 2026-12-24 | Where the app runs | Singapore, in `vercel.json`, next to the database. A check-in makes four database calls in a row | Claude, from the final review |
+| 2026-12-24 | Changing the live database | The hook's exception for `lock-in-with-friends-dev` is gone. From now on Brian applies database changes | Brian |
