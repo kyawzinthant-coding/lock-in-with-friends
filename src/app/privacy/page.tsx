@@ -3,8 +3,8 @@ import { Header } from '../../components/header'
 import { QuietLink } from '../../components/quiet'
 import { Screen } from '../../components/screen'
 
-// Placeholder. The app cannot launch until this is a real address.
-const CONTACT_ADDRESS = '[contact address]'
+// A dummy, chosen by Brian for now. Nobody reads it, so replace it before real people sign in.
+const CONTACT_ADDRESS = 'privacy@example.com'
 
 export const metadata: Metadata = { title: 'Privacy' }
 
