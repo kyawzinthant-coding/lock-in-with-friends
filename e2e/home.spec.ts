@@ -1,12 +1,20 @@
-import type { Page } from '@playwright/test'
-import { people, type FakeSupabase } from './fake-supabase'
+import type { Locator, Page } from '@playwright/test'
+import { crowd, people, type FakeSupabase } from './fake-supabase'
 import { expect, test } from './test'
 
 const { aung, may } = people
 const START = '2027-01-01'
 
+const SKY = 'rgb(174, 224, 255)'
+const SUN = 'rgb(255, 210, 31)'
+const FOG = 'rgb(217, 221, 224)'
+
+const PITCH =
+  'Pick a goal. Check in every day for 30 days. You get 3 lives and each missed day costs one. The first one out does a dare.'
+
 const signInButton = (page: Page) => page.getByRole('button', { name: 'Sign in with Google' })
 const pactLink = (page: Page, goal: string) => page.getByRole('link', { name: goal })
+const character = (box: Locator) => box.locator('svg[focusable]').innerHTML() // hearts and icons do not have this
 
 async function openHome(page: Page) {
   await page.goto('/')
@@ -16,10 +24,16 @@ async function openHome(page: Page) {
 
 test('signed out: the pitch, then sign in, then sign out', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Lock in with friends' })).toBeVisible()
-  await expect(page.getByText('Start a 30-day challenge.')).toBeVisible()
-  await expect(page.getByRole('listitem')).toHaveText([/^Alex.*12 check-ins/, /^Mia.*9 check-ins/, /^Sam.*3 check-ins/])
-  await expect(page.getByRole('listitem').filter({ hasText: 'Mia' })).toContainText('1 life left')
+  await expect(page.getByRole('heading', { level: 1, name: 'Lock in with friends', exact: true })).toBeVisible()
+  await expect(page.getByText(PITCH)).toBeVisible()
+  await expect(page.getByText('Like this one: No sugar, day 12')).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Example' }).getByRole('listitem')).toHaveText([
+    /^Alex\s*Done today\s*3 lives left$/,
+    /^Mia\s*Not yet today\s*1 life left$/,
+    /^Sam\s*Game over\s*No lives left\s*Out on day 6$/,
+  ])
+  await expect(page.getByText(/check-ins|Owes the dare/)).toHaveCount(0)
+  await expect(page.locator('html')).toHaveCSS('background-color', SUN)
   await expect(page.getByRole('link', { name: 'Start a challenge' })).toHaveAttribute('href', '/new')
 
   await signInButton(page).click()
@@ -27,6 +41,21 @@ test('signed out: the pitch, then sign in, then sign out', async ({ page }) => {
   await page.getByRole('button', { name: 'Sign out' }).click()
   await expect(signInButton(page)).toBeVisible()
 })
+
+for (const { width, height } of [{ width: 320, height: 568 }, { width: 375, height: 812 }, { width: 390, height: 664 }]) {
+  test(`signed out: the pitch, the example and "Start a challenge" show without scrolling at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    const start = page.getByRole('link', { name: 'Start a challenge' })
+    await expect(start).toBeInViewport({ ratio: 1 })
+    // None of these words may be behind the bar with the buttons. Under the letters, a line has 3 empty pixels.
+    const bar = (await page.locator('main > *').last().boundingBox())!
+    for (const text of [PITCH, 'Alex', '3 lives left', '1 life left', 'No lives left']) {
+      const box = (await page.getByText(text, { exact: true }).boundingBox())!
+      expect(box.y + box.height - 3, text).toBeLessThanOrEqual(bar.y)
+    }
+  })
+}
 
 test('a cancelled sign-in comes back with a message, and the next try works', async ({ page, supabase }) => {
   supabase.google = null
@@ -40,7 +69,7 @@ test('a cancelled sign-in comes back with a message, and the next try works', as
   await expect(page.getByText('Sign-in didn’t work')).toBeHidden()
 })
 
-test('your pacts, with where each one stands, and a link to it', async ({ page, supabase }) => {
+test('your pacts, with where each one stands, your lives, and a link to it', async ({ page, supabase }) => {
   const create = async (goal: string, start_date: string) => {
     await page.waitForTimeout(5) // Home shows the newest first, and the test database only counts whole milliseconds
     return supabase.as<string>(aung, 'create_pact', { goal, dare: 'sing karaoke', start_date, nickname: 'Aung' })
@@ -53,9 +82,131 @@ test('your pacts, with where each one stands, and a link to it', async ({ page, 
   await supabase.setToday(START)
 
   await openHome(page)
-  await expect(page.getByRole('listitem')).toHaveText([/Up by 6.*Starts Jan 20.*19.*days to go/, /No sugar.*Not yet today.*1.*of 30 days/, /Alone.*Didn’t start/])
+  await expect(page.getByRole('listitem')).toHaveText([
+    /Up by 6.*Starts Jan 20.*19.*days to go/,
+    /No sugar.*Not yet today.*3 lives left.*1.*of 30 days/,
+    /Alone.*Didn’t start$/,
+  ])
+  await expect(pactLink(page, 'Up by 6')).not.toContainText('left') // no lives before the start
+  // It didn’t start, so nobody waves: the face of "Not yet today", as on its own page. Aung was first in all three.
+  await expect(pactLink(page, 'Alone')).toHaveCSS('background-color', FOG)
+  expect(await character(pactLink(page, 'Alone'))).toBe(await character(pactLink(page, 'No sugar')))
+  expect(await character(pactLink(page, 'Alone'))).not.toBe(await character(pactLink(page, 'Up by 6')))
   await pactLink(page, 'No sugar').click()
   await expect(page).toHaveURL(`/p/${slug}`)
+})
+
+test('with one pact or none, Privacy and "Sign out" are just above the bottom bar', async ({ page, supabase }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const expectNoGap = async () => {
+    const link = (await page.getByRole('link', { name: 'Privacy' }).boundingBox())!
+    const signOut = (await page.getByRole('button', { name: 'Sign out' }).boundingBox())!
+    const bar = (await page.locator('main > *').last().boundingBox())!
+    for (const { y, height } of [link, signOut]) {
+      expect(y + height).toBeLessThanOrEqual(bar.y)
+      expect(y + height).toBeGreaterThanOrEqual(bar.y - 4)
+    }
+  }
+  await openHome(page)
+  await expectNoGap()
+
+  const input = { goal: 'No sugar', dare: 'sing karaoke', start_date: '2027-01-20', nickname: 'Aung' }
+  await supabase.setToday('2026-12-25')
+  await supabase.as(aung, 'create_pact', input)
+  await page.reload()
+  await expect(pactLink(page, 'No sugar')).toBeVisible()
+  await expectNoGap()
+})
+
+test('each pact has the color of your status and your own character, the same one as on its page', async ({ page, supabase }) => {
+  // One line per person, starting on January 1: "x" is a check-in. May is always the second who joined.
+  const pacts = [
+    { goal: 'Read', start: '2027-01-20', days: ['', ''], color: SKY, text: /Starts Jan 20/, lives: false },
+    { goal: 'Walk', days: ['xxxxx', 'xxxx'], color: SKY, text: /Not yet today.*3 lives left/, lives: true },
+    { goal: 'Swim', days: ['xxxxx', 'xx'], color: SKY, text: /Not yet today.*1 life left/, lives: true },
+    { goal: 'Cook', days: ['xxxxx', 'xxxxx'], color: SUN, text: /Done today.*3 lives left/, lives: true },
+    { goal: 'Sing', days: ['xxxxx', 'x', 'xxxxx'], color: FOG, text: /You’re out.*No lives left/, lives: true },
+    { goal: 'Draw', days: ['', 'xxx'], color: SUN, text: /Finished\. You won$/, lives: false },
+    { goal: 'Sleep', days: ['xxx', ''], color: SUN, text: /Finished$/, lives: false },
+    { goal: 'Study', days: ['', ''], color: FOG, text: /Finished$/, lives: false }, // nobody won
+  ]
+  await supabase.setToday('2026-12-25')
+  const slugs: string[] = []
+  for (const { goal, start, days } of pacts) {
+    const input = { goal, dare: 'sing karaoke', start_date: start ?? START, nickname: 'Aung' }
+    const slug = await supabase.as<string>(aung, 'create_pact', input)
+    await supabase.as(may, 'join_pact', { slug, nickname: 'May' })
+    if (days.length > 2) await supabase.as(crowd[0], 'join_pact', { slug, nickname: 'Su' })
+    slugs.push(slug)
+  }
+  for (let day = 0; day < 5; day++) {
+    await supabase.setToday(`2027-01-0${day + 1}`)
+    for (const [i, { days }] of pacts.entries()) {
+      for (const [j, person] of [aung, may, crowd[0]].entries()) {
+        if (days[j]?.[day] === 'x') await supabase.as(person, 'check_in', { slug: slugs[i] })
+      }
+    }
+  }
+
+  supabase.google = may
+  await openHome(page)
+  const onHome: string[] = []
+  for (const { goal, color, text, lives } of pacts) {
+    const link = pactLink(page, goal)
+    await expect(link).toHaveCSS('background-color', color)
+    await expect(link).toHaveText(text)
+    await expect(link.getByText(/(life|lives) left/)).toHaveCount(lives ? 1 : 0)
+    onHome.push(await character(link))
+  }
+
+  for (const [i, { goal, start, color }] of pacts.entries()) {
+    await page.goto(`/p/${slugs[i]}`)
+    await expect(page.locator('html')).toHaveCSS('background-color', color)
+    if (start) continue // before the start, this is about the color only
+    const panel = page.getByRole('region', { name: 'You', exact: true })
+    const you = panel.or(page.getByRole('listitem').filter({ hasText: 'May You' }))
+    expect(await character(you), goal).toBe(onHome[i])
+  }
+})
+
+test.describe('at 320 pixels', () => {
+  test.use({ viewport: { width: 320, height: 568 } })
+
+  for (const goal of ['W'.repeat(60), 'ออกกำลังกายทุกวันตอนเช้าก่อนไปทำงานและไม่กินน้ำตาลเลยนะ', 'နေ့တိုင်းမနက်စောစောထပြီး လေ့ကျင့်ခန်းလုပ်မယ် သကြားမစားဘူး']) {
+    test(`your pacts: nothing overlaps or sticks out with the goal ${goal}`, async ({ page, supabase }) => {
+      await supabase.setToday('2026-12-31')
+      const input = { goal, dare: 'sing karaoke', start_date: START, nickname: 'Aung' }
+      const slug = await supabase.as<string>(aung, 'create_pact', input)
+      await supabase.as(may, 'join_pact', { slug, nickname: 'May' })
+      await supabase.setToday(START)
+      await openHome(page)
+
+      const link = page.getByRole('listitem').getByRole('link')
+      await expect(link).toContainText(goal)
+      const box = (part: Locator) => part.evaluate((element) => {
+        const range = document.createRange() // the text itself, which can stick out of its element
+        range.selectNodeContents(element)
+        const { left, right, top, bottom } = range.getBoundingClientRect()
+        return { left, right, top, bottom }
+      })
+      const [name, number, whole] = [await box(link.locator('bdi')), await box(link.getByText('of 30 days')), (await link.boundingBox())!]
+      const picture = (await link.locator('svg[focusable]').boundingBox())!
+      expect(name.left).toBeGreaterThanOrEqual(picture.x + picture.width)
+      expect(name.right).toBeLessThanOrEqual(number.left)
+      expect(number.right).toBeLessThanOrEqual(320)
+      expect(name.top).toBeGreaterThanOrEqual(whole.y)
+      expect(name.bottom).toBeLessThanOrEqual((await box(link.getByText('Not yet today'))).top)
+    })
+  }
+})
+
+test('Privacy: what others see, and no address that nobody reads', async ({ page }) => {
+  await page.goto('/privacy')
+  const main = page.getByRole('main')
+  await expect(main).toContainText('the check-ins and the lives left.')
+  await expect(main).toContainText('We’re still setting up a contact address. It will be here soon.')
+  await expect(main).toContainText('Goals and dares you wrote stay in the challenge for your friends, but are no longer linked to you.')
+  expect(await main.innerHTML()).not.toContain('example.com') // also not inside a link
 })
 
 test('a tab left open shows the new day, also if the phone was offline at first', async ({ page, context, supabase }) => {

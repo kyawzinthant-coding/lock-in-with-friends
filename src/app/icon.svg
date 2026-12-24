@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#ffd23f"/>
-  <!-- The miss X. Its corners stay inside a circle 80% as wide as the icon. -->
-  <path transform="translate(64 64) scale(16)" d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z" fill="#171717" stroke="#171717" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect width="512" height="512" fill="#ffd21f"/>
+  <!-- The last heart, with the eyes of the crew. It stays inside a circle 80% as wide as the icon. -->
+  <g transform="translate(64 72) scale(16)">
+    <path d="M12 20.6C6.4 16.8 2 12.8 2 8.2 2 5 4.4 2.6 7.3 2.6c2 0 3.7 1 4.7 2.8 1-1.8 2.7-2.8 4.7-2.8C19.6 2.6 22 5 22 8.2c0 4.6-4.4 8.6-10 12.4Z" fill="#ff3b45" stroke="#1a1a1a" stroke-width="1.7" stroke-linejoin="round"/>
+    <circle cx="8" cy="9" r="3.7" fill="#fff" stroke="#1a1a1a" stroke-width=".7"/>
+    <circle cx="15.7" cy="8.6" r="3.1" fill="#fff" stroke="#1a1a1a" stroke-width=".7"/>
+    <circle cx="8.8" cy="9.8" r="1.8" fill="#1a1a1a"/>
+    <circle cx="15.2" cy="9.3" r="1.6" fill="#1a1a1a"/>
+  </g>
 </svg>

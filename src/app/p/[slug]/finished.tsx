@@ -26,7 +26,7 @@ export function Finished({ view, signedIn, inApp }: Props) {
       </Header>
       <Board rows={view.rows} label="Winners" />
       <DareBand {...view.dareBand} />
-      <BottomBar>
+      <BottomBar pair={view.you !== null}>
         {view.you ? (
           <>
             <ButtonLink href={createPath({ goal: view.goal, dare: view.dare })}>Run it back?</ButtonLink>
