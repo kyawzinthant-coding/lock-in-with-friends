@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { BottomBar } from '../components/bottom-bar'
 import { ButtonLink } from '../components/button'
-import { Count } from '../components/count'
 import { Header } from '../components/header'
 import { LoadingBoard } from '../components/loading-board'
 import { Message } from '../components/message'
@@ -18,7 +17,7 @@ import { signOut } from './auth/actions'
 export async function SignedInHome() {
   const pacts = (await getMyPacts()).map(getPactView)
   return (
-    <Screen>
+    <Screen color="sky">
       <RefreshOnReturn />
       <Header title="Your challenges" />
 
@@ -56,19 +55,17 @@ function PactLink({ pact }: { pact: PactView }) {
   return (
     <Link
       href={`/p/${pact.slug}`}
-      className="grid min-h-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-line py-3 active:bg-gray"
+      className="grid min-h-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-ink py-3"
     >
       <div>
-        <p className={`mb-0.5 font-display text-2xl font-extrabold wrap-anywhere ${lines}`}>
+        <p className={`mb-0.5 font-display text-2xl font-normal wrap-anywhere ${lines}`}>
           <bdi>{pact.goal}</bdi>
         </p>
         <StatusLine status={pactStatus(pact)} />
       </div>
       {days && (
-        <div className="text-right text-label text-muted">
-          <div className="text-ink">
-            <Count>{days.number}</Count>
-          </div>
+        <div className="text-right text-label">
+          <div className="font-display text-4xl leading-none font-normal">{days.number}</div>
           {days.label}
         </div>
       )}

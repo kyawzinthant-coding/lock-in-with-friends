@@ -16,13 +16,13 @@ export type PactData = {
 
 export type MemberRow = {
   id: string
+  place: number // in the joining order, from 0. It picks the character, so it must not follow the sorting
   nickname: string
   isYou: boolean
   checkIns: number
-  misses: number
+  lives: number // 3 to 0
   outOnDay: number | null
   status: 'joined' | 'done' | 'not-yet' | 'out' | 'made-it' | 'outlasted' | 'won-out'
-  lastChance: boolean // your own row, 2 misses, not checked in today
   owesDare: boolean // false on every row when everyone owes it, as in the mockup
 }
 
@@ -54,16 +54,15 @@ export function getPactView(data: PactData): PactView {
   const rows = members
     .map((member, i): MemberRow => {
       const { checkIns, misses, outOnDay } = state.members[i] // same order as members
-      const status = getStatus(state.members[i], state)
       return {
         id: member.id,
+        place: i,
         nickname: member.nickname,
         isYou: member.isYou,
         checkIns,
-        misses,
+        lives: MAX_MISSES - misses,
         outOnDay,
-        status,
-        lastChance: member.isYou && status === 'not-yet' && misses === MAX_MISSES - 1,
+        status: getStatus(state.members[i], state),
         owesDare: state.dareIds.includes(member.id) && !everyoneOwes,
       }
     })

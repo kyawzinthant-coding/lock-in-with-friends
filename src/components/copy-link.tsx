@@ -35,7 +35,7 @@ export function CopyLink({ path, look }: { path: string; look?: 'main' | 'second
       </span>
       {/* A link with Burmese text can be very long, so this box scrolls instead of growing. */}
       {linkToSelect && (
-        <p role="alert" className="max-h-20 overflow-y-auto text-status wrap-anywhere select-all">
+        <p role="alert" className="col-span-full max-h-20 overflow-y-auto text-note wrap-anywhere select-all">
           {linkToSelect}
         </p>
       )}

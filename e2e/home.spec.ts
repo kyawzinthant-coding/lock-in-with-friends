@@ -19,7 +19,7 @@ test('signed out: the pitch, then sign in, then sign out', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Lock in with friends' })).toBeVisible()
   await expect(page.getByText('Start a 30-day challenge.')).toBeVisible()
   await expect(page.getByRole('listitem')).toHaveText([/^Alex.*12 check-ins/, /^Mia.*9 check-ins/, /^Sam.*3 check-ins/])
-  await expect(page.getByRole('img', { name: '2 misses' })).toBeVisible()
+  await expect(page.getByRole('listitem').filter({ hasText: 'Mia' })).toContainText('1 life left')
   await expect(page.getByRole('link', { name: 'Start a challenge' })).toHaveAttribute('href', '/new')
 
   await signInButton(page).click()

@@ -12,7 +12,7 @@ let pact: string // the address of the pact that "play" made
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const link = (page: Page, name: string) => page.getByRole('link', { name, exact: true })
 const row = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
-const result = (page: Page) => page.getByRole('heading', { level: 2 })
+const result = (page: Page) => page.locator('header').getByRole('heading', { level: 2 }) // "Game over" is a heading too
 const january = (day: number) => new Date(Date.UTC(2027, 0, day)).toISOString().slice(0, 10)
 const x = (days: number) => 'x'.repeat(days)
 

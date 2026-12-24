@@ -72,7 +72,7 @@ export function CreateForm({ filled, first, last }: Props) {
 
   return (
     <>
-      <form id="create" ref={form} onSubmit={save} noValidate className="grid gap-6 px-5 pt-5 pb-4">
+      <form id="create" ref={form} onSubmit={save} noValidate className="mt-4 grid grow content-start gap-5.5 bg-white px-side pt-5 pb-6">
         <Field
           name="goal"
           label="Goal"

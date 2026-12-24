@@ -7,7 +7,7 @@ import { Screen } from '../components/screen'
 
 export default function LoadError({ retry }: { retry: () => void }) {
   return (
-    <Screen>
+    <Screen color="fog">
       <Header title="That didn’t load" />
       <BottomBar>
         <Button onClick={retry}>Try again</Button>

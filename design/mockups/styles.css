@@ -389,7 +389,7 @@ h1, .display { font-family: var(--display); font-weight: 400; line-height: 1; ov
 }
 
 /* A phone on its side: a pinned panel would cover everything. */
-@media (max-height: 440px) { .panel { position: static; } }
+@media (max-height: 440px) { .panel { position: relative; } }
 
 /* ---------- messages.html only ---------- */
 

@@ -1,12 +1,12 @@
 import { BottomBar } from '../../../components/bottom-bar'
 import { DareBand } from '../../../components/dare-band'
 import { GoogleButton } from '../../../components/google-button'
-import { HeaderBand, StartLine } from '../../../components/header'
+import { DayLine, HeaderBand, Title } from '../../../components/header'
 import { JoinedList } from '../../../components/joined-list'
 import { OpenInBrowser } from '../../../components/open-in-browser'
 import { QuietLink } from '../../../components/quiet'
 import { SignInNote } from '../../../components/sign-in-note'
-import { goalSize, needsTallLines } from '../../../lib/goal-size'
+import { needsTallLines } from '../../../lib/goal-size'
 import type { PactView } from '../../../lib/pact-view'
 import { signIn } from '../../auth/actions'
 
@@ -20,9 +20,9 @@ export function Invite({ view, inApp, typedNickname }: Props) {
     <>
       <HeaderBand>
         <InvitedBy name={view.inviter} />
-        <BigGoal goal={view.goal} />
-        <StartLine>{view.startLine}</StartLine>
-        <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">
+        <Title text={view.goal} look="goal" />
+        <DayLine>{view.startLine}</DayLine>
+        <p className="mt-2 mb-4 text-lead font-bold text-balance">
           Check in daily for 30 days. Miss 3 and you’re out.
         </p>
       </HeaderBand>
@@ -48,25 +48,11 @@ export function Invite({ view, inApp, typedNickname }: Props) {
 }
 
 function InvitedBy({ name }: { name: string | null }) {
-  const look = 'mt-4 font-display font-bold wrap-anywhere'
-  if (name === null) {
-    // Smaller on small phones, so it stays on one line.
-    return <p className={`${look} text-[1.625rem] leading-[1.1] max-[359px]:text-[23px]`}>Your friends want you in</p>
-  }
+  const look = 'mt-4 font-display font-normal wrap-anywhere'
+  if (name === null) return <p className={`${look} text-[1.625rem] leading-[1.1]`}>Your friends want you in</p>
   return (
     <p className={`${look} text-[1.625rem] ${needsTallLines(name) ? 'leading-normal' : 'leading-[1.1]'}`}>
       <bdi>{name}</bdi> wants you in
     </p>
-  )
-}
-
-function BigGoal({ goal }: { goal: string }) {
-  let look = 'text-big leading-none tracking-[-0.02em]'
-  if (goalSize(goal) === 'huge') look = 'text-huge leading-[0.75] tracking-[-0.01em] font-stretch-75%'
-  else if (needsTallLines(goal)) look = 'text-big leading-normal'
-  return (
-    <h1 className={`mt-2 font-display font-extrabold wrap-anywhere text-balance ${look}`}>
-      <bdi>{goal}</bdi>
-    </h1>
   )
 }

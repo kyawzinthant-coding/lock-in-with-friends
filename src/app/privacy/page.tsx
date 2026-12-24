@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Header } from '../../components/header'
+import { Header, Lead } from '../../components/header'
 import { QuietLink } from '../../components/quiet'
 import { Screen } from '../../components/screen'
 
@@ -10,11 +10,9 @@ export const metadata: Metadata = { title: 'Privacy' }
 
 export default function PrivacyPage() {
   return (
-    <Screen>
+    <Screen color="sky">
       <Header title="Privacy">
-        <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">
-          Friends see your nickname. They never see your email or photo.
-        </p>
+        <Lead>Friends see your nickname. They never see your email or photo.</Lead>
       </Header>
 
       <div className="px-5 pt-1 pb-6">
@@ -63,7 +61,7 @@ export default function PrivacyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mt-6 font-display text-[1.375rem] leading-[1.2] font-extrabold">{title}</h2>
+      <h2 className="mt-6 font-display text-[1.375rem] leading-[1.2] font-normal">{title}</h2>
       {children}
     </section>
   )
@@ -71,7 +69,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Item({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <li className="mt-2 border-t border-line pt-2">
+    <li className="mt-2">
       <b>{title}</b> {children}
     </li>
   )

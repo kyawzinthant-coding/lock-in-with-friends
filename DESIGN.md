@@ -50,9 +50,8 @@ Thai and Burmese text always has 1.5 line height.
 
 Choosing the goal size:
 
-- **Huge:** Latin letters and digits that fit on one line, 4.2em at most. "No sugar" is 4.1em. Widths in em, rounded up:
-  `il` .25, `jI` .28, `f` .45, `r1` .48, `ct` .53, `ezsv` .54, other small letters .58, `m` .80, `w` .82,
-  capitals and digits .72, `M` .84, `W` .93, space .19. This replaces the table in `src/lib/goal-size.ts`.
+- **Huge:** Latin letters and digits that fit on one line, 4.2em at most. "No sugar" is 4.1em.
+  `src/lib/goal-size.ts` has the measured width of each letter.
 - **Small:** over 24 characters.
 - **Normal:** everything else, and every shorter goal in Thai or Burmese.
 

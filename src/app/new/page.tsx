@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { BottomBar } from '../../components/bottom-bar'
+import { BottomBar, Note } from '../../components/bottom-bar'
 import { CleanAddress } from '../../components/clean-address'
 import { GoogleButton } from '../../components/google-button'
-import { Header } from '../../components/header'
+import { Header, Lead } from '../../components/header'
 import { OpenInBrowser } from '../../components/open-in-browser'
 import { Screen } from '../../components/screen'
 import { SignInNote } from '../../components/sign-in-note'
@@ -27,10 +27,10 @@ export default async function CreatePage({ searchParams }: PageProps<'/new'>) {
   const mustSignIn = !user || signin === 'expired' || signin === 'failed'
 
   return (
-    <Screen>
+    <Screen color="sky">
       <CleanAddress part="signin" />
       <Header title="Start a challenge">
-        <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">30 days. Miss 3 and you’re out.</p>
+        <Lead>30 days. Miss 3 and you’re out.</Lead>
       </Header>
       {mustSignIn ? <SignInBar path={createPath(typed)} /> : <Form typed={typed} firstName={user.firstName} />}
     </Screen>
@@ -57,7 +57,7 @@ async function SignInBar({ path }: { path: string }) {
       ) : (
         <>
           <SignInNote />
-          <p className="text-status leading-[1.35]">Sign in to start your challenge.</p>
+          <Note>Sign in to start your challenge.</Note>
           <form action={signIn.bind(null, path)}>
             <GoogleButton>Continue with Google</GoogleButton>
           </form>

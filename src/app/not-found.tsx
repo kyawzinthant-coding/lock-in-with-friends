@@ -6,7 +6,7 @@ import { Screen } from '../components/screen'
 
 export default function NotFound() {
   return (
-    <Screen>
+    <Screen color="sky">
       <Header title="No challenge here" />
       <Message title="Check the link">
         <p>Part of it may be missing. Ask your friend to send it again.</p>

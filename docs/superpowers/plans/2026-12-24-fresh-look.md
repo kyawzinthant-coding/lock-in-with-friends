@@ -28,7 +28,7 @@
 ## Review Focus
 
 - A big group sorted by check-ins: every friend keeps the same character on the board, in the panel, on Home and on the finished page.
-- A failed or late check-in: no jump, no yellow, and the panel keeps its height.
+- A failed or late check-in: no jump and no yellow. Only the note above the buttons makes the panel taller, as in `messages.html`.
 - The page is opened again after a check-in: yellow and "Done today" at once, without the animation.
 - Long names, 60-character goals, Thai and Burmese on a 320px phone: nothing is cut off or overlaps, and "Out on day 22" stays on one line.
 - A very short window, such as a phone on its side: the panel is not pinned and everything can be reached.
@@ -82,6 +82,7 @@
 
 - [ ] Update the tests first: the new pitch, the example without check-in counts, lives and page color on "Your challenges", crowns and Game over on the finished page.
 - [ ] Build the screens in `home-signed-out`, `home-signed-in`, `home-empty`, `finished`, `finished-early`, `finished-no-dare`, `finished-nobody-wins` and `privacy`.
+- [ ] On the privacy page, remove the placeholder `privacy@example.com`, because nobody reads it. Under "How to delete it" say: "We’re still setting up a contact address. It will be here soon. Once you write to us from the email you sign in with, we’ll remove your sign-in details, nicknames and check-ins." Keep the sentence about goals and dares. Test that no `example.com` address is on the page.
 - [ ] Export the pictures from `design/mockups/icon.svg` and `design/link-preview.html` at the sizes the current files have.
 
 ### After the tasks

@@ -6,8 +6,9 @@ import { CleanAddress } from '../../../components/clean-address'
 import { RefreshOnReturn } from '../../../components/refresh-on-return'
 import { Screen } from '../../../components/screen'
 import { isInAppBrowser } from '../../../lib/in-app-browser'
-import { getPactView, type PactData } from '../../../lib/pact-view'
+import { getPactView, type PactView } from '../../../lib/pact-view'
 import { getPact, getUser } from '../../../lib/pacts'
+import { pageColor } from '../../../lib/status'
 import { DidNotStart } from './did-not-start'
 import { Finished } from './finished'
 import { Full } from './full'
@@ -45,29 +46,39 @@ export default async function PactPage({ params, searchParams }: Props) {
   if (!pact) notFound()
 
   return (
-    <Screen>
+    <>
       <RefreshOnReturn />
       <CleanAddress part="signin" />
       {user && <CleanAddress part="nickname" />}
-      <Stage pact={pact} user={user} typedNickname={typeof nickname === 'string' ? nickname : undefined} />
-    </Screen>
+      <Stage view={getPactView(pact)} user={user} typedNickname={typeof nickname === 'string' ? nickname : undefined} />
+    </>
   )
 }
 
 type StageProps = {
-  pact: PactData
+  view: PactView
   user: { firstName: string } | null
   typedNickname?: string // typed before the sign-in expired, see useShowNewState
 }
 
+function Stage(props: StageProps) {
+  const { view } = props
+  // This one has its own <Screen>, because its color changes in the browser when you check in.
+  if (view.stage === 'active' && view.you) return <Playing view={view} you={view.you} />
+  return (
+    <Screen color={pageColor(view)}>
+      <StageContent {...props} />
+    </Screen>
+  )
+}
+
 // "Who sees what" in DESIGN.md. Each screen has its own file.
-async function Stage({ pact, user, typedNickname }: StageProps) {
-  const view = getPactView(pact)
+async function StageContent({ view, user, typedNickname }: StageProps) {
   if (view.stage === 'did-not-start') return <DidNotStart view={view} />
 
   const inApp = isInAppBrowser((await headers()).get('user-agent') ?? '')
   if (view.stage === 'finished') return <Finished view={view} signedIn={user !== null} inApp={inApp} />
-  if (view.you) return view.stage === 'active' ? <Playing view={view} you={view.you} /> : <Waiting view={view} />
+  if (view.you) return <Waiting view={view} />
   if (view.stage === 'active') return <Watching view={view} signedIn={user !== null} inApp={inApp} />
   if (view.isFull) return <Full view={view} signedIn={user !== null} inApp={inApp} />
   if (user) return <Join view={view} nickname={typedNickname ?? user.firstName} />

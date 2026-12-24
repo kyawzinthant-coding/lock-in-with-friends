@@ -1,8 +1,8 @@
-import { BottomBar } from '../../../components/bottom-bar'
+import { BottomBar, Note } from '../../../components/bottom-bar'
 import { ButtonLink } from '../../../components/button'
 import { CopyLink } from '../../../components/copy-link'
 import { GoogleButton } from '../../../components/google-button'
-import { Header, StartLine } from '../../../components/header'
+import { DayLine, Header } from '../../../components/header'
 import { Message } from '../../../components/message'
 import { SignInNote } from '../../../components/sign-in-note'
 import type { PactView } from '../../../lib/pact-view'
@@ -14,8 +14,8 @@ type Props = { view: PactView; signedIn: boolean; inApp: boolean }
 export function Full({ view, signedIn, inApp }: Props) {
   return (
     <>
-      <Header title={view.goal} linkHome>
-        <StartLine>{view.startLine}</StartLine>
+      <Header title={view.goal} look="goal" linkHome>
+        <DayLine>{view.startLine}</DayLine>
       </Header>
       <Message title="This challenge is full">
         <p>All {view.rows.length} spots are taken. You can start your own.</p>
@@ -36,7 +36,7 @@ function SignIn({ slug }: { slug: string }) {
     <>
       <SignInNote />
       <StartYourOwn />
-      <p className="text-status leading-[1.35]">Already in? Sign in.</p>
+      <Note>Already in? Sign in.</Note>
       <form action={signIn.bind(null, `/p/${slug}`)}>
         <GoogleButton look="second">Continue with Google</GoogleButton>
       </form>
@@ -48,7 +48,7 @@ function SignIn({ slug }: { slug: string }) {
 function OpenElsewhere({ slug }: { slug: string }) {
   return (
     <>
-      <p className="text-status leading-[1.35]">Already in? Open in your browser.</p>
+      <Note>Already in? Open in your browser.</Note>
       <CopyLink path={`/p/${slug}`} />
     </>
   )

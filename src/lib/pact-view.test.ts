@@ -49,13 +49,13 @@ test('the board from the mockup', () => {
     result: null,
     dareBand: { label: 'First one out:', text: 'sing karaoke at Siam' },
   })
-  const no = { isYou: false, lastChance: false, owesDare: false }
-  const may = { ...no, id: '2', nickname: 'May', isYou: true, checkIns: 9, misses: 2, outOnDay: null, status: 'not-yet', lastChance: true }
+  const no = { isYou: false, owesDare: false }
+  const may = { ...no, id: '2', place: 1, nickname: 'May', isYou: true, checkIns: 9, lives: 1, outOnDay: null, status: 'not-yet' }
   expect(pact.rows).toEqual([
-    { ...no, id: '4', nickname: 'Aung', checkIns: 12, misses: 0, outOnDay: null, status: 'done' },
-    { ...no, id: '3', nickname: 'Su', checkIns: 11, misses: 0, outOnDay: null, status: 'not-yet' },
+    { ...no, id: '4', place: 3, nickname: 'Aung', checkIns: 12, lives: 3, outOnDay: null, status: 'done' },
+    { ...no, id: '3', place: 2, nickname: 'Su', checkIns: 11, lives: 3, outOnDay: null, status: 'not-yet' },
     may,
-    { ...no, id: '1', nickname: 'Ko Ko', checkIns: 3, misses: 3, outOnDay: 6, status: 'out', owesDare: true },
+    { ...no, id: '1', place: 0, nickname: 'Ko Ko', checkIns: 3, lives: 0, outOnDay: 6, status: 'out', owesDare: true },
   ])
   expect(pact.you).toEqual(may)
 })
@@ -65,16 +65,25 @@ test('row order: most check-ins, then joining order, then the latest out first',
   expect(pact.rows.map((row) => row.nickname)).toEqual(['B', 'A', 'Few', 'Out6', 'Too6', 'Out4'])
 })
 
-test('the last chance warning is only for you, with 2 misses and no check-in today', () => {
-  const warned = (lines: Record<string, string>, you?: string) =>
-    view(lines, 3, { you }).rows.filter((row) => row.lastChance).map((row) => row.nickname)
+test('a place is where someone joined, and stays with them when the board is sorted', () => {
+  const places = (lines: Record<string, string>, today: number) =>
+    view(lines, today).rows.map(({ nickname, place }) => [nickname, place])
 
-  expect(warned({ May: '..', Su: '..' }, 'May')).toEqual(['May'])
-  expect(warned({ May: '..x', Su: '..' }, 'May')).toEqual([])
-  expect(warned({ May: 'x.', Su: '..' }, 'May')).toEqual([])
-  expect(warned({ May: '..', Su: '..' })).toEqual([])
-  // Two misses at the end of the pact is no longer a warning.
-  expect(view({ May: `..${x(28)}`, Su: x(30) }, 31, { you: 'May' }).you?.lastChance).toBe(false)
+  // The first two who joined are out, so they are at the end.
+  expect(places({ Out4: 'x...', Out6: 'xxx...', Few: 'xxx.xxx', Most: x(7) }, 8)).toEqual([
+    ['Most', 3],
+    ['Few', 2],
+    ['Out6', 1],
+    ['Out4', 0],
+  ])
+  expect(places({ A: '', B: '' }, 0)).toEqual([['A', 0], ['B', 1]])
+  expect(view({ Loser: '', Winner: x(30) }, 31).rows.map((row) => row.place)).toEqual([1, 0])
+})
+
+test('everyone starts with 3 lives, and each miss costs one', () => {
+  const pact = view({ None: x(4), One: '.xxx', Two: '..xx', Three: '...' }, 5)
+  expect(pact.rows.map(({ nickname, lives }) => [nickname, lives])).toEqual([['None', 3], ['One', 2], ['Two', 1], ['Three', 0]])
+  expect(view({ A: '' }, 0).rows[0].lives).toBe(3)
 })
 
 test('people who are not members have no row of their own', () => {
