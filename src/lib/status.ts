@@ -19,7 +19,8 @@ export function memberStatus({ status, outOnDay }: MemberRow): Status {
     case 'outlasted':
       return { text: 'Outlasted everyone', look: 'won' }
     case 'won-out':
-      return { text: `Won. Out on day ${outOnDay}`, look: 'won' }
+      // \u00A0 is a space that never breaks across lines.
+      return { text: `Won. Out\u00A0on\u00A0day\u00A0${outOnDay}`, look: 'won' }
     case 'joined': // before the start there is no board, only a list of names
       return { text: 'Joined', look: 'quiet' }
   }
