@@ -25,7 +25,12 @@ Friends make a 30-day pact, check in daily, and the first one out does a dare.
 ## Commands
 
 - `pnpm install`: install dependencies.
+- `pnpm dev`: run the app while you work on it.
+- `pnpm build`: build the app for production.
+- `pnpm start`: run the built app.
 - `pnpm lint`: check the code with ESLint.
 - `pnpm typecheck`: check types with TypeScript.
 - `pnpm test`: run the unit tests in `src`.
+- `pnpm e2e`: build the app and run the tests in `e2e` in this Mac's Chrome. CI does not run them.
+  Faster: `pnpm build`, then `pnpm playwright test --fully-parallel --shard=1/2 --output=test-results/1` and part 2 side by side.
 - `node --test .claude/hooks/*.test.mjs scripts/*.test.mjs`: test the hook and merge script. Run it after changing either.

@@ -22,5 +22,4 @@ jobs:
       - run: pnpm test
       # The safety hook and merge script. They use Node's test runner, not Vitest.
       - run: node --test .claude/hooks/*.test.mjs scripts/*.test.mjs
-      # Does nothing until Next.js adds a build script.
-      - run: pnpm run --if-present build
+      - run: pnpm build

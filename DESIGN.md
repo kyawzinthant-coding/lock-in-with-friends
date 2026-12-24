@@ -44,7 +44,7 @@ Both fall back to Noto Sans Thai and Noto Sans Myanmar.
 
 Choosing the invite goal size:
 
-- **Huge:** one or two words in Latin letters, 6 letters or fewer each. "No sugar" fits.
+- **Huge:** one or two short words in Latin letters, if each fits on one line of a 320px phone. That is about 5 letters, fewer with "m" or "w". "No sugar" fits. "Runner" and "Mommy" do not. `src/lib/goal-size.ts` has the measured widths.
 - **Big:** everything else.
 - Goals in Thai or Burmese never use huge, and need 1.5 line height on every screen.
 
@@ -101,8 +101,8 @@ Choosing the invite goal size:
 - **Member row:** name, status, check-in count, three Xs. Thin divider above. "You" is an ink tag.
 - **Row order:** people still in come first, by most check-ins, then by who joined first. People who
   are out go below, latest out first.
-- **Warning:** "One more miss and you're out" shows only on your own row, when you have 2 misses and
-  have not checked in today.
+- **Warning:** "One more miss and you're out" shows only in the bottom bar, right above the main button,
+  when you have 2 misses and have not checked in today.
 - **Misses:** three X outlines that fill in red, left to right. Screen readers hear "2 misses".
 - **Out:** name and count turn muted, the Xs stay red. Whoever owes the dare gets a tilted red tag.
 - **Dare band:** ink, with the dare in yellow. Last on the board, right under the header on the

@@ -1,0 +1,19 @@
+import { BottomBar } from '../components/bottom-bar'
+import { ButtonLink } from '../components/button'
+import { Header } from '../components/header'
+import { Message } from '../components/message'
+import { Screen } from '../components/screen'
+
+export default function NotFound() {
+  return (
+    <Screen>
+      <Header title="No pact here" />
+      <Message title="Check the link">
+        <p>Part of it may be missing. Ask your friend to send it again.</p>
+      </Message>
+      <BottomBar>
+        <ButtonLink href="/new">Start a pact</ButtonLink>
+      </BottomBar>
+    </Screen>
+  )
+}
