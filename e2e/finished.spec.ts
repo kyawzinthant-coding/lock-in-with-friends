@@ -51,7 +51,7 @@ async function openAs(page: Page, supabase: FakeSupabase, person: typeof aung) {
   supabase.google = person
   await page.goto('/')
   await button(page, 'Sign in with Google').click()
-  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your challenges' })).toBeVisible()
   await page.goto(pact)
 }
 
@@ -67,7 +67,7 @@ test('after day 30: who won, who owes the dare, and what to do next', async ({ p
   await expect(page.getByText('Ko Ko owes the dare:')).toBeVisible()
   await expect(link(page, 'Run it back?')).toBeInViewport({ ratio: 1 })
   await expect(button(page, 'Share the result')).toBeInViewport({ ratio: 1 })
-  await expect(link(page, 'Start a pact')).toBeHidden()
+  await expect(link(page, 'Start a challenge')).toBeHidden()
 })
 
 test('"Run it back?" opens Create with the same goal and dare, and a new date', async ({ page, supabase }) => {
@@ -75,7 +75,7 @@ test('"Run it back?" opens Create with the same goal and dare, and a new date', 
   await play(supabase, 31, MADE_IT, text)
   await openAs(page, supabase, may)
   await link(page, 'Run it back?').click()
-  await expect(page.getByRole('heading', { name: 'Start a pact' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Start a challenge' })).toBeVisible()
   await expect(page.getByLabel('Goal')).toHaveValue(text.goal)
   await expect(page.getByLabel('Dare')).toHaveValue(text.dare)
   await expect(page.getByLabel('First day')).toHaveValue(startDates(new Date()).preset)
@@ -131,7 +131,7 @@ test.describe('who is looking', () => {
   })
 
   for (const visitor of ['signed out', 'signed in, but not a member']) {
-    test(`${visitor}: the same page with only "Start a pact"`, async ({ page, supabase }) => {
+    test(`${visitor}: the same page with only "Start a challenge"`, async ({ page, supabase }) => {
       await play(supabase, 31, MADE_IT)
       if (visitor === 'signed out') await page.goto(pact)
       else await openAs(page, supabase, stranger)
@@ -140,20 +140,20 @@ test.describe('who is looking', () => {
       await expect(page.getByText('You', { exact: true })).toBeHidden()
       await expect(page.getByRole('button')).toHaveCount(0)
       await expect(link(page, 'Run it back?')).toBeHidden()
-      await expect(link(page, 'Start a pact')).toHaveAttribute('href', '/new')
+      await expect(link(page, 'Start a challenge')).toHaveAttribute('href', '/new')
     })
   }
 
   test.describe('inside another app', () => {
     test.use({ userAgent: LINE })
 
-    test('"Copy link" instead of "Start a pact"', async ({ page, context, supabase, baseURL }) => {
+    test('"Copy link" instead of "Start a challenge"', async ({ page, context, supabase, baseURL }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write'])
       await play(supabase, 31, MADE_IT)
       await page.goto(`${pact}?fbclid=1`)
       await expect(result(page)).toHaveText('Aung, Su and May won')
       await expect(page.getByText('Open in your browser to start')).toBeVisible()
-      await expect(link(page, 'Start a pact')).toBeHidden()
+      await expect(link(page, 'Start a challenge')).toBeHidden()
       await button(page, 'Copy link').click()
       await expect(button(page, 'Link copied')).toBeVisible()
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${baseURL}${pact}`)

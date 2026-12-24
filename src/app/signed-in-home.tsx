@@ -20,7 +20,7 @@ export async function SignedInHome() {
   return (
     <Screen>
       <RefreshOnReturn />
-      <Header title="Your pacts" />
+      <Header title="Your challenges" />
 
       {/* "grow" takes the spare height, so the quiet links sit just above the bottom bar. */}
       <div className="grow">{pacts.length > 0 ? <PactList pacts={pacts} /> : <NoPacts />}</div>
@@ -32,7 +32,7 @@ export async function SignedInHome() {
         </form>
       </div>
       <BottomBar>
-        <ButtonLink href="/new">Start a pact</ButtonLink>
+        <ButtonLink href="/new">Start a challenge</ButtonLink>
       </BottomBar>
     </Screen>
   )
@@ -40,7 +40,7 @@ export async function SignedInHome() {
 
 function PactList({ pacts }: { pacts: PactView[] }) {
   return (
-    <ul aria-label="Your pacts" className="px-5 pt-3">
+    <ul aria-label="Your challenges" className="px-5 pt-3">
       {pacts.map((pact) => (
         <li key={pact.slug}>
           <PactLink pact={pact} />
@@ -79,7 +79,7 @@ function PactLink({ pact }: { pact: PactView }) {
 
 function NoPacts() {
   return (
-    <Message title="No pacts yet">
+    <Message title="No challenges yet">
       <p>Start one and send it to your group chat.</p>
       <p>Got a link from a friend? Open it to join.</p>
     </Message>

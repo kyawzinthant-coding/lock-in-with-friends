@@ -387,7 +387,7 @@ test.describe('people who are not signed-in members', () => {
     await expect(row(page, 'May')).not.toContainText('You')
     await expect(emptyStamp(page)).toBeHidden()
     await expect(checkInButton(page)).toBeHidden()
-    await expect(page.getByText('In this pact? Sign in to check in.')).toBeVisible()
+    await expect(page.getByText('In this challenge? Sign in to check in.')).toBeVisible()
 
     supabase.google = null
     await googleButton(page).click()
@@ -404,7 +404,7 @@ test.describe('people who are not signed-in members', () => {
     await play(supabase, 1, { aung: 'x' })
     await openAs(page, supabase, crowd[0])
     await expect(page.getByText('Too late to join, but you can watch.')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Start a pact' })).toHaveAttribute('href', '/new')
+    await expect(page.getByRole('link', { name: 'Start a challenge' })).toHaveAttribute('href', '/new')
     await expect(row(page, 'Aung')).toContainText('Done today')
     await expect(checkInButton(page)).toBeHidden()
     await expect(emptyStamp(page)).toBeHidden()
@@ -551,7 +551,7 @@ test('tapping the app name opens Home', async ({ page, supabase }) => {
   await play(supabase, 1, {})
   await openAs(page, supabase, may)
   await header(page).getByRole('link', { name: 'Lock in with friends' }).click()
-  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your challenges' })).toBeVisible()
   await expect(page).toHaveURL('/')
 })
 

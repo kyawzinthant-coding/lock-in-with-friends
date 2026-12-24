@@ -15,7 +15,7 @@ import { startDates } from '../../lib/start-dates'
 import { signIn } from '../auth/actions'
 import { CreateForm } from './create-form'
 
-export const metadata: Metadata = { title: 'Start a pact' }
+export const metadata: Metadata = { title: 'Start a challenge' }
 
 // The address can fill in the fields: "Run it back?" uses that, and so does signing in halfway.
 export default async function CreatePage({ searchParams }: PageProps<'/new'>) {
@@ -29,7 +29,7 @@ export default async function CreatePage({ searchParams }: PageProps<'/new'>) {
   return (
     <Screen>
       <CleanAddress part="signin" />
-      <Header title="Start a pact">
+      <Header title="Start a challenge">
         <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">30 days. Miss 3 and you’re out.</p>
       </Header>
       {mustSignIn ? <SignInBar path={createPath(typed)} /> : <Form typed={typed} firstName={user.firstName} />}
@@ -57,7 +57,7 @@ async function SignInBar({ path }: { path: string }) {
       ) : (
         <>
           <SignInNote />
-          <p className="text-status leading-[1.35]">Sign in to start your pact.</p>
+          <p className="text-status leading-[1.35]">Sign in to start your challenge.</p>
           <form action={signIn.bind(null, path)}>
             <GoogleButton>Continue with Google</GoogleButton>
           </form>

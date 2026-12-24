@@ -113,7 +113,7 @@ export function CreateForm({ filled, first, last }: Props) {
           </ErrorNote>
         )}
         <Button form="create" saving={saving}>
-          Create pact
+          Create challenge
         </Button>
       </BottomBar>
     </>

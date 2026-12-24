@@ -16,7 +16,7 @@ export function Waiting({ view }: { view: PactView }) {
       </Header>
       {view.rows.length === 1 && (
         <Message title="Only you so far">
-          <p>A pact needs 2 people. If nobody joins before {view.startDay}, it won’t start.</p>
+          <p>A challenge needs 2 people. If nobody joins before {view.startDay}, it won’t start.</p>
         </Message>
       )}
       <JoinedList rows={view.rows} />

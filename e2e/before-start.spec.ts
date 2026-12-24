@@ -60,7 +60,7 @@ test('a friend opens the link, signs in, joins and is on the list', async ({ pag
 test('leaving works, and so does joining again', async ({ page, supabase }) => {
   await supabase.as(may, 'join_pact', { slug, nickname: 'Ma May' })
   await openAs(page, supabase, may)
-  await button(page, 'Leave this pact').click()
+  await button(page, 'Leave this challenge').click()
   await expect(joinButton(page)).toBeVisible()
   await expect(page.getByRole('listitem')).toHaveText(['Ko Aung'])
   expect(await members(supabase)).toHaveLength(1)
@@ -73,12 +73,12 @@ test('leaving works, and so does joining again', async ({ page, supabase }) => {
 test('leaving fails: say so, stay on the list, and the next try works', async ({ page, supabase }) => {
   await openAs(page, supabase, aung)
   await page.route(`**${pact}`, (route) => route.abort())
-  await button(page, 'Leave this pact').click()
+  await button(page, 'Leave this challenge').click()
   await expect(page.getByText(NOT_SAVED)).toBeVisible()
   await expect(stamp(page)).toBeVisible()
 
   await page.unrouteAll()
-  await button(page, 'Leave this pact').click()
+  await button(page, 'Leave this challenge').click()
   await expect(joinButton(page)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Joined' })).toBeHidden() // nobody is left
   expect(await members(supabase)).toEqual([])
@@ -172,8 +172,8 @@ test.describe('joining goes wrong', () => {
     await openAs(page, supabase, may)
     await fillUp(supabase)
     await joinButton(page).click()
-    await expect(heading(page, 'This pact is full')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Start a pact' })).toBeVisible()
+    await expect(heading(page, 'This challenge is full')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Start a challenge' })).toBeVisible()
   })
 
   test('the pact starts first', async ({ page, supabase }) => {
@@ -219,7 +219,7 @@ test('leaving after the start changes nothing and shows the started pact', async
   await supabase.as(may, 'join_pact', { slug, nickname: 'May' })
   await openAs(page, supabase, may)
   await supabase.setToday('2027-01-01')
-  await button(page, 'Leave this pact').click()
+  await button(page, 'Leave this challenge').click()
   await expect(page.getByText('Day 1 of 30')).toBeVisible()
   await expect(button(page, 'I did it today')).toBeVisible()
   expect(await members(supabase)).toHaveLength(2)
@@ -228,7 +228,7 @@ test('leaving after the start changes nothing and shows the started pact', async
 test('a full pact: signed out, signed in, and as a member', async ({ page, supabase }) => {
   await fillUp(supabase)
   await page.goto(pact)
-  await expect(heading(page, 'This pact is full')).toBeVisible()
+  await expect(heading(page, 'This challenge is full')).toBeVisible()
   await expect(page.getByText('Already in? Sign in.')).toBeVisible()
 
   supabase.google = null
@@ -236,9 +236,9 @@ test('a full pact: signed out, signed in, and as a member', async ({ page, supab
   await expect(page.getByText('Sign-in didn’t work. Try again.')).toBeVisible()
 
   await openAs(page, supabase, may)
-  await expect(heading(page, 'This pact is full')).toBeVisible()
+  await expect(heading(page, 'This challenge is full')).toBeVisible()
   await expect(page.getByText('Already in?')).toBeHidden()
-  await expect(page.getByRole('link', { name: 'Start a pact' })).toHaveAttribute('href', '/new')
+  await expect(page.getByRole('link', { name: 'Start a challenge' })).toHaveAttribute('href', '/new')
 
   await page.context().clearCookies()
   await openAs(page, supabase, aung)
@@ -249,15 +249,15 @@ test('a full pact: signed out, signed in, and as a member', async ({ page, supab
 test('a pact that did not start, with one person or nobody', async ({ page, supabase }) => {
   await supabase.setToday('2027-01-01')
   await page.goto(pact)
-  await expect(heading(page, 'This pact didn’t start')).toBeVisible()
-  await expect(page.getByText('Only Ko Aung joined before Jan 1, and a pact needs 2 people.')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Start a pact' })).toBeVisible()
+  await expect(heading(page, 'This challenge didn’t start')).toBeVisible()
+  await expect(page.getByText('Only Ko Aung joined before Jan 1, and a challenge needs 2 people.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Start a challenge' })).toBeVisible()
 
   await supabase.setToday('2026-12-31')
   await supabase.as(aung, 'leave_pact', { slug })
   await supabase.setToday('2027-01-01')
   await page.reload()
-  await expect(page.getByText('Nobody joined before Jan 1, and a pact needs 2 people.')).toBeVisible()
+  await expect(page.getByText('Nobody joined before Jan 1, and a challenge needs 2 people.')).toBeVisible()
 })
 
 test('a pact that is running or over shows something true, never an error', async ({ page, supabase }) => {
@@ -339,11 +339,11 @@ test.describe('inside another app, where Google refuses sign-in', () => {
 
     await fillUp(supabase)
     await page.reload()
-    await expect(heading(page, 'This pact is full')).toBeVisible()
+    await expect(heading(page, 'This challenge is full')).toBeVisible()
     await expect(page.getByText('Already in? Open in your browser.')).toBeVisible()
     await expect(button(page, 'Copy link')).toBeVisible()
     await expect(googleButton(page)).toBeHidden()
-    await expect(page.getByRole('link', { name: 'Start a pact' })).toBeHidden()
+    await expect(page.getByRole('link', { name: 'Start a challenge' })).toBeHidden()
   })
 })
 
@@ -396,7 +396,7 @@ test.describe('the message after a sign-in that failed', () => {
     await expect(failed(page)).toBeVisible()
     await expect(page).toHaveURL('/')
 
-    await page.getByRole('link', { name: 'Start a pact' }).click()
+    await page.getByRole('link', { name: 'Start a challenge' }).click()
     await expect(googleButton(page)).toBeVisible()
     await page.goBack()
     await expect(button(page, 'Sign in with Google')).toBeVisible()
@@ -409,9 +409,9 @@ test.describe('the message after a sign-in that failed', () => {
   test('on Create, after Supabase refused a sign-in that looks valid', async ({ page, supabase }) => {
     await page.goto('/new?goal=No+sugar&dare=sing')
     await googleButton(page).click()
-    await expect(button(page, 'Create pact')).toBeVisible()
+    await expect(button(page, 'Create challenge')).toBeVisible()
     supabase.refuseTokens()
-    await button(page, 'Create pact').click()
+    await button(page, 'Create challenge').click()
     await expect(page.getByText('You were signed out.')).toBeVisible()
     await expect(page).not.toHaveURL(/signin/)
     await expect(googleButton(page)).toBeVisible()
@@ -424,7 +424,7 @@ test.describe('the message after a sign-in that failed', () => {
     supabase.google = aung
     await googleButton(page).click()
     await expect(page.getByLabel('Goal')).toHaveValue('No sugar')
-    await button(page, 'Create pact').click()
+    await button(page, 'Create challenge').click()
     await expect(page).toHaveURL(/\/p\//)
   })
 })

@@ -17,7 +17,7 @@ export function Full({ view, signedIn, inApp }: Props) {
       <Header title={view.goal} linkHome>
         <StartLine>{view.startLine}</StartLine>
       </Header>
-      <Message title="This pact is full">
+      <Message title="This challenge is full">
         <p>All {view.rows.length} spots are taken. You can start your own.</p>
       </Message>
       <BottomBar>
@@ -28,7 +28,7 @@ export function Full({ view, signedIn, inApp }: Props) {
 }
 
 function StartYourOwn() {
-  return <ButtonLink href="/new">Start a pact</ButtonLink>
+  return <ButtonLink href="/new">Start a challenge</ButtonLink>
 }
 
 function SignIn({ slug }: { slug: string }) {

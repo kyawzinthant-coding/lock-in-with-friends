@@ -37,7 +37,7 @@ export function Finished({ view, signedIn, inApp }: Props) {
         ) : inApp && !signedIn ? (
           <OpenInBrowser title="Open in your browser to start" path={path} />
         ) : (
-          <ButtonLink href="/new">Start a pact</ButtonLink>
+          <ButtonLink href="/new">Start a challenge</ButtonLink>
         )}
       </BottomBar>
     </>

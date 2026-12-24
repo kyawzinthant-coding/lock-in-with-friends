@@ -23,14 +23,14 @@ export function Watching({ view, signedIn, inApp }: Props) {
         {signedIn ? (
           <>
             <p className="text-status leading-[1.35]">Too late to join, but you can watch.</p>
-            <ButtonLink href="/new">Start a pact</ButtonLink>
+            <ButtonLink href="/new">Start a challenge</ButtonLink>
           </>
         ) : inApp ? (
           <OpenInBrowser title="Open in your browser to check in" path={path} />
         ) : (
           <>
             <SignInNote />
-            <p className="text-status leading-[1.35]">In this pact? Sign in to check in.</p>
+            <p className="text-status leading-[1.35]">In this challenge? Sign in to check in.</p>
             <form action={signIn.bind(null, path)}>
               <GoogleButton>Continue with Google</GoogleButton>
             </form>
