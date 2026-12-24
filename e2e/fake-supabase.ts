@@ -46,9 +46,10 @@ export async function startFakeSupabase(port: number, db: TestDb) {
   }
   const codes = new Map<string, { person: Person; challenge: string | null }>()
   const refreshTokens = new Map<string, Person>()
+  const replacedBy = new Map<string, { token: string; reply: Reply }>() // used refresh tokens, and what they gave
   const accessTokens = new Map<string, { person: Person; expires: number; refresh_token: string }>()
 
-  function newSession(person: Person, seconds = 3600): Reply {
+  function newSession(person: Person, seconds = 3600, oldToken?: string): Reply {
     const user_metadata = {
       full_name: person.name,
       name: person.name,
@@ -67,7 +68,9 @@ export async function startFakeSupabase(port: number, db: TestDb) {
     accessTokens.set(access_token, { person, expires: expires_at, refresh_token })
     refreshTokens.set(refresh_token, person)
     const body = { access_token, refresh_token, token_type: 'bearer', expires_in: seconds, expires_at, user }
-    return { status: 200, body }
+    const reply = { status: 200, body }
+    if (oldToken) replacedBy.set(oldToken, { token: refresh_token, reply })
+    return reply
   }
 
   // The app sends the browser here. The real one shows Google's page first.
@@ -84,7 +87,8 @@ export async function startFakeSupabase(port: number, db: TestDb) {
     return { status: 302, location: back.href }
   }
 
-  // Codes and refresh tokens work once.
+  // Codes and refresh tokens work once. But like the real one, the token before the newest gives the newest again,
+  // for an app that never got the answer: https://supabase.com/docs/guides/auth/sessions
   function token(grant: string | null, body: Record<string, string>): Reply {
     if (grant === 'pkce') {
       const saved = codes.get(body.auth_code)
@@ -93,9 +97,11 @@ export async function startFakeSupabase(port: number, db: TestDb) {
       if (saved?.challenge !== challenge) return authError('bad_code_verifier')
       return newSession(saved.person, controls.signInSeconds)
     }
+    const replaced = replacedBy.get(body.refresh_token)
+    if (replaced && refreshTokens.has(replaced.token)) return replaced.reply
     const person = refreshTokens.get(body.refresh_token)
     refreshTokens.delete(body.refresh_token)
-    return person ? newSession(person) : authError('refresh_token_not_found')
+    return person ? newSession(person, 3600, body.refresh_token) : authError('refresh_token_not_found')
   }
 
   async function rpc(name: string, args: Record<string, unknown>, userId: string | null): Promise<Reply> {

@@ -5,35 +5,26 @@
 <head>
   <meta charset="utf-8">
   <title>Link preview, 1200 x 630</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
   <style>
-    body {
-      display: flex;
-      align-items: center;
-      gap: 80px;
-      box-sizing: border-box;
-      width: 1200px;
-      height: 630px;
-      margin: 0;
-      padding: 0 80px;
-      background: #ffd23f;
-      color: #171717;
-    }
-    svg {
-      flex: none;
-      width: 400px;
-    }
-    p {
-      margin: 0;
-      font: 800 220px/0.82 "Bricolage Grotesque", sans-serif;
-      font-stretch: 75%;
-      letter-spacing: 0.005em;
-    }
+    body { position: relative; box-sizing: border-box; width: 1200px; height: 630px; margin: 0; padding: 40px 64px; overflow: hidden; background: #ffd21f; color: #1a1a1a; }
+    p { margin: 0; font: 400 206px/0.84 "Bagel Fat One", sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+    p span { display: block; margin-top: 14px; font-size: 0.592em; }
+    .o { display: inline-block; width: 0.62em; margin: 0 0.02em; vertical-align: -0.05em; }
+    .floor { position: absolute; inset: auto 0 0; height: 40px; background: #fff; }
+    .figure { position: absolute; bottom: 40px; width: 196px; }
+    .crew { display: block; overflow: visible; }
+    .hearts { position: absolute; left: 64px; bottom: 96px; display: flex; gap: 12px; }
+    .hearts svg { width: 104px; overflow: visible; }
   </style>
 </head>
 <body>
-  <!-- The X from design/mockups/icon.svg -->
-  <svg viewBox="1 1 22 22"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
-  <p>Lock in<br>with<br>friends</p>
+  <p>L<svg class="o" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#ff5a36"/><g transform="translate(50 47) scale(1.35)"><circle cx="-14.5" cy="0" r="15.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/><circle cx="14.5" cy="-2" r="12.5" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/><circle cx="-10" cy="5" r="7" fill="#1a1a1a"/><circle cx="17" cy="2" r="6" fill="#1a1a1a"/></g></svg>ck in<span>with friends</span></p>
+  <div class="hearts" data-lives="2"></div>
+  <div class="figure" style="left: 466px" data-crew="1" data-mood="waiting"></div>
+  <div class="figure" style="left: 694px" data-crew="2" data-mood="done"></div>
+  <div class="figure" style="left: 910px; width: 236px" data-crew="3" data-mood="out"></div>
+  <div class="floor"></div>
+  <script src="mockups/crew.js"></script>
 </body>
 </html>

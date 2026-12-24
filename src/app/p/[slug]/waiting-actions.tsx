@@ -1,15 +1,19 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { BottomBar } from '../../../components/bottom-bar'
 import { NotSaved } from '../../../components/error-note'
 import { QuietButton } from '../../../components/quiet'
 import { ShareButton } from '../../../components/share-button'
+import { YouPanel } from '../../../components/you-panel'
+import type { MemberRow, PactView } from '../../../lib/pact-view'
 import { leavePact, type ActionResult } from '../../actions'
 import { useShowNewState } from './use-show-new-state'
 
-/** "Leave this challenge" and "Invite friends". One component, because a failed leave shows in the bottom bar. */
-export function WaitingActions({ slug, inviteText }: { slug: string; inviteText: string }) {
+type Props = { view: PactView; you: MemberRow; inviteText: string }
+
+/** "Leave this challenge" and your panel. One component, because a failed leave shows in the panel. */
+export function WaitingActions({ view, you, inviteText }: Props) {
+  const { slug } = view
   const showNewState = useShowNewState(slug)
   const [leaving, startLeaving] = useTransition()
   const [notSaved, setNotSaved] = useState(false)
@@ -31,17 +35,17 @@ export function WaitingActions({ slug, inviteText }: { slug: string; inviteText:
 
   return (
     <>
-      <div className="px-5 py-1">
+      <div className="px-side pb-2">
         <QuietButton type="button" onClick={leave} aria-disabled={leaving}>
           {leaving ? 'Leaving…' : 'Leave this challenge'}
         </QuietButton>
       </div>
-      <BottomBar>
+      <YouPanel view={view} you={you} low>
         {notSaved && <NotSaved />}
         <ShareButton path={`/p/${slug}`} text={inviteText}>
           Invite friends
         </ShareButton>
-      </BottomBar>
+      </YouPanel>
     </>
   )
 }

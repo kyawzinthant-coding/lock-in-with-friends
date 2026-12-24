@@ -2,7 +2,7 @@ import { Board } from '../../../components/board'
 import { BottomBar } from '../../../components/bottom-bar'
 import { ButtonLink } from '../../../components/button'
 import { DareBand } from '../../../components/dare-band'
-import { Header } from '../../../components/header'
+import { Header, Lead } from '../../../components/header'
 import { OpenInBrowser } from '../../../components/open-in-browser'
 import { ShareButton } from '../../../components/share-button'
 import { createPath } from '../../../lib/create-path'
@@ -15,18 +15,18 @@ type Props = { view: PactView; signedIn: boolean; inApp: boolean }
 export function Finished({ view, signedIn, inApp }: Props) {
   const path = `/p/${view.slug}`
   const { headline, subline } = view.result! // only null before the end
-  const lines = needsTallLines(headline) ? 'leading-normal' : 'leading-[0.9] tracking-[-0.01em]'
+  const lines = needsTallLines(headline) ? 'leading-normal font-black' : 'leading-[0.98] font-normal'
   return (
     <>
-      <Header title={view.goal} linkHome>
-        <h2 className={`mt-4 font-display text-result font-extrabold wrap-anywhere text-balance font-stretch-75% ${lines}`}>
+      <Header title={view.goal} look="line" linkHome>
+        <h2 className={`mt-2.5 font-display text-[min(13.4vw,64px)] wrap-anywhere text-balance short:text-[min(12vw,48px)] ${lines}`}>
           {headline}
         </h2>
-        {subline && <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">{subline}</p>}
+        {subline && <Lead>{subline}</Lead>}
       </Header>
-      <Board rows={view.rows} />
+      <Board rows={view.rows} label="Winners" />
       <DareBand {...view.dareBand} />
-      <BottomBar>
+      <BottomBar pair={view.you !== null}>
         {view.you ? (
           <>
             <ButtonLink href={createPath({ goal: view.goal, dare: view.dare })}>Run it back?</ButtonLink>

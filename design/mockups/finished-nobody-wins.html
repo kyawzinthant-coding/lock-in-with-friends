@@ -1,91 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="on-fog">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFD23F">
+  <meta name="theme-color" content="#d9dde0">
   <meta name="robots" content="noindex">
   <title>No sugar, finished</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&family=Noto+Sans+Myanmar:wght@500;600;800;900&family=Noto+Sans+Thai:wght@500;600;800;900&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main class="screen">
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <h1 class="goal">No sugar</h1>
-    <p class="result">Nobody won</p>
-    <p class="rule">Everyone went out on day 9.</p>
-  </header>
-
-  <section class="board" aria-label="Scoreboard">
-    <div class="board-heads" aria-hidden="true">
-      <span></span>
-      <span>Check-ins</span>
-      <span>Misses</span>
-    </div>
-    <ul>
-      <li class="row is-out">
-        <div>
-          <p class="name">Aung</p>
-          <p class="status">Out on day 9</p>
-        </div>
-        <p class="count">6<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="3 misses">
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-      </li>
-      <li class="row is-out">
-        <div>
-          <p class="name">Su</p>
-          <p class="status">Out on day 9</p>
-        </div>
-        <p class="count">6<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="3 misses">
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-      </li>
-      <li class="row is-out">
-        <div>
-          <p class="name">May <span class="you">You</span></p>
-          <p class="status">Out on day 9</p>
-        </div>
-        <p class="count">6<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="3 misses">
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-      </li>
-      <li class="row is-out">
-        <div>
-          <p class="name">Ko Ko</p>
-          <p class="status">Out on day 9</p>
-        </div>
-        <p class="count">6<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="3 misses">
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-      </li>
-    </ul>
-  </section>
-
-  <p class="dare">Everyone owes the dare: <b>sing karaoke at Siam</b></p>
-
-  <div class="actions">
-    <form action="create.html">
-      <button class="button">Run it back?</button>
-    </form>
+<header class="head">
+  <p class="app-name">Lock in with friends</p>
+  <h1 class="goal is-line">No sugar</h1>
+  <h2 class="result">Nobody won</h2>
+  <p class="lead">Everyone went out on day 9.</p>
+</header>
+<section class="over">
+  <h2>Game over</h2>
+  <ul>
+    <li>
+      <div class="figure" data-crew="0" data-mood="out" data-lost="3"></div>
+      <div class="facts">
+        <p class="name">Alex</p>
+        <p class="when"><span>Out on day 9.</span> <span>6 check-ins</span></p>
+        <p class="lives"><span class="hearts" data-lives="0"></span>No lives left</p>
+      </div>
+    </li>
+    <li>
+      <div class="figure" data-crew="1" data-mood="out" data-lost="3"></div>
+      <div class="facts">
+        <p class="name">Leo</p>
+        <p class="when"><span>Out on day 9.</span> <span>6 check-ins</span></p>
+        <p class="lives"><span class="hearts" data-lives="0"></span>No lives left</p>
+      </div>
+    </li>
+    <li>
+      <div class="figure" data-crew="2" data-mood="out" data-lost="3"></div>
+      <div class="facts">
+        <p class="name">Mia <span class="tag">You</span></p>
+        <p class="when"><span>Out on day 9.</span> <span>6 check-ins</span></p>
+        <p class="lives"><span class="hearts" data-lives="0"></span>No lives left</p>
+      </div>
+    </li>
+    <li>
+      <div class="figure" data-crew="3" data-mood="out" data-lost="3"></div>
+      <div class="facts">
+        <p class="name">Sam</p>
+        <p class="when"><span>Out on day 9.</span> <span>6 check-ins</span></p>
+        <p class="lives"><span class="hearts" data-lives="0"></span>No lives left</p>
+      </div>
+    </li>
+  </ul>
+</section>
+<section class="dare">
+  <p>Everyone owes the dare:</p>
+  <p class="display">sing karaoke at Siam</p>
+</section>
+<div class="panel is-low"><div class="bar is-pair">
+    <a class="button" href="create.html">Run it back?</a>
     <button class="button is-second" type="button">Share the result</button>
-  </div>
+</div></div>
 </main>
+<script src="crew.js"></script>
 </body>
 </html>

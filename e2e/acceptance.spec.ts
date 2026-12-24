@@ -15,7 +15,10 @@ const googleButton = (page: Page) => button(page, 'Continue with Google')
 const checkInButton = (page: Page) => button(page, 'I did it today')
 const nickname = (page: Page) => page.getByLabel('What do your friends call you?')
 const header = (page: Page) => page.locator('header')
-const doneStamp = (page: Page) => header(page).getByText('Done', { exact: true })
+const panel = (page: Page) => page.getByRole('region', { name: 'You', exact: true }) // yours, at the bottom
+// Your status in big letters. The button can say "Done today" too, but it is not a paragraph.
+const yourStatus = (page: Page, text: string) => panel(page).getByRole('paragraph').filter({ hasText: new RegExp(`^${text}$`) })
+const doneStatus = (page: Page) => yourStatus(page, 'Done today')
 const inStamp = (page: Page) => page.getByText('You’re in', { exact: true })
 const row = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
 const comeBack = (page: Page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
@@ -66,7 +69,7 @@ test('three friends, from Create to the end: the first one out owes the dare', a
     await page.reload()
     await expect(header(page)).toContainText(`Day ${day} of 30`)
     await checkInButton(page).click()
-    await expect(doneStamp(page)).toBeVisible()
+    await expect(doneStatus(page)).toBeVisible()
   }
 
   await signIn(a, supabase, aung, '/new')
@@ -87,13 +90,14 @@ test('three friends, from Create to the end: the first one out owes the dare', a
     await signIn(page, supabase, person, pact)
     await nickname(page).fill(name)
     await button(page, 'I’m in').click()
-    await expect(page.getByRole('listitem').last()).toHaveText(`${name} You`)
+    await expect(panel(page)).toContainText(`${name} You`)
   }
   await expect(checkInButton(s)).toBeHidden() // not before the start
 
   await onDay(1)
   for (const page of [a, m, s]) await checkIn(page, 1)
-  await expect(s.getByRole('listitem')).toHaveCount(3)
+  await expect(s.getByRole('listitem')).toHaveCount(2) // the others
+  await expect(panel(s)).toContainText('Sweet You')
 
   // Su stops here. Days 2 and 3 are misses once they have ended.
   for (const day of [2, 3, 4]) {
@@ -101,15 +105,15 @@ test('three friends, from Create to the end: the first one out owes the dare', a
     for (const page of [a, m]) await checkIn(page, day)
   }
   await s.reload()
-  await expect(row(s, 'Sweet').getByRole('img', { name: '2 misses' })).toBeVisible() // day 4 is still open
+  await expect(panel(s)).toContainText('1 life left') // day 4 is still open
   await expect(checkInButton(s)).toBeVisible()
 
   // The third miss is day 4.
   await onDay(5)
   await s.reload()
-  await expect(header(s).getByText('Out', { exact: true })).toBeVisible()
-  await expect(row(s, 'Sweet')).toContainText('Out on day 4')
-  await expect(row(s, 'Sweet')).toContainText('You owe the dare')
+  await expect(yourStatus(s, 'Game over')).toBeVisible()
+  await expect(panel(s)).toContainText('Out on day 4')
+  await expect(panel(s).getByText('You owe the dare')).toBeVisible()
   await expect(checkInButton(s)).toBeHidden()
   await checkIn(a, 5)
   await expect(row(a, 'Sweet')).toContainText('Owes the dare')
@@ -179,7 +183,7 @@ test('the same person on two phones: the second tap is harmless', async ({ brows
   await signIn(first.page, supabase, may, pact)
   await signIn(second.page, supabase, may, pact)
   await checkInButton(first.page).click()
-  await expect(doneStamp(first.page)).toBeVisible()
+  await expect(doneStatus(first.page)).toBeVisible()
   await checkInButton(second.page).click()
   await expect(button(second.page, 'Done today')).toBeVisible()
   await expect(second.page.getByText(NOT_SAVED)).toBeHidden()
@@ -210,14 +214,14 @@ test.describe('days change at midnight in Bangkok', () => {
       await page.reload()
       await expect(header(page)).toContainText('Day 1 of 30')
       await checkInButton(page).click()
-      await expect(doneStamp(page)).toBeVisible()
+      await expect(doneStatus(page)).toBeVisible()
       expect(await daysOf(supabase, may, slug)).toEqual(['2027-01-01'])
 
       // The board is left open over the next midnight in Bangkok, and changes by itself.
       await page.clock.setSystemTime('2027-01-01T16:50:00Z')
       await setNow('2027-01-01T16:50:00Z')
       await page.reload()
-      await expect(doneStamp(page)).toBeVisible()
+      await expect(doneStatus(page)).toBeVisible()
       await setNow('2027-01-01T17:00:30Z')
       await page.clock.runFor('12:00')
       await expect(header(page)).toContainText('Day 2 of 30')
@@ -282,7 +286,7 @@ test.describe('the check-in is saved, and then the page does not load', () => {
         supabase.failing = null
         const retry = button(page, 'Try again')
         if (await retry.isVisible()) await retry.click()
-        await expect(doneStamp(page)).toBeVisible()
+        await expect(doneStatus(page)).toBeVisible()
         await expect(button(page, 'Done today')).toBeVisible()
         expect(await daysOf(supabase, may, slug)).toEqual([january(1)])
       })
@@ -294,13 +298,13 @@ test.describe('the check-in is saved, and then the page does not load', () => {
     await supabase.setToday(january(1))
     await signIn(page, supabase, may, pact)
     await checkInButton(page).click()
-    await expect(doneStamp(page)).toBeVisible()
+    await expect(doneStatus(page)).toBeVisible()
     supabase.failing = /get_pact/
     await page.reload()
     await expect(heading(page, 'That didn’t load')).toBeVisible()
     supabase.failing = null
     await button(page, 'Try again').click()
-    await expect(doneStamp(page)).toBeVisible()
+    await expect(doneStatus(page)).toBeVisible()
     await expect(checkInButton(page)).toBeHidden()
   })
 })
@@ -416,7 +420,7 @@ test.describe('text people type', () => {
       await expect(page).toHaveURL(/\/p\/\w+$/)
       const pact = new URL(page.url()).pathname
       const slug = pact.replace('/p/', '')
-      await expect(page.getByRole('listitem')).toHaveText(`${name} You`)
+      await expect(panel(page)).toContainText(`${name} You`)
       await expect(page.getByText(dare)).toBeVisible()
       await expectFine() // waiting
 
@@ -451,7 +455,7 @@ test.describe('text people type', () => {
     await signIn(page, supabase, may, pact)
     await nickname(page).fill('🍭'.repeat(24))
     await button(page, 'I’m in').click()
-    await expect(page.getByRole('listitem').last()).toHaveText(`${'🍭'.repeat(24)} You`)
+    await expect(panel(page)).toContainText(`${'🍭'.repeat(24)} You`)
   })
 
   test('a huge paste, and a character that flips the text around it: say so at the box, save nothing', async ({ page, supabase }) => {

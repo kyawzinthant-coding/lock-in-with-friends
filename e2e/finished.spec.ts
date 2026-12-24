@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { startDates } from '../src/lib/start-dates'
 import { crowd, people, type FakeSupabase } from './fake-supabase'
 import { expect, test } from './test'
@@ -12,7 +12,11 @@ let pact: string // the address of the pact that "play" made
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const link = (page: Page, name: string) => page.getByRole('link', { name, exact: true })
 const row = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
-const result = (page: Page) => page.getByRole('heading', { level: 2 })
+const result = (page: Page) => page.locator('header').getByRole('heading', { level: 2 }) // "Game over" is a heading too
+const winners = (page: Page) => page.getByRole('list', { name: 'Winners' }).getByRole('listitem')
+const crown = (box: Locator) => box.locator('svg > path[d^="M-19 0-23-22"]') // from src/components/crew.tsx
+const SUN = 'rgb(255, 210, 31)'
+const FOG = 'rgb(217, 221, 224)'
 const january = (day: number) => new Date(Date.UTC(2027, 0, day)).toISOString().slice(0, 10)
 const x = (days: number) => 'x'.repeat(days)
 
@@ -61,12 +65,25 @@ test('after day 30: who won, who owes the dare, and what to do next', async ({ p
   await expect(result(page)).toHaveText('Aung, Su and May won')
   await expect(page.getByText('It ended on')).toBeHidden()
   await expect(row(page, 'May')).toContainText('May You')
-  await expect(row(page, 'May')).toContainText('Made it')
-  await expect(row(page, 'Ko Ko')).toContainText('Out on day 6')
+  await expect(winners(page)).toHaveText([
+    /^Aung\s*Made it\s*3 lives left\s*30 check-ins$/,
+    /^Su\s*Made it\s*2 lives left\s*29 check-ins$/,
+    /^May You\s*Made it\s*1 life left\s*28 check-ins$/,
+  ])
+  await expect(crown(winners(page))).toHaveCount(3)
+  await expect(page.getByRole('heading', { name: 'Game over' })).toBeVisible()
+  await expect(crown(row(page, 'Ko Ko'))).toHaveCount(0)
+  await expect(row(page, 'Ko Ko')).toContainText('Out on day 6. 3 check-ins')
+  await expect(row(page, 'Ko Ko')).toContainText('No lives left')
   await expect(row(page, 'Ko Ko')).toContainText('Owes the dare')
   await expect(page.getByText('Ko Ko owes the dare:')).toBeVisible()
   await expect(link(page, 'Run it back?')).toBeInViewport({ ratio: 1 })
   await expect(button(page, 'Share the result')).toBeInViewport({ ratio: 1 })
+  // Side by side, equally high, with the main one on the left.
+  const main = (await link(page, 'Run it back?').boundingBox())!
+  const second = (await button(page, 'Share the result').boundingBox())!
+  expect(second.x).toBeGreaterThanOrEqual(main.x + main.width)
+  expect([second.y, second.height]).toEqual([main.y, main.height])
   await expect(link(page, 'Start a challenge')).toBeHidden()
 })
 
@@ -97,6 +114,13 @@ test.describe('how it ended', () => {
       await expect(result(page)).toHaveText(headline)
       if (subline) await expect(page.locator('header').getByText(subline)).toBeVisible()
       await expect(row(page, 'Aung')).toContainText(status)
+      const nobodyWon = headline === 'Nobody won'
+      await expect(page.locator('html')).toHaveCSS('background-color', nobodyWon ? FOG : SUN)
+      // Winners stand on the shelf with a crown, also when they went out themselves. Everyone else is "Game over".
+      await expect(crown(row(page, 'Aung'))).toHaveCount(nobodyWon ? 0 : 1)
+      await expect(winners(page).filter({ hasText: 'Aung' })).toHaveCount(nobodyWon ? 0 : 1)
+      await expect(crown(page.locator('main'))).toHaveCount(await winners(page).count())
+      await expect(page.getByRole('heading', { name: 'Game over' })).toHaveCount(name === 'nobody went out' ? 0 : 1)
       await expect(page.getByText(dare)).toBeVisible()
       await expect(page.getByText('no dare this time')).toBeVisible({ visible: name === 'nobody went out' })
     })

@@ -1,5 +1,5 @@
 import { Board } from '../../../components/board'
-import { BottomBar } from '../../../components/bottom-bar'
+import { BottomBar, Note } from '../../../components/bottom-bar'
 import { ButtonLink } from '../../../components/button'
 import { DareBand } from '../../../components/dare-band'
 import { GoogleButton } from '../../../components/google-button'
@@ -22,7 +22,7 @@ export function Watching({ view, signedIn, inApp }: Props) {
       <BottomBar>
         {signedIn ? (
           <>
-            <p className="text-status leading-[1.35]">Too late to join, but you can watch.</p>
+            <Note>Too late to join, but you can watch.</Note>
             <ButtonLink href="/new">Start a challenge</ButtonLink>
           </>
         ) : inApp ? (
@@ -30,7 +30,7 @@ export function Watching({ view, signedIn, inApp }: Props) {
         ) : (
           <>
             <SignInNote />
-            <p className="text-status leading-[1.35]">In this challenge? Sign in to check in.</p>
+            <Note>In this challenge? Sign in to check in.</Note>
             <form action={signIn.bind(null, path)}>
               <GoogleButton>Continue with Google</GoogleButton>
             </form>

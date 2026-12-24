@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { BottomBar } from '../../components/bottom-bar'
+import { Lineup } from '../../components/board'
+import { BottomBar, Note } from '../../components/bottom-bar'
 import { CleanAddress } from '../../components/clean-address'
+import { Crew } from '../../components/crew'
 import { GoogleButton } from '../../components/google-button'
-import { Header } from '../../components/header'
+import { Header, Lead } from '../../components/header'
 import { OpenInBrowser } from '../../components/open-in-browser'
 import { Screen } from '../../components/screen'
 import { SignInNote } from '../../components/sign-in-note'
@@ -27,10 +29,11 @@ export default async function CreatePage({ searchParams }: PageProps<'/new'>) {
   const mustSignIn = !user || signin === 'expired' || signin === 'failed'
 
   return (
-    <Screen>
+    <Screen color="sky">
       <CleanAddress part="signin" />
-      <Header title="Start a challenge">
-        <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">30 days. Miss 3 and you’re out.</p>
+      {/* You will be the first who joins, so you have place 0. */}
+      <Header title="Start a challenge" beside={!mustSignIn && <Crew place={0} mood="joined" />}>
+        <Lead>30 days. 3 lives each.</Lead>
       </Header>
       {mustSignIn ? <SignInBar path={createPath(typed)} /> : <Form typed={typed} firstName={user.firstName} />}
     </Screen>
@@ -51,19 +54,25 @@ function Form({ typed, firstName }: { typed: CreateFields; firstName: string }) 
 async function SignInBar({ path }: { path: string }) {
   const inApp = isInAppBrowser((await headers()).get('user-agent') ?? '')
   return (
-    <BottomBar>
-      {inApp ? (
-        <OpenInBrowser title="Open in your browser to start" path={path} />
-      ) : (
-        <>
-          <SignInNote />
-          <p className="text-status leading-[1.35]">Sign in to start your challenge.</p>
-          <form action={signIn.bind(null, path)}>
-            <GoogleButton>Continue with Google</GoogleButton>
-          </form>
-        </>
-      )}
-    </BottomBar>
+    <>
+      {/* There is no form to stand on, so your character stands on the bottom bar. */}
+      <div className="flex grow flex-col">
+        <Lineup crew={[{ place: 0, mood: 'joined' }]} />
+      </div>
+      <BottomBar>
+        {inApp ? (
+          <OpenInBrowser title="Open in your browser to start" path={path} />
+        ) : (
+          <>
+            <SignInNote />
+            <Note>Sign in to start your challenge.</Note>
+            <form action={signIn.bind(null, path)}>
+              <GoogleButton>Continue with Google</GoogleButton>
+            </form>
+          </>
+        )}
+      </BottomBar>
+    </>
   )
 }
 

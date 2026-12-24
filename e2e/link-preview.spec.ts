@@ -1,4 +1,4 @@
-import type { APIRequestContext } from '@playwright/test'
+import type { APIRequestContext, Page } from '@playwright/test'
 import { people } from './fake-supabase'
 import { expect, test } from './test'
 
@@ -36,6 +36,7 @@ for (const chatApp of CHAT_APPS) {
       'og:url': `${SITE}${pact}`,
       'og:image:width': '1200',
       'og:image:height': '630',
+      'og:image:alt': 'Lock in with friends',
       'twitter:card': 'summary_large_image',
       'twitter:title': 'No sugar',
     })
@@ -47,6 +48,49 @@ for (const chatApp of CHAT_APPS) {
     expect((await picture.body()).length).toBeLessThan(300_000)
   })
 }
+
+/** Draws a picture in the browser and reads its size and pixels. */
+async function look(page: Page, src: string) {
+  await page.goto('/privacy') // any page of our site, because a browser does not let others read the pixels
+  return page.evaluate(async (src) => {
+    const image = new Image()
+    image.src = src
+    await image.decode()
+    const { naturalWidth: width, naturalHeight: height } = image
+    const canvas = new OffscreenCanvas(width, height)
+    const context = canvas.getContext('2d')!
+    context.drawImage(image, 0, 0)
+    const { data } = context.getImageData(0, 0, width, height)
+    const hex = (i: number) => '#' + [...data.slice(i, i + 3)].map((part) => part.toString(16).padStart(2, '0')).join('')
+    const corner = hex(0)
+    let transparent = 0
+    let farthest = 0 // from the middle, of everything that is not the background
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] !== 255) transparent++
+      const pixel = i / 4
+      const isBackground = [0, 1, 2].every((part) => Math.abs(data[i + part] - data[part]) < 8)
+      if (!isBackground) farthest = Math.max(farthest, Math.hypot((pixel % width) - width / 2, Math.floor(pixel / width) - height / 2))
+    }
+    return { width, height, corner, transparent, farthest, middle: hex((Math.floor(height * 0.62) * width + width / 2) * 4) }
+  }, src)
+}
+
+test('the pictures have the new yellow, and are never see-through', async ({ page, request }) => {
+  const { meta } = await preview(request, '/')
+  const { pathname, search } = new URL(meta['og:image'])
+  expect(await look(page, pathname + search)).toMatchObject({ width: 1200, height: 630, corner: '#ffd21f', transparent: 0 })
+})
+
+test('the icons are the heart, and Android can crop them to a circle', async ({ page, request }) => {
+  const manifest = await (await request.get('/manifest.webmanifest')).json()
+  expect(manifest.icons.map(({ src }: { src: string }) => src)).toEqual(['/icon.svg', '/apple-icon.png'])
+  for (const { src, sizes } of manifest.icons) {
+    const icon = await look(page, src)
+    expect(icon, src).toMatchObject({ corner: manifest.background_color, middle: '#ff3b45', transparent: 0 })
+    expect(icon.farthest, src).toBeLessThanOrEqual(icon.width * 0.4) // a circle 80% as wide
+    if (sizes !== 'any') expect(`${icon.width}x${icon.height}`).toBe(sizes)
+  }
+})
 
 test('Home has the picture too, and search engines may show it', async ({ request }) => {
   const { meta } = await preview(request, '/')

@@ -1,16 +1,20 @@
 import Link from 'next/link'
 
 const base =
-  'flex w-full cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-button leading-[1.2] font-bold'
+  'flex w-full touch-manipulation items-center justify-center gap-2 rounded-button px-3 py-1.5 text-center min-h-14 short:min-h-12.5'
+const big = `${base} font-display text-button leading-[1.1] font-normal`
+const pressed = 'cursor-pointer active:scale-97'
 
 const looks = {
-  main: `${base} min-h-14 bg-ink text-button text-white active:bg-[#3a3a38] aria-disabled:cursor-default aria-disabled:bg-muted`,
+  main: `${big} ${pressed} bg-ink text-white`,
+  saving: `${big} cursor-default bg-soft text-white`,
   // After a check-in. There is nothing left to tap.
-  done: `${base} min-h-14 cursor-default bg-gray text-button text-green`,
-  second: `${base} min-h-12 border-2 border-ink bg-white text-ink active:bg-gray`,
+  done: `${big} cursor-default bg-white text-ink`,
+  // In a <BottomBar pair> its label is on two lines.
+  second: `${base} ${pressed} border-[2.5px] border-ink text-base leading-[1.15] font-bold small:text-note`,
 }
 
-type Look = { look?: keyof typeof looks }
+type Look = { look?: 'main' | 'done' | 'second' }
 
 /**
  * While saving, the button still takes taps, so it keeps the keyboard focus ("disabled" would lose it).
@@ -19,7 +23,7 @@ type Look = { look?: keyof typeof looks }
 export function Button({ look = 'main', saving, children, ...props }: React.ComponentProps<'button'> & Look & { saving?: boolean }) {
   return (
     <>
-      <button {...props} aria-disabled={saving || look === 'done'} className={looks[look]}>
+      <button {...props} aria-disabled={saving || look === 'done'} className={looks[saving ? 'saving' : look]}>
         {saving ? 'Saving…' : children}
       </button>
       {/* Screen readers read out changes in here, but not a change of the button's own text. */}

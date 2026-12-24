@@ -3,59 +3,40 @@
 /* The values from DESIGN.md. Each one makes utility classes: --color-ink gives bg-ink and text-ink. */
 @theme {
   --color-*: initial; /* removes Tailwind's own colors, so only ours can be used */
-  --color-yellow: #ffd23f;
-  --color-ink: #171717;
+  --color-sky: #aee0ff; /* the three page colors are also in src/components/screen.tsx */
+  --color-sun: #ffd21f;
+  --color-fog: #d9dde0;
+  --color-ink: #1a1a1a;
   --color-white: #ffffff;
-  --color-gray: #f4f4f1;
-  --color-green: #147a4b; /* only for "done" */
-  --color-red: #d92d20; /* only for misses and "out" */
-  --color-muted: #5c5c57; /* quieter text on white */
-  --color-line: #deded8; /* row dividers */
-  --color-empty: #85857e; /* outline of a miss that has not happened */
+  --color-soft: #55595c; /* only the button while it saves */
 
-  --text-day: clamp(10rem, 52vw, 13rem);
-  --text-huge: clamp(6rem, min(43vw, 19svh), 12.5rem); /* invite goal, short words */
-  --text-big: clamp(2.5rem, 12.5vw, 3.5rem); /* invite goal, everything else */
-  --text-result: clamp(3.25rem, 16.5vw, 5rem);
-  --text-app-name: clamp(3.5rem, 18.5vw, 5.5rem); /* signed-out Home */
-  --text-goal: 2.5rem; /* also the check-in count */
-  --text-dare: 2rem;
-  --text-name: 1.1875rem;
-  --text-button: 1.125rem; /* also fields and the rule line in the header */
-  --text-status: 0.9375rem; /* also hints and errors */
+  /* Without Tailwind's own sizes, because each of those sets a line height too. Ours leave it as it is. */
+  --text-*: initial;
+  --text-huge: min(21vw, 101px); /* a goal of a few short words */
+  --text-huge-sign: min(16.4vw, 79px); /* the same, on the invite sign */
+  --text-4xl: 2.25rem;
+  --text-3xl: 1.875rem; /* the dare */
+  --text-2xl: 1.5rem; /* the day, and headings of bands */
+  --text-button: 1.375rem;
+  --text-xl: 1.25rem;
+  --text-name: 1.125rem; /* also fields, and the day on short screens */
+  --text-lead: 1.0625rem;
+  --text-base: 1rem;
+  --text-note: 0.9375rem;
+  --text-sm: 0.875rem; /* status, lives and check-ins */
   --text-label: 0.8125rem;
 
-  --radius-button: 14px; /* also the stamp */
-  --radius-tag: 6px;
+  --radius-button: 18px;
+  --radius-field: 14px; /* also the bubble */
+  --radius-tag: 6px; /* also the invite sign */
 
   --container-column: 480px;
 
-  --animate-stamp: stamp 300ms cubic-bezier(0.3, 0, 0.2, 1) both;
-  --animate-hit: hit 200ms 180ms ease-out; /* starts as the stamp lands */
   --animate-late: late 200ms 500ms both;
+  --animate-jump: jump 640ms linear both;
+  --animate-flood: flood 480ms cubic-bezier(0.3, 0, 0.6, 1) both;
+  --animate-hop: hop 320ms ease-out both;
 
-  @keyframes stamp {
-    0% {
-      opacity: 0;
-      rotate: 9deg;
-      scale: 2.1;
-    }
-    60% {
-      opacity: 1;
-      rotate: -9deg;
-      scale: 0.93;
-    }
-    100% {
-      rotate: -7deg;
-      scale: 1;
-    }
-  }
-  @keyframes hit {
-    30% {
-      translate: -3px 4px;
-      rotate: -1deg;
-    }
-  }
   /* Stays invisible for half a second, so a page that loads fast never shows it. "hidden" also lets taps through. */
   @keyframes late {
     from {
@@ -63,23 +44,105 @@
       opacity: 0;
     }
   }
+
+  /* The check-in moment: crouch, jump, land, and the sun spreads from under your feet. */
+  @keyframes jump {
+    0% {
+      transform: none;
+      animation-timing-function: ease-out;
+    }
+    20% {
+      transform: scale(1.14, 0.8);
+      animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1);
+    }
+    52% {
+      transform: translateY(-90px) scale(0.94, 1.08) rotate(-6deg);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+    }
+    80% {
+      transform: scale(0.95, 1.06);
+      animation-timing-function: ease-out;
+    }
+    89% {
+      transform: scale(1.16, 0.82);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes flood {
+    from {
+      clip-path: circle(0 at var(--x) var(--y));
+    }
+    to {
+      clip-path: circle(max(1600px, 150vmax) at var(--x) var(--y));
+    }
+  }
+  @keyframes hop {
+    40% {
+      transform: translateY(-12px);
+    }
+  }
 }
 
-/* "inline" because next/font sets these variables on <html>, in src/app/layout.tsx. */
+/* "inline" because these variables get their values elsewhere: the fonts in src/app/layout.tsx, the rest below. */
 @theme inline {
-  --font-sans: var(--font-instrument), var(--font-thai), var(--font-myanmar), system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-thai), var(--font-myanmar), sans-serif;
+  --font-sans: var(--font-figtree), var(--font-thai), var(--font-myanmar), system-ui, sans-serif;
+  --font-display: var(--font-bagel), var(--font-thai), var(--font-myanmar), system-ui, sans-serif;
+  --color-page: var(--page);
+  --spacing-side: var(--side);
+}
+
+/* Small phones and short screens, as in DESIGN.md. When two of them set the same thing, the later one here wins. */
+@custom-variant small (@media (width < 360px));
+@custom-variant medium (@media (height <= 830px));
+@custom-variant short (@media (height <= 700px));
+@custom-variant flat (@media (height <= 440px)); /* a phone on its side */
+
+/* The page color. A screen picks it with <Screen color>, which fills the whole page, also around the column
+   and where a phone scrolls past the end. "bg-page" uses it. Inside a box with its own "data-color", that one. */
+:root {
+  --page: var(--color-sky);
+  --side: 1.25rem; /* the side margins: px-side */
+}
+[data-color='sky'] {
+  --page: var(--color-sky);
+}
+:root:has(main[data-color='sun']),
+[data-color='sun'] {
+  --page: var(--color-sun);
+}
+:root:has(main[data-color='fog']),
+[data-color='fog'] {
+  --page: var(--color-fog);
+}
+@media (width < 360px) {
+  :root {
+    --side: 1rem;
+  }
 }
 
 @layer base {
+  html,
+  body {
+    background: var(--page);
+  }
+  html {
+    font-synthesis: none; /* Bagel Fat One has one weight, so browsers would smear it to make it bolder */
+  }
+  b {
+    font-weight: 800;
+  }
   :focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
-}
-
-/* The specks in a stamp where the ink did not take. Written out here instead of in a file, because a
-   stamp stays invisible until its mask has loaded. */
-@utility stamp-wear {
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 88' preserveAspectRatio='none'%3E%3Cmask id='m'%3E%3Crect width='168' height='88' fill='%23fff'/%3E%3Cg fill='%23000'%3E%3Cellipse cx='80' cy='57' rx='1.5' ry='1.3'/%3E%3Cellipse cx='6' cy='34' rx='1.6' ry='0.8'/%3E%3Cellipse cx='114' cy='52' rx='2.1' ry='1.2'/%3E%3Cellipse cx='27' cy='39' rx='1.4' ry='0.7'/%3E%3Cellipse cx='13' cy='70' rx='1.1' ry='0.6'/%3E%3Cellipse cx='58' cy='36' rx='1.5' ry='1.5'/%3E%3Cellipse cx='14' cy='78' rx='1.2' ry='1.1'/%3E%3Cellipse cx='162' cy='81' rx='1.0' ry='0.6'/%3E%3Cellipse cx='26' cy='29' rx='1.5' ry='1.2'/%3E%3Cellipse cx='115' cy='7' rx='1.4' ry='0.7'/%3E%3Cellipse cx='68' cy='37' rx='1.9' ry='1.2'/%3E%3Cellipse cx='66' cy='6' rx='3.0' ry='1.4'/%3E%3Cellipse cx='160' cy='57' rx='1.3' ry='0.9'/%3E%3Cellipse cx='114' cy='58' rx='0.8' ry='0.6'/%3E%3Cellipse cx='62' cy='45' rx='2.4' ry='1.5'/%3E%3Cellipse cx='9' cy='70' rx='1.6' ry='1.0'/%3E%3Cellipse cx='40' cy='38' rx='1.9' ry='1.0'/%3E%3Cellipse cx='20' cy='48' rx='1.3' ry='0.7'/%3E%3Cellipse cx='10' cy='26' rx='1.6' ry='0.9'/%3E%3Cellipse cx='12' cy='41' rx='1.0' ry='0.8'/%3E%3Cellipse cx='80' cy='82' rx='2.3' ry='1.1'/%3E%3Cellipse cx='31' cy='79' rx='1.1' ry='0.9'/%3E%3Cellipse cx='124' cy='78' rx='0.7' ry='0.5'/%3E%3Cellipse cx='127' cy='31' rx='0.8' ry='0.8'/%3E%3Cellipse cx='10' cy='54' rx='3.7' ry='1.7'/%3E%3Cellipse cx='85' cy='5' rx='1.7' ry='0.9'/%3E%3Cellipse cx='137' cy='55' rx='1.3' ry='0.8'/%3E%3Cellipse cx='80' cy='54' rx='1.7' ry='0.8'/%3E%3Cellipse cx='147' cy='16' rx='1.7' ry='0.8'/%3E%3Cellipse cx='49' cy='80' rx='2.1' ry='1.1'/%3E%3Cellipse cx='117' cy='21' rx='1.1' ry='0.8'/%3E%3Cellipse cx='113' cy='60' rx='1.4' ry='0.7'/%3E%3Cellipse cx='71' cy='23' rx='2.2' ry='1.0'/%3E%3Cellipse cx='94' cy='54' rx='3.5' ry='1.6'/%3E%3C/g%3E%3C/mask%3E%3Crect width='168' height='88' mask='url%28%23m%29'/%3E%3C/svg%3E") center / 100% 100%;
+  /* The browser does not know that the bottom bar covers what is behind it. With this margin, as high as your
+     panel, Tab scrolls a link or button out from behind it. Not for the ones inside the bar ("sticky"), which
+     would scroll the page for nothing. Fields have their own margins. */
+  @media (height > 440px) {
+    :is(a, button):not(.sticky *) {
+      scroll-margin-bottom: 14rem;
+    }
+  }
 }

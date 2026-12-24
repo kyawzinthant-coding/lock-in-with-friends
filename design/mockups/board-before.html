@@ -1,98 +1,116 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="on-sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFD23F">
+  <meta name="theme-color" content="#aee0ff">
   <meta name="robots" content="noindex">
   <title>No sugar, day 12 of 30</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&family=Noto+Sans+Myanmar:wght@500;600;800;900&family=Noto+Sans+Thai:wght@500;600;800;900&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="flood" aria-hidden="true"></div>
 <main class="screen">
-  <!-- The forms only link the mockups to each other. -->
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <h1 class="goal">No sugar</h1>
-    <p class="day">
-      <span class="day-label">Day</span>
-      <span class="day-number">12</span>
-      <span class="day-total">of 30</span>
-      <span class="slot">Not yet<br>today</span>
-    </p>
-  </header>
-
-  <section class="board" aria-label="Scoreboard">
-    <div class="board-heads" aria-hidden="true">
-      <span></span>
-      <span>Check-ins</span>
-      <span>Misses</span>
+<header class="head">
+  <p class="app-name">Lock in with friends</p>
+  <h1 class="goal is-huge">No sugar</h1>
+  <p class="day">Day 12 of 30</p>
+</header>
+<ul class="shelf by-two" aria-label="Still in">
+    <li>
+      <div class="figure" data-crew="0" data-mood="done"></div>
+      <div class="facts">
+        <p class="name">Alex</p>
+        <p class="status"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1a1a1a"/><path d="m4.5 8.3 2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done today</p>
+        <p class="lives"><span class="hearts" data-lives="3"></span>3 lives left</p>
+        <p class="count">12 check-ins</p>
+      </div>
+    </li>
+    <li>
+      <div class="figure" data-crew="1" data-mood="waiting"></div>
+      <div class="facts">
+        <p class="name">Leo</p>
+        <p class="status is-waiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="2.8 2.54"/></svg>Not yet today</p>
+        <p class="lives"><span class="hearts" data-lives="3"></span>3 lives left</p>
+        <p class="count">11 check-ins</p>
+      </div>
+    </li>
+</ul>
+<section class="over">
+  <h2>Game over</h2>
+  <ul class="is-one">
+    <li>
+      <div class="figure" data-crew="3" data-mood="out" data-lost="3"></div>
+      <div class="facts">
+        <p class="name">Sam</p>
+        <p class="tag is-tilted">Owes the dare</p>
+        <p class="when"><span>Out on day 6.</span> <span>3 check-ins</span></p>
+        <p class="lives"><span class="hearts" data-lives="0"></span>No lives left</p>
+      </div>
+    </li>
+  </ul>
+</section>
+<section class="dare">
+  <p>First one out:</p>
+  <p class="display">sing karaoke at Siam</p>
+</section>
+<section class="panel you" aria-label="You">
+  <div class="you-row">
+    <div class="you-figure" id="figure" data-crew="2" data-mood="last" data-lost="2"></div>
+    <div class="you-text">
+      <p class="you-name"><span class="name">Mia</span> <span class="tag">You</span> <span class="count" id="count">9 check-ins</span></p>
+      <p class="you-status" id="status">Not yet today</p>
+      <div class="bubble">
+        <p class="lives"><span class="hearts" data-lives="1"></span>1 life left</p>
+        <div class="say"><p id="say">One more miss and you’re out</p><p aria-hidden="true">Safe until tomorrow</p></div>
+      </div>
     </div>
-    <ul>
-      <li class="row">
-        <div>
-          <p class="name">Aung</p>
-          <p class="status is-done"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.2l2.4 2.4 4.6-4.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Done today</p>
-        </div>
-        <p class="count">12<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="0 misses">
-          <svg viewBox="0 0 24 24"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-      </li>
-      <li class="row">
-        <div>
-          <p class="name">Su</p>
-          <p class="status"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.8 2.7"/></svg> Not yet today</p>
-        </div>
-        <p class="count">11<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="0 misses">
-          <svg viewBox="0 0 24 24"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-      </li>
-      <li class="row">
-        <div>
-          <p class="name">May <span class="you">You</span></p>
-          <p class="status"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.8 2.7"/></svg> Not yet today</p>
-        </div>
-        <p class="count">9<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="2 misses">
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-        <p class="row-note warning">One more miss and you’re out</p>
-      </li>
-      <li class="row is-out">
-        <div>
-          <p class="name">Ko Ko</p>
-          <p class="status">Out on day 6</p>
-        </div>
-        <p class="count">3<span class="sr-only"> check-ins</span></p>
-        <span class="misses" role="img" aria-label="3 misses">
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-          <svg viewBox="0 0 24 24" class="hit"><path d="M6 2l6 6 6-6 4 4-6 6 6 6-4 4-6-6-6 6-4-4 6-6-6-6z"/></svg>
-        </span>
-        <p class="row-note"><span class="tag-out">Owes the dare</span></p>
-      </li>
-    </ul>
-  </section>
-
-  <p class="dare">First one out: <b>sing karaoke at Siam</b></p>
-
-  <div class="actions">
-    <form action="board-done.html">
-      <button class="button">I did it today</button>
-    </form>
+  </div>
+  <div class="bar is-pair">
+    
+    <button class="button" type="button" id="check-in">I did it today</button>
     <button class="button is-second" type="button">Nudge the group</button>
   </div>
+</section>
+<template id="done-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5.5 5.5L20 6.5" fill="none" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done today</template>
 </main>
+<script src="crew.js"></script>
+<script>
+  // The check-in moment, about a second. In the app it runs only after the check-in is saved.
+  const root = document.documentElement;
+  const button = document.getElementById("check-in");
+  const figure = document.getElementById("figure");
+
+  function finish() {
+    root.classList.add("is-lit");
+    document.querySelector("[name=theme-color]").content = "#ffd21f";
+    figure.innerHTML = crew(2, "done", 2);
+    document.getElementById("status").textContent = "Done today";
+    document.getElementById("count").textContent = "10 check-ins";
+    document.getElementById("say").textContent = "Safe until tomorrow";
+    button.innerHTML = document.getElementById("done-label").innerHTML;
+    button.classList.add("is-done");
+    button.setAttribute("aria-disabled", "true");
+  }
+
+  button.addEventListener("click", () => {
+    if (button.classList.contains("is-done") || root.classList.contains("is-jumping")) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+    // The sun spreads from the feet, both behind the page and in the pinned panel.
+    const feet = figure.getBoundingClientRect();
+    root.style.setProperty("--y", feet.bottom + "px");
+    root.style.setProperty("--panel-y", feet.bottom - document.querySelector(".you").getBoundingClientRect().top + "px");
+    document.querySelector(".flood").style.setProperty("--x", feet.left + feet.width / 2 + "px");
+    root.classList.add("is-jumping");
+    setTimeout(() => (figure.innerHTML = crew(2, "done", 2)), 220);
+    setTimeout(() => { root.classList.add("is-landing"); finish(); }, 510);
+    setTimeout(() => root.classList.remove("is-jumping", "is-landing"), 1000);
+  });
+
+  if (location.hash === "#done") finish();
+</script>
 </body>
 </html>

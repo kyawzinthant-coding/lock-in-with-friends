@@ -11,8 +11,8 @@ const googleSans = Google_Sans({
 
 // Google's light button, scaled evenly from their 40px. Keep their colors, font and logo.
 const looks = {
-  main: { button: 'min-h-14 gap-3.5 text-[1.225rem]', logo: 28 },
-  second: { button: 'min-h-12 gap-3 text-[1.05rem]', logo: 24 },
+  main: { button: 'min-h-14 gap-3.5 text-[1.225rem] short:min-h-12.5', logo: 28 },
+  second: { button: 'min-h-12 gap-3 text-[1.05rem] short:min-h-11', logo: 24 },
 }
 
 export function GoogleButton({
@@ -24,7 +24,7 @@ export function GoogleButton({
   return (
     <button
       {...props}
-      className={`${googleSans.className} ${button} flex w-full cursor-pointer touch-manipulation items-center justify-center rounded-button border border-[#747775] bg-white px-[17px] leading-7 text-[#1f1f1f] active:bg-[#f2f2f2]`}
+      className={`${googleSans.className} ${button} flex w-full cursor-pointer touch-manipulation items-center justify-center rounded-button border border-[#747775] bg-white px-3 leading-7 text-[#1f1f1f] active:scale-97`}
     >
       <Image src={googleG} alt="" width={logo} height={logo} unoptimized />
       {children}

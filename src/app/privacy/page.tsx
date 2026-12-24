@@ -1,23 +1,18 @@
 import type { Metadata } from 'next'
-import { Header } from '../../components/header'
+import { Header, Lead } from '../../components/header'
 import { QuietLink } from '../../components/quiet'
 import { Screen } from '../../components/screen'
-
-// A dummy, chosen by Brian for now. Nobody reads it, so replace it before real people sign in.
-const CONTACT_ADDRESS = 'privacy@example.com'
 
 export const metadata: Metadata = { title: 'Privacy' }
 
 export default function PrivacyPage() {
   return (
-    <Screen>
+    <Screen color="sky">
       <Header title="Privacy">
-        <p className="mt-2 text-button leading-[1.35] font-semibold text-balance">
-          Friends see your nickname. They never see your email or photo.
-        </p>
+        <Lead>Friends see your nickname. They never see your email or photo.</Lead>
       </Header>
 
-      <div className="px-5 pt-1 pb-6">
+      <div className="mt-4.5 grow bg-white px-side pt-1 pb-6 leading-[1.45] font-medium">
         <Section title="What we store">
           <ul>
             <Item title="From Google:">
@@ -33,7 +28,7 @@ export default function PrivacyPage() {
         <Section title="Who can see a challenge">
           <p className="mt-2">
             Anyone with its link. They see the goal, the dare, the nicknames, the check-ins and the
-            misses. We ask search engines not to list challenge pages.
+            lives left. We ask search engines not to list challenge pages.
           </p>
         </Section>
 
@@ -46,15 +41,16 @@ export default function PrivacyPage() {
 
         <Section title="How to delete it">
           <p className="mt-2">
-            Write to {CONTACT_ADDRESS} from the email you sign in with. Ask us to delete your
-            account, and we’ll remove your sign-in details, nicknames and check-ins. Goals and dares
-            you wrote stay in the challenge for your friends, but are no longer linked to you.
+            We’re still setting up a contact address. It will be here soon. Once you write to us
+            from the email you sign in with, we’ll remove your sign-in details, nicknames and
+            check-ins. Goals and dares you wrote stay in the challenge for your friends, but are no
+            longer linked to you.
           </p>
         </Section>
-      </div>
 
-      <div className="px-5 py-1">
-        <QuietLink href="/">Back to home</QuietLink>
+        <p className="mt-4">
+          <QuietLink href="/">Back to home</QuietLink>
+        </p>
       </div>
     </Screen>
   )
@@ -63,7 +59,7 @@ export default function PrivacyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mt-6 font-display text-[1.375rem] leading-[1.2] font-extrabold">{title}</h2>
+      <h2 className="mt-5.5 font-display text-[1.375rem] leading-[1.15] font-normal">{title}</h2>
       {children}
     </section>
   )
@@ -71,7 +67,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Item({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <li className="mt-2 border-t border-line pt-2">
+    <li className="mt-2">
       <b>{title}</b> {children}
     </li>
   )

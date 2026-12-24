@@ -44,8 +44,10 @@ test('open a pact signed out, sign in, land back on it, sign out', async ({ page
 
 test('a pact knows which member you are', async ({ page, supabase }) => {
   await signIn(page, supabase, aung)
-  await expect(page.getByRole('listitem')).toHaveText('Ko Aung You')
-  await expect(page.getByText('You’re in')).toBeVisible()
+  const panel = page.getByRole('region', { name: 'You', exact: true })
+  await expect(panel).toContainText('Ko Aung You')
+  await expect(panel).toContainText('You’re in')
+  await expect(page.getByRole('listitem')).toHaveCount(0) // nobody else has joined
 })
 
 test('the page never has an ID, email or photo, and scripts cannot read the session', async ({ page, supabase }) => {

@@ -45,7 +45,7 @@ async function signIn(page: Page) {
 
 test('no screen says "pact"', async ({ page, supabase }) => {
   const pacts = await makePacts(supabase)
-  await expectNoPact(page, '/', 'Miss 3 and you’re out')
+  await expectNoPact(page, '/', 'You get 3 lives')
   await expectNoPact(page, '/new', 'Sign in to start')
   await expectNoPact(page, '/new?signin=expired', 'You were signed out')
   await expectNoPact(page, '/privacy', 'What we store')

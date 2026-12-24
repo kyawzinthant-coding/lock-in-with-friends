@@ -1,33 +1,22 @@
-import { needsTallLines } from '../lib/goal-size'
 import type { MemberRow } from '../lib/pact-view'
+import { moodOf } from '../lib/status'
+import { Crew } from './crew'
+import { Name } from './name'
 
-/** The names of everyone who joined, before there is a board. */
-export function JoinedList({ rows }: { rows: MemberRow[] }) {
-  if (rows.length === 0) return null // everyone has left again
+/** Friends who joined, before there is a board: small, with only their names. */
+export function JoinedList({ title, rows }: { title: string; rows: MemberRow[] }) {
+  if (rows.length === 0) return null
   return (
-    <section className="px-5 pt-4 pb-5">
-      <h2 className="pb-1 text-label text-muted">Joined</h2>
-      <ul>
+    <section className="bg-white px-side pt-4 pb-5">
+      <h2 className="font-display text-[1.375rem] leading-[1.15] font-normal">{title}</h2>
+      <ul aria-label={title} className="grid grid-cols-4 gap-x-2 gap-y-3.5 pt-3 text-center">
         {rows.map((row) => (
-          <li key={row.id} className="flex min-h-12 items-center border-t border-line py-2">
-            <p
-              className={`min-w-0 text-name font-bold wrap-anywhere ${
-                needsTallLines(row.nickname) ? 'leading-normal' : 'leading-[1.3]'
-              }`}
-            >
-              <bdi>{row.nickname}</bdi> {row.isYou && <YouTag />}
-            </p>
+          <li key={row.id} className="min-w-0">
+            <Crew place={row.place} mood={moodOf(row)} className="mx-auto mb-1 w-14" />
+            <Name name={row.nickname} size="list" />
           </li>
         ))}
       </ul>
     </section>
-  )
-}
-
-export function YouTag() {
-  return (
-    <span className="ml-1 inline-block rounded-tag bg-ink px-2 py-px align-[1px] text-label leading-[1.4] font-semibold text-white">
-      You
-    </span>
   )
 }
