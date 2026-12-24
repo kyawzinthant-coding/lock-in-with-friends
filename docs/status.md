@@ -43,7 +43,7 @@ Only tested on a Mac against a stand-in for Supabase: checking in, going out, an
 | 9 | False share text fixed, two tests tightened | `e7a3ddf` |
 | 10 | Notes on what was tested and shipped | `b7a9603` |
 | 11 | "Challenge" on screen, familiar names on Home | `f3ca502` |
-| 12 | New look: a character per friend, three hearts. The join screen shows the dare | see the pull request |
+| 12 | New look: a character per friend, three hearts. The join screen shows the dare | `e03a2d3` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
@@ -55,10 +55,19 @@ To undo one, revert its commit on a new branch and open a pull request. Claude d
 | Supabase | Project `lock-in-with-friends-dev`, free plan, Singapore | This is the live database, despite its name. Only Brian changes it. Do not revoke its signing keys during a pact, or pages can say "That didn't load" for up to an hour |
 | Google Cloud | Project `lock-in-with-friends`, published for everyone | The sign-in screen shows the Supabase address instead of the app name. Do not add a logo, because Google then has to review the app |
 
+## Cloud sessions
+
+Brian connected this repo to Claude Code on the web on 2026-12-24. Those sessions keep working while the Mac sleeps.
+
+- **Good for:** small fixes, text changes and the January list. Start with "Read docs/status.md and continue".
+- **Needs Brian's Mac:** the browser tests, and anything on the live site that needs Brian's Google accounts.
+- **Not tried yet:** `scripts/merge-pr.sh` in the cloud. If it does not work there, leave the pull request open and merge it from the Mac.
+- **No secret keys** in the cloud setup. The build and the unit tests do not need any.
+
 ## January
 
 - [ ] A preview picture for each pact, and the two story cards, in the new look. They need their own plan.
-- [ ] Browser tests on GitHub. They only run on Brian's Mac now.
+- [ ] Browser tests on GitHub, first. They only run on Brian's Mac now, so work from a cloud session is not fully tested until this is done.
 - [ ] Factory: drop the second review of the tester's tests, and the task review when a pull request has only one task.
 - [ ] One more test: the share text when the winners went out themselves. The code is right, but no test covers it.
 
