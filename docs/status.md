@@ -13,7 +13,7 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 ## Before inviting friends
 
 - [ ] **Brian:** a real contact address for the privacy page. It is `privacy@example.com` for now, which nobody reads. Claude then changes `CONTACT_ADDRESS` in `src/app/privacy/page.tsx`.
-- [ ] **Brian:** try it on a real iPhone and a real Android phone. Sign in, join as a second person, pick a date on the Create page.
+- [ ] **Brian:** try it on a real iPhone and a real Android phone. Sign in, join as a second person, pick a date on the Create page. From Dec 26, also check in on the phone, in the test pact below.
 - [ ] **Brian:** open a pact link from Messenger, TikTok and LINE.
 - [ ] **Claude, Dec 25:** first check-in on the live site. The pact "Test check-in" starts that day, and both of Brian's accounts are in it. Check in with each, reload, and look at the board, the stamp and Home. It cannot be left after it starts, so it stays on Home in both accounts.
 
@@ -61,6 +61,7 @@ To undo one, revert its commit on a new branch and open a pull request. Claude d
 
 ## Brian can decide any time
 
+- **The look:** the `brian` agent approved it, not Brian. See the live site, or `design/screenshots/board-done-390.png` and `invite-390.png`.
 - **Security updates:** turn on Dependabot alerts in the GitHub repo settings. They warn when Next.js or another package needs a security update.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **Deleting an account mid-pact** removes that person and their check-ins, which can change the result. In a two-person pact, the other person then sees "didn't start". If the person who owes the dare is deleted, the dare moves to the next one out. The alternative is to keep an unnamed "Someone" in their place.
