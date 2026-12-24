@@ -7,11 +7,11 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 These are more likely to delay the launch than the code. In the order to do them.
 
-1. **Database:** merge pull request 3. The app cannot be merged before that.
-2. **Google Cloud:** create the sign-in client, and publish the consent screen. In "Testing", only listed people can sign in.
-3. **Supabase:** add the Google client ID and secret, and allow the return address `/auth/callback` with a `?next=` part.
-4. **Vercel,** after the app is merged: create the project, and add the Supabase address and key.
-5. **Real contact address** for the privacy page, before real people sign in. It is `privacy@example.com` for now, which nobody reads.
+1. **Vercel:** create the project from the GitHub repo, and add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+2. **Supabase:** allow the site's return address, `https://<the site>/auth/callback**`, and set the site address.
+3. **Google Cloud:** add the site to the Branding page, then publish. Until then, only listed test users can sign in.
+4. **Real contact address** for the privacy page, before real people sign in. It is `privacy@example.com` for now, which nobody reads.
+5. **Real phones:** sign in, join as a second person and check in, on an iPhone and an Android phone.
 
 Not blocking anything:
 
@@ -54,3 +54,4 @@ Not blocking anything:
 | 2026-12-24 | Contact for deletion requests | A dummy address for now | Brian |
 | 2026-12-24 | Where "One more miss and you're out" shows | Only in the bottom bar, above the button | brian agent |
 | 2026-12-24 | App name as a link to Home | On every pact screen except the invite. Not on Create, where a stray tap could lose typed text | brian agent |
+| 2026-12-24 | Where the app runs | Singapore, in `vercel.json`, next to the database. A check-in makes four database calls in a row | Claude, from the final review |
