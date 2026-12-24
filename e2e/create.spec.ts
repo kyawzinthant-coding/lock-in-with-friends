@@ -10,7 +10,7 @@ const NOT_SAVED = 'That didn’t save. Check Home before you try again.'
 const HARD_GOAL = 'သကြား & ชานม #1 100%?'
 
 const googleButton = (page: Page) => page.getByRole('button', { name: 'Continue with Google' })
-const createButton = (page: Page) => page.getByRole('button', { name: 'Create pact' })
+const createButton = (page: Page) => page.getByRole('button', { name: 'Create challenge' })
 const field = (page: Page, name: 'Goal' | 'Dare' | 'First day' | 'Your nickname') => page.getByLabel(name)
 const pactsOf = (supabase: FakeSupabase, person = aung) => supabase.as<PactData[]>(person, 'my_pacts', {})
 
@@ -36,13 +36,13 @@ async function expectStillFilled(page: Page) {
 
 test('create a pact and land on its page. "Back" does not open the form again', async ({ page, supabase }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Start a pact' }).click()
+  await page.getByRole('link', { name: 'Start a challenge' }).click()
   await googleButton(page).click()
   await expect(field(page, 'Your nickname')).toHaveValue('Aung')
   await expect(field(page, 'First day')).toHaveValue(startDates(new Date()).preset)
 
   await page.goto('/') // now signed in, so Home is the page just before the form
-  await page.getByRole('link', { name: 'Start a pact' }).click()
+  await page.getByRole('link', { name: 'Start a challenge' }).click()
   await fill(page)
   await createButton(page).click()
   await expect(page.getByRole('heading', { name: 'No sugar' })).toBeVisible()
@@ -51,7 +51,7 @@ test('create a pact and land on its page. "Back" does not open the form again', 
   await expect(page).toHaveURL(`/p/${pact.slug}`)
 
   await page.goBack()
-  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your challenges' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'No sugar' })).toBeVisible()
 })
 
@@ -88,7 +88,7 @@ test('a failed save says so and keeps what was typed, and the next try works', a
   // Text typed after the error comes along too.
   await field(page, 'Dare').fill('ร้องเพลง & dance #2')
   await page.getByRole('link', { name: 'Home' }).click()
-  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your challenges' })).toBeVisible()
   await page.goBack()
   await expect(field(page, 'Dare')).toHaveValue('ร้องเพลง & dance #2')
   await field(page, 'Dare').fill('sing karaoke')
@@ -99,7 +99,7 @@ test('a failed save says so and keeps what was typed, and the next try works', a
   await expect(page.getByText(NOT_SAVED)).toBeVisible()
   const word = (await page.getByRole('link', { name: 'Home' }).boundingBox())!
   await page.touchscreen.tap(word.x + word.width / 2, word.y + word.height / 2 - 16)
-  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your challenges' })).toBeVisible()
   await page.goBack()
   await expectStillFilled(page)
 
@@ -148,7 +148,7 @@ test('signing in keeps the goal and the dare from the link, also after a cancell
   await page.goto(`/new?${new URLSearchParams({ goal: HARD_GOAL, dare: 'ร้องเพลง & dance #2' })}`)
   await expect(page.getByRole('textbox')).toHaveCount(0)
   await expect(page.getByText('You were signed out')).toBeHidden()
-  await expect(page.getByText('Sign in to start your pact.')).toBeVisible()
+  await expect(page.getByText('Sign in to start your challenge.')).toBeVisible()
   await googleButton(page).click()
   await expect(page.getByText('Sign-in didn’t work. Try again.')).toBeVisible()
 
@@ -181,7 +181,7 @@ for (const ending of ['the cookies are gone', 'Supabase refuses the sign-in']) {
     await expect(page.getByText('That didn’t save')).toBeHidden()
 
     letGo()
-    await expect(page.getByText('You were signed out. Sign in and your pact will still be here.')).toBeVisible()
+    await expect(page.getByText('You were signed out. Sign in and your challenge will still be here.')).toBeVisible()
     await googleButton(page).click()
     await expect(createButton(page)).toBeVisible()
     await expectStillFilled(page)
@@ -197,7 +197,7 @@ test.describe('inside another app, where Google refuses sign-in', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     await page.goto('/new?goal=No+sugar')
     await expect(page.getByText('Open in your browser to start')).toBeVisible()
-    await expect(page.getByText('Sign in to start your pact.')).toBeHidden()
+    await expect(page.getByText('Sign in to start your challenge.')).toBeHidden()
     await expect(googleButton(page)).toBeHidden()
 
     await page.getByRole('button', { name: 'Copy link' }).click()

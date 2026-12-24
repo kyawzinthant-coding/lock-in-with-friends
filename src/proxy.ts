@@ -4,7 +4,7 @@ import { connect, getClaims } from './lib/supabase'
 // Runs before every page. A sign-in must be refreshed every hour, and pages cannot save the new cookies,
 // so it happens here. It never redirects anyone.
 export async function proxy(request: NextRequest) {
-  // Next.js answers a broken code such as "/p/%zz" with a bare "Internal Server Error". Show "No pact here".
+  // Next.js answers a broken code such as "/p/%zz" with a bare "Internal Server Error". Show "No challenge here".
   if (!canDecode(request.nextUrl.pathname)) return NextResponse.rewrite(new URL('/no-such-page', request.url))
 
   let response = NextResponse.next()

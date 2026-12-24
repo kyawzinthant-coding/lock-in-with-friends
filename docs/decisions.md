@@ -41,3 +41,6 @@ What is still open is in `docs/status.md`.
 | 2026-12-24 | Changing the live database | The hook's exception for `lock-in-with-friends-dev` is gone. From now on Brian applies database changes | Brian |
 | 2026-12-24 | First live check-in | A test pact with both of Brian's accounts, starting Dec 25 | Brian |
 | 2026-12-24 | Keeping track | `docs/status.md`, updated in every pull request that changes what is done or next | Brian |
+| 2026-12-24 | The word for the thing | "Challenge" on screen, because "pact" was not clear on first read. Code and links keep "pact" | Brian |
+| 2026-12-24 | Names in the Home example | Alex, Mia and Sam instead of Myanmar names | Brian |
+| 2026-12-24 | New look | A mix of The crew (a character per friend) and Three lives (hearts). Not the stamp card | Brian |

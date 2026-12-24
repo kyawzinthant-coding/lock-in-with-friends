@@ -15,7 +15,7 @@ export function SignInNote() {
 
   if (reason === 'failed') return <ErrorNote>Sign-in didn’t work. Try again.</ErrorNote>
   if (reason === 'expired') {
-    return <ErrorNote>You were signed out. Sign in and your pact will still be here.</ErrorNote>
+    return <ErrorNote>You were signed out. Sign in and your challenge will still be here.</ErrorNote>
   }
   return null
 }

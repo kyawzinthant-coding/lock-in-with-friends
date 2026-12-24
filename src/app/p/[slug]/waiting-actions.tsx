@@ -8,7 +8,7 @@ import { ShareButton } from '../../../components/share-button'
 import { leavePact, type ActionResult } from '../../actions'
 import { useShowNewState } from './use-show-new-state'
 
-/** "Leave this pact" and "Invite friends". One component, because a failed leave shows in the bottom bar. */
+/** "Leave this challenge" and "Invite friends". One component, because a failed leave shows in the bottom bar. */
 export function WaitingActions({ slug, inviteText }: { slug: string; inviteText: string }) {
   const showNewState = useShowNewState(slug)
   const [leaving, startLeaving] = useTransition()
@@ -33,7 +33,7 @@ export function WaitingActions({ slug, inviteText }: { slug: string; inviteText:
     <>
       <div className="px-5 py-1">
         <QuietButton type="button" onClick={leave} aria-disabled={leaving}>
-          {leaving ? 'Leaving…' : 'Leave this pact'}
+          {leaving ? 'Leaving…' : 'Leave this challenge'}
         </QuietButton>
       </div>
       <BottomBar>

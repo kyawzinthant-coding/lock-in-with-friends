@@ -99,7 +99,7 @@ test('Supabase is down: "That didn’t load", then "Try again" works', async ({ 
   supabase.failing = /get_pact/
   await page.goto(pact)
   await expect(didNotLoad(page)).toBeVisible()
-  await expect(page.getByText('No pact here')).toBeHidden()
+  await expect(page.getByText('No challenge here')).toBeHidden()
 
   supabase.failing = null
   await page.getByRole('button', { name: 'Try again' }).click()
@@ -119,8 +119,8 @@ test('Supabase goes down when a sign-in needs a refresh: the person is still sig
   await expect(nickname(page)).toHaveValue('May')
 })
 
-test('a wrong link says "No pact here"', async ({ page }) => {
+test('a wrong link says "No challenge here"', async ({ page }) => {
   const response = await page.goto('/p/0000000000000000')
   expect(response?.status()).toBe(404)
-  await expect(page.getByRole('heading', { name: 'No pact here' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'No challenge here' })).toBeVisible()
 })

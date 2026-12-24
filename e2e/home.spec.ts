@@ -11,17 +11,19 @@ const pactLink = (page: Page, goal: string) => page.getByRole('link', { name: go
 async function openHome(page: Page) {
   await page.goto('/')
   await signInButton(page).click()
-  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your challenges' })).toBeVisible()
 }
 
 test('signed out: the pitch, then sign in, then sign out', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Lock in with friends' })).toBeVisible()
+  await expect(page.getByText('Start a 30-day challenge.')).toBeVisible()
+  await expect(page.getByRole('listitem')).toHaveText([/^Alex.*12 check-ins/, /^Mia.*9 check-ins/, /^Sam.*3 check-ins/])
   await expect(page.getByRole('img', { name: '2 misses' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Start a pact' })).toHaveAttribute('href', '/new')
+  await expect(page.getByRole('link', { name: 'Start a challenge' })).toHaveAttribute('href', '/new')
 
   await signInButton(page).click()
-  await expect(page.getByRole('heading', { name: 'No pacts yet' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'No challenges yet' })).toBeVisible()
   await page.getByRole('button', { name: 'Sign out' }).click()
   await expect(signInButton(page)).toBeVisible()
 })
@@ -34,7 +36,7 @@ test('a cancelled sign-in comes back with a message, and the next try works', as
 
   supabase.google = may
   await signInButton(page).click()
-  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your challenges' })).toBeVisible()
   await expect(page.getByText('Sign-in didn’t work')).toBeHidden()
 })
 
@@ -209,10 +211,10 @@ test('a page checks nothing until someone comes back, and stops once it worked',
   expect(sent).toEqual({ checks: 1, refreshes: 1 })
 })
 
-test('Supabase is down: "That didn’t load", never "No pacts yet"', async ({ page, supabase }) => {
+test('Supabase is down: "That didn’t load", never "No challenges yet"', async ({ page, supabase }) => {
   await openHome(page)
   supabase.failing = /my_pacts/
   await page.reload()
   await expect(page.getByRole('heading', { name: 'That didn’t load' })).toBeVisible()
-  await expect(page.getByText('No pacts yet')).toBeHidden()
+  await expect(page.getByText('No challenges yet')).toBeHidden()
 })
