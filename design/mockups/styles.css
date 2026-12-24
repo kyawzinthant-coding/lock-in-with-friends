@@ -1,381 +1,149 @@
-/* Shared by every mockup. Reference only, not production code. */
+/* Shared by every mockup except the two share cards, which still use styles-old.css.
+   Reference only, not production code. */
 
 :root {
-  --yellow: #ffd23f;
-  --ink: #171717;
-  --white: #ffffff;
-  --gray: #f4f4f1;
-  --green: #147a4b; /* only for "done" */
-  --red: #d92d20; /* only for misses and "out" */
-  --muted: #5c5c57; /* quieter text on white */
-  --line: #deded8; /* row dividers */
-  --empty: #85857e; /* outline of a miss that has not happened */
+  --sky: #aee0ff; /* not yet today, not started, and anyone who only watches */
+  --sun: #ffd21f; /* done today, a finished challenge, signed-out Home */
+  --fog: #d9dde0; /* out, didn't start */
+  --ink: #1a1a1a; /* text, main button, the dare */
+  --white: #ffffff; /* the shelf with names, fields */
+  --soft: #55595c; /* the button while it saves */
 
-  --display: "Bricolage Grotesque", "Arial Narrow", "Noto Sans Thai", "Noto Sans Myanmar", sans-serif;
-  --text: "Instrument Sans", "Noto Sans Thai", "Noto Sans Myanmar", system-ui, sans-serif;
-
-  --wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 88' preserveAspectRatio='none'%3E%3Cmask id='m'%3E%3Crect width='168' height='88' fill='%23fff'/%3E%3Cg fill='%23000'%3E%3Cellipse cx='80' cy='57' rx='1.5' ry='1.3'/%3E%3Cellipse cx='6' cy='34' rx='1.6' ry='0.8'/%3E%3Cellipse cx='114' cy='52' rx='2.1' ry='1.2'/%3E%3Cellipse cx='27' cy='39' rx='1.4' ry='0.7'/%3E%3Cellipse cx='13' cy='70' rx='1.1' ry='0.6'/%3E%3Cellipse cx='58' cy='36' rx='1.5' ry='1.5'/%3E%3Cellipse cx='14' cy='78' rx='1.2' ry='1.1'/%3E%3Cellipse cx='162' cy='81' rx='1.0' ry='0.6'/%3E%3Cellipse cx='26' cy='29' rx='1.5' ry='1.2'/%3E%3Cellipse cx='115' cy='7' rx='1.4' ry='0.7'/%3E%3Cellipse cx='68' cy='37' rx='1.9' ry='1.2'/%3E%3Cellipse cx='66' cy='6' rx='3.0' ry='1.4'/%3E%3Cellipse cx='160' cy='57' rx='1.3' ry='0.9'/%3E%3Cellipse cx='114' cy='58' rx='0.8' ry='0.6'/%3E%3Cellipse cx='62' cy='45' rx='2.4' ry='1.5'/%3E%3Cellipse cx='9' cy='70' rx='1.6' ry='1.0'/%3E%3Cellipse cx='40' cy='38' rx='1.9' ry='1.0'/%3E%3Cellipse cx='20' cy='48' rx='1.3' ry='0.7'/%3E%3Cellipse cx='10' cy='26' rx='1.6' ry='0.9'/%3E%3Cellipse cx='12' cy='41' rx='1.0' ry='0.8'/%3E%3Cellipse cx='80' cy='82' rx='2.3' ry='1.1'/%3E%3Cellipse cx='31' cy='79' rx='1.1' ry='0.9'/%3E%3Cellipse cx='124' cy='78' rx='0.7' ry='0.5'/%3E%3Cellipse cx='127' cy='31' rx='0.8' ry='0.8'/%3E%3Cellipse cx='10' cy='54' rx='3.7' ry='1.7'/%3E%3Cellipse cx='85' cy='5' rx='1.7' ry='0.9'/%3E%3Cellipse cx='137' cy='55' rx='1.3' ry='0.8'/%3E%3Cellipse cx='80' cy='54' rx='1.7' ry='0.8'/%3E%3Cellipse cx='147' cy='16' rx='1.7' ry='0.8'/%3E%3Cellipse cx='49' cy='80' rx='2.1' ry='1.1'/%3E%3Cellipse cx='117' cy='21' rx='1.1' ry='0.8'/%3E%3Cellipse cx='113' cy='60' rx='1.4' ry='0.7'/%3E%3Cellipse cx='71' cy='23' rx='2.2' ry='1.0'/%3E%3Cellipse cx='94' cy='54' rx='3.5' ry='1.6'/%3E%3C/g%3E%3C/mask%3E%3Crect width='168' height='88' mask='url%28%23m%29'/%3E%3C/svg%3E");
-
+  --display: "Bagel Fat One", "Noto Sans Thai", "Noto Sans Myanmar", system-ui, sans-serif;
+  --text: "Figtree", "Noto Sans Thai", "Noto Sans Myanmar", system-ui, sans-serif;
   --side: 20px;
-  --radius: 14px;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ground); }
+body { color: var(--ink); background: var(--ground); font: 600 1rem/1.35 var(--text); }
+ul { list-style: none; }
+svg { display: block; overflow: visible; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+.on-sky { --ground: var(--sky); }
+.on-sun { --ground: var(--sun); }
+.on-fog { --ground: var(--fog); }
 
-body {
-  background: var(--white);
-  color: var(--ink);
-  font: 400 1rem/1.4 var(--text);
-}
-
-ul {
-  list-style: none;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Column: full width on a phone, 480px and centered on a larger screen. */
+/* One column. "clip" keeps the check-in moment from adding a sideways scroll. */
 .screen {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   max-width: 480px;
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
-  background: var(--white);
+  overflow-x: clip;
 }
 
-/* ---------- Yellow header ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.head {
-  padding: calc(12px + env(safe-area-inset-top)) var(--side) 20px;
-  background: var(--yellow);
-}
+/* ---------- Words ---------- */
 
-.app-name {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
+h1, .display { font-family: var(--display); font-weight: 400; line-height: 1; overflow-wrap: anywhere; text-wrap: balance; }
+/* Thai and Burmese have marks above and below the letters. Noto Sans has no display cut, so it goes extra bold. */
+.screen .is-tall.is-tall, .screen .display:lang(th), .screen .display:lang(my) { font-weight: 900; line-height: 1.5; }
 
-.goal {
-  margin-top: 4px;
-  font: 800 2.5rem/1 var(--display);
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
+.app-name { font: 400 1rem/1 var(--display); }
+.name { font-size: 1.125rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; text-wrap: balance; }
+.name.is-long { font-size: 0.9375rem; }
+.screen .name.name:lang(th), .screen .name.name:lang(my) { font-weight: 800; line-height: 1.5; }
+.name .tag { margin-left: 4px; vertical-align: 2px; }
 
-/* Thai and Burmese goals: marks above and below the letters need room. */
-.goal.is-tall {
-  line-height: 1.5;
-  letter-spacing: 0;
-}
+.tag { display: inline-block; padding: 2px 8px 3px; border-radius: 6px; background: var(--ink); color: var(--white); font: 700 0.8125rem/1.2 var(--text); white-space: nowrap; }
+.tag.is-tilted { transform: rotate(-3deg); }
 
-/* The day: "Day" and "of 30" are small, the number is the biggest thing here. */
-.day {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 12px;
-  margin-top: 12px;
-  font: 800 1.5rem/1 var(--display);
-}
+.status { display: inline-flex; align-items: center; gap: 5px; font-size: 0.875rem; font-weight: 800; white-space: nowrap; }
+.status svg { flex: none; width: 15px; height: 15px; }
 
-.day-label {
-  grid-column: 1 / -1;
-}
+/* Hearts, with the number always in words beside them. */
+.lives { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 7px; font-size: 0.875rem; font-weight: 700; line-height: 1.3; }
+.hearts { display: inline-flex; gap: 2px; }
+.hearts svg { width: 18px; height: 17.25px; }
+.rule .hearts, .pitch .hearts { margin: 0 2px; vertical-align: -3px; } /* inside a sentence */
+.keep { white-space: nowrap; }
 
-.day-number {
-  /* The digits are 0.7em tall, so a 0.74 line leaves no dead space around them. */
-  font-size: clamp(10rem, 52vw, 13rem);
-  font-stretch: 75%;
-  line-height: 0.74;
-  letter-spacing: -0.01em;
-  font-variant-numeric: lining-nums;
-}
+.count { font-size: 0.875rem; }
 
-.day-total {
-  align-self: end;
-  padding-bottom: 2px;
-}
+/* ---------- Header ---------- */
 
-/* ---------- Today's stamp ---------- */
+.head { padding: calc(18px + env(safe-area-inset-top)) var(--side) 0; }
+.head.is-page { padding-bottom: 14px; }
+.goal { margin-top: 12px; font-size: 2.5rem; }
+.goal.is-huge { font-size: min(21vw, 101px); line-height: 0.9; }
+.goal.is-huge + p { margin-top: 14px; } /* clear of a "g" or "y" above */
+.goal.is-small { font-size: 1.75rem; line-height: 1.12; }
+.day { margin-top: 8px; font: 400 1.5rem/1.1 var(--display); }
+.lead { margin-top: 10px; font-size: 1.0625rem; font-weight: 700; text-wrap: pretty; }
 
-.slot,
-.stamp {
-  position: absolute;
-  top: 26px;
-  right: 0;
-  height: 80px;
-  display: grid;
-  place-content: center;
-  border-radius: var(--radius);
-  text-align: center;
-  transform: rotate(-7deg);
-}
+/* ---------- The crew on their shelves ---------- */
 
-.slot {
-  width: clamp(108px, 34vw, 156px);
-  border: 2px dashed var(--ink);
-  font: 700 1.125rem/1.15 var(--display);
-}
+.crew { width: 100%; }
 
-.stamp {
-  width: clamp(148px, 47vw, 204px);
-  height: clamp(82px, 26vw, 108px);
-  background: var(--green);
-  color: var(--white);
-  font: 800 clamp(3rem, 16vw, 4.5rem)/1 var(--display);
-  font-stretch: 88%;
-  /* Specks where the ink did not take. */
-  -webkit-mask: var(--wear) center / 100% 100%;
-  mask: var(--wear) center / 100% 100%;
-}
+.shelf { display: flex; flex-wrap: wrap; margin-top: auto; padding-top: 2px; }
+.shelf > li { flex: 1 0 33.33%; display: flex; flex-direction: column; min-width: 0; text-align: center; }
+.shelf .figure { width: 100%; max-width: 116px; margin: 0 auto; padding: 14px 4px 0; }
+.shelf .facts { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px 10px; background: var(--white); }
+.shelf .lives { justify-content: center; margin: 2px 0 1px; }
 
-.stamp::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 2px solid var(--white);
-  border-radius: 9px;
-}
+/* 2 or 4 people: two bigger ones on each shelf. */
+.shelf.by-two > li { flex-basis: 50%; }
+.shelf.by-two .figure { max-width: 128px; }
+.shelf:not(.by-two, .is-solo) .lives { flex-direction: column; }
 
-/* Only right after a check-in is saved. On later visits the stamp is just there. */
-.stamp.is-landing {
-  animation: stamp 300ms cubic-bezier(0.3, 0, 0.2, 1) both;
-}
+/* 1 person: the words stand beside them, like your own panel turned around. */
+.shelf.is-solo > li { flex-direction: row-reverse; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 calc(var(--side) + 4px) 0 var(--side); border-bottom: 8px solid var(--white); text-align: left; }
+.shelf.is-solo .figure { flex: none; width: 184px; max-width: none; margin: 0; }
+.shelf.is-solo .facts { align-self: center; align-items: flex-start; gap: 3px; padding: 14px 0 12px; background: none; }
+.shelf.is-solo .name { font: 400 2rem/1.05 var(--display); }
+.shelf.is-solo .name.is-long { font-size: 1.375rem; }
+.shelf.is-solo .status, .shelf.is-solo .lives, .shelf.is-solo .count { justify-content: flex-start; font-size: 1rem; }
 
-/* White stamps: "Out" in red, "You're in" in ink. */
-.stamp.is-out,
-.stamp.is-in {
-  background: var(--white);
-}
+/* 7 people or more: small, two on each line, with the hearts under the feet. */
+.crowd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin-top: 18px; padding: 16px var(--side) 18px; background: var(--white); }
+.crowd > li, .is-crowd li { display: flex; gap: 8px; min-width: 0; }
+:is(.crowd, .is-crowd) .side { flex: none; width: 50px; }
+.over.is-crowd .side { width: 58px; }
+.over.is-crowd .figure { width: 58px; margin: 0; }
+:is(.crowd, .is-crowd) .hearts { gap: 1px; margin-top: 4px; }
+:is(.crowd, .is-crowd) .hearts svg { width: 16px; height: 15.3px; }
+:is(.crowd, .is-crowd) .facts { min-width: 0; font-size: 0.8125rem; line-height: 1.35; }
+:is(.crowd, .is-crowd) .name { font-size: 1rem; }
+:is(.crowd, .is-crowd) .name.is-long { font-size: 0.875rem; }
+:is(.crowd, .is-crowd) .status { gap: 4px; font-size: 0.8125rem; }
+:is(.crowd, .is-crowd) .status svg { width: 13px; height: 13px; }
+:is(.crowd, .is-crowd) .lives, :is(.crowd, .is-crowd) .count { font-size: 0.8125rem; line-height: 1.35; }
 
-.stamp.is-out {
-  color: var(--red);
-}
+/* ---------- Game over ---------- */
 
-.stamp.is-in {
-  color: var(--ink);
-  font-size: clamp(2rem, 10.5vw, 2.75rem);
-}
+.over { padding: 12px var(--side) 0; background: var(--fog); }
+.over h2 { font: 400 1.5rem/1.1 var(--display); }
+.over ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 6px 0 14px; }
+.over li { min-width: 0; font-size: 0.875rem; }
+.over .figure { width: 96px; margin-bottom: 4px; }
+.over .is-tilted { margin: 1px 0 3px -2px; }
+.over .when span { display: inline-block; }
+/* One person: the heading moves beside them. */
+.over:has(.is-one) { position: relative; }
+.over:has(.is-one) h2, .over .is-one .facts { margin-left: 134px; }
+.over .is-one { display: block; padding: 0 0 12px; }
+.over .is-one .figure { position: absolute; bottom: 0; left: calc(var(--side) - 4px); width: 122px; margin: 0; }
+.over .is-one .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 10px; }
+.over .is-one .when, .over .is-one .lives { width: 100%; }
+.over .is-one .is-tilted { margin: 0 0 2px; }
+.over .is-one .name { margin-top: 2px; }
 
-.stamp.is-out::before,
-.stamp.is-in::before {
-  border-color: currentColor;
-}
-
-/* Lands at 180ms, then settles. Nothing runs past 380ms. */
-@keyframes stamp {
-  0% {
-    opacity: 0;
-    transform: rotate(9deg) scale(2.1);
-  }
-  60% {
-    opacity: 1;
-    transform: rotate(-9deg) scale(0.93);
-  }
-  100% {
-    transform: rotate(-7deg) scale(1);
-  }
-}
-
-/* The number takes the hit. */
-.is-hit {
-  animation: hit 200ms 180ms ease-out;
-}
-
-@keyframes hit {
-  30% {
-    transform: translate(-3px, 4px) rotate(-1deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stamp.is-landing,
-  .is-hit {
-    animation: none;
-  }
-}
-
-/* ---------- Board ---------- */
-
-.board {
-  padding: 12px var(--side) 0;
-}
-
-.board-heads,
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  column-gap: 16px;
-}
-
-.board-heads {
-  padding-bottom: 4px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-.board-heads :last-child {
-  width: 76px;
-}
-
-.row {
-  align-items: center;
-  min-height: 64px;
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
-}
-
-.name {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.you {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--white);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  vertical-align: 2px;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.status svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-.status.is-won {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.status.is-done {
-  color: var(--green);
-  font-weight: 600;
-}
-
-.row-note {
-  grid-column: 1 / -1;
-}
-
-.warning {
-  color: var(--red);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.count {
-  min-width: 44px;
-  font: 800 2.5rem/1 var(--display);
-  font-stretch: 75%;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.misses {
-  display: flex;
-  gap: 5px;
-}
-
-.misses svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: var(--empty);
-  stroke-width: 1.75;
-  stroke-linejoin: round;
-}
-
-.misses .hit {
-  fill: var(--red);
-  stroke: var(--red);
-}
-
-.row.is-out {
-  padding-bottom: 12px;
-}
-
-.row.is-out .name,
-.row.is-out .count {
-  color: var(--muted);
-}
-
-.tag-out {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 3px 8px;
-  border: 2px solid var(--red);
-  border-radius: 6px;
-  color: var(--red);
-  font: 800 1rem/1.1 var(--display);
-  transform: rotate(-3deg);
-}
+/* 5 people or more, or under a crowd: the same small layout as the crowd. */
+.over.is-crowd ul { gap: 14px 12px; }
 
 /* ---------- The dare ---------- */
 
-.dare {
-  padding: 16px var(--side) 20px;
-  background: var(--ink);
-  color: var(--white);
-}
+.dare { padding: 12px var(--side) 15px; background: var(--ink); color: var(--white); overflow-wrap: anywhere; }
+.dare .display { margin-top: 2px; color: var(--sun); font-size: 1.875rem; line-height: 1.05; }
+.dare.is-long .display { font-size: 1.375rem; line-height: 1.2; }
 
-.dare b {
-  display: block;
-  margin-top: 2px;
-  color: var(--yellow);
-  font: 800 2rem/1.05 var(--display);
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-/* ---------- Bottom bar ---------- */
-
-.actions {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  display: grid;
-  gap: 8px;
-  margin-top: auto;
-  padding: 12px var(--side) calc(12px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
-  background: var(--white);
-}
+/* ---------- Buttons ---------- */
 
 .button {
   display: flex;
@@ -384,507 +152,249 @@ ul {
   gap: 8px;
   width: 100%;
   min-height: 56px;
+  padding: 6px 12px;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 18px;
   background: var(--ink);
   color: var(--white);
-  font: 700 1.125rem/1.2 var(--text);
+  font: 400 1.375rem/1.1 var(--display);
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
 }
+.button:active { transform: scale(0.97); }
+.button.is-second { border: 2.5px solid var(--ink); background: transparent; color: var(--ink); font: 700 1rem/1.15 var(--text); }
+.button.is-saving { background: var(--soft); cursor: default; }
+.button.is-done { background: var(--white); color: var(--ink); cursor: default; }
+.button.is-saving:active, .button.is-done:active { transform: none; }
+.button.is-done svg { flex: none; width: 22px; height: 22px; }
 
-.button:active {
-  background: #3a3a38;
-}
+.button.google { gap: 14px; border: 1px solid #747775; background: #fff; color: #1f1f1f; font: 500 1.225rem/1.75rem "Google Sans", Roboto, Arial, sans-serif; }
+.button.google img { width: 28px; height: 28px; }
+.button.google.is-second { min-height: 48px; gap: 12px; font-size: 1.05rem; }
+.button.google.is-second img { width: 24px; height: 24px; }
 
-.button.is-second {
-  min-height: 48px;
-  border: 2px solid var(--ink);
-  background: var(--white);
-  color: var(--ink);
-  font-size: 1rem;
-}
+.quiet { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; color: var(--ink); font: 600 0.9375rem/1.3 var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.quiet-row { display: flex; gap: 24px; padding: 2px var(--side); }
 
-.button.is-second:active {
-  background: var(--gray);
-}
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dare :focus-visible { outline-color: var(--white); }
 
-.button.is-done {
-  background: var(--gray);
-  color: var(--green);
-  cursor: default;
-}
+/* ---------- The bottom: your panel, or only the buttons ---------- */
 
-.button svg {
-  width: 22px;
-  height: 22px;
-}
+.panel { position: sticky; bottom: 0; z-index: 2; border-top: 6px solid var(--white); background: var(--ground); }
+.panel.is-low { margin-top: auto; }
+.bar { position: relative; z-index: 1; display: grid; gap: 8px; padding: 0 var(--side) calc(14px + env(safe-area-inset-bottom)); }
+.panel > .bar:first-child { padding-top: 12px; }
+.bar.is-pair { grid-template-columns: minmax(0, 1fr) 7rem; }
+.bar .note, .bar .bar-title { grid-column: 1 / -1; }
+.bar-title { font: 400 1.25rem/1.15 var(--display); }
+.note { font-size: 0.9375rem; line-height: 1.35; }
+.note.is-problem { display: flex; gap: 8px; }
+.note.is-problem svg { flex: none; width: 20px; height: 20px; }
+.note b { font-weight: 800; }
 
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
+.you-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 10px var(--side) 0; }
+.you-figure { flex: none; align-self: flex-end; width: 106px; transform-origin: 50% 100%; }
+.you-figure:has(.is-out) { width: 124px; }
+.you-text { flex: 1; min-width: 0; padding-bottom: 12px; }
+.you-name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.you-name .count { font-weight: 700; }
+.you-status { margin-top: 3px; font: 400 1.75rem/1 var(--display); }
+.bubble { position: relative; margin-top: 8px; padding: 7px 11px 8px; border-radius: 14px; background: var(--white); font-size: 0.9375rem; font-weight: 700; line-height: 1.25; }
+.bubble::before { content: ""; position: absolute; left: -12px; top: 14px; border: 7px solid transparent; border-right: 13px solid var(--white); border-left: 0; }
+.bubble .lives { font-size: 1rem; font-weight: 800; }
+/* Today's sentence and the one for after the check-in share one spot. The hidden one keeps the height equal. */
+.say { display: grid; font-size: 0.875rem; }
+.say > p { grid-area: 1 / 1; }
+.say > [aria-hidden] { visibility: hidden; }
+.bubble .hearts svg { width: 22px; height: 21px; }
 
-/* Google's light button, 40px spec scaled evenly to 56px (x1.4). */
-.google {
-  gap: 14px;
-  padding: 0 17px;
-  border: 1px solid #747775;
-  background: #ffffff;
-  color: #1f1f1f;
-  font: 500 1.225rem/1.75rem "Google Sans", Roboto, Arial, sans-serif;
-}
+/* ---------- The check-in moment: crouch, jump, land, and the sun spreads from under your feet ---------- */
 
-.google:active {
-  background: #f2f2f2;
-}
+.flood, .you::before { position: absolute; inset: 0; background: var(--sun); clip-path: circle(0 at var(--x, 73px) var(--y, 100%)); }
+.flood { position: fixed; z-index: 0; }
+.you::before { content: ""; --x: 73px; --y: var(--panel-y, 160px); }
+.is-lit .flood, .is-lit .you::before { clip-path: circle(1600px at var(--x, 73px) var(--y, 100%)); }
 
-.google img {
-  width: 28px;
-  height: 28px;
+@media (prefers-reduced-motion: no-preference) {
+  .is-jumping .you-figure { animation: jump 640ms linear both; }
+  .is-landing .flood, .is-landing .you::before { transition: clip-path 480ms cubic-bezier(0.3, 0, 0.6, 1); }
+  .is-landing .shelf .crew { animation: hop 320ms ease-out both; }
 }
+@keyframes jump {
+  0% { transform: none; animation-timing-function: ease-out; }
+  20% { transform: scale(1.14, 0.8); animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1); }
+  52% { transform: translateY(-90px) scale(0.94, 1.08) rotate(-6deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  80% { transform: scale(0.95, 1.06); animation-timing-function: ease-out; }
+  89% { transform: scale(1.16, 0.82); }
+  100% { transform: none; }
+}
+@keyframes hop { 40% { transform: translateY(-12px); } }
+
+/* ---------- Signed-out Home ---------- */
+
+.home-head { padding: calc(14px + env(safe-area-inset-top)) var(--side) 0; }
+.home-head h1 { font-size: min(27.4vw, 131px); line-height: 0.82; letter-spacing: -0.01em; white-space: nowrap; }
+.home-head .second { display: block; margin-top: 0.1em; font-size: 0.592em; line-height: 1; }
+.home-head .o { display: inline-block; width: 0.62em; margin: 0 0.02em; vertical-align: -0.05em; }
+.pitch { margin-top: 14px; font-size: 1.125rem; font-weight: 700; line-height: 1.3; text-wrap: pretty; }
+.example { margin-top: auto; padding: 12px var(--side) 0; font-weight: 800; }
+.example + .shelf { margin-top: 0; padding-top: 0; }
+.shelf.has-out .figure { height: 126px; max-width: 104px; display: flex; align-items: flex-end; }
 
 /* ---------- Invite ---------- */
 
-.invite-from {
-  margin-top: 16px;
-  font: 700 1.625rem/1.1 var(--display);
-}
-
-/* Goals that do not fit .is-huge (see DESIGN.md). */
-.goal.is-big {
-  margin-top: 8px;
-  font-size: clamp(2.5rem, 12.5vw, 3.5rem);
-}
-
-/* One or two short words in Latin letters, like "No sugar". */
-.goal.is-huge {
-  margin-top: 8px;
-  font-size: clamp(6rem, min(43vw, 19svh), 12.5rem);
-  font-stretch: 75%;
-  line-height: 0.75;
-  letter-spacing: -0.01em;
-}
-
-.starts {
-  margin-top: 24px;
-  font: 800 1.5rem/1.1 var(--display);
-}
-
-/* A short line in the header: the rule on the invite, the pitch on Home. */
-.rule {
-  margin-top: 8px;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.joined {
-  padding: 16px var(--side) 20px;
-}
-
-.joined h2 {
-  padding-bottom: 4px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.joined li {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  border-top: 1px solid var(--line);
-}
-
-/* ---------- Bottom bar text and quiet links ---------- */
-
-.bar-title {
-  font: 800 1.25rem/1.15 var(--display);
-}
-
-.bar-note {
-  display: flex;
-  gap: 8px;
-  font-size: 0.9375rem;
-  line-height: 1.35;
-}
-
-.bar-note svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
-}
-
-.google.is-second {
-  gap: 12px;
-  border: 1px solid #747775;
-  color: #1f1f1f;
-  font-size: 1.05rem;
-}
-
-.google.is-second img {
-  width: 24px;
-  height: 24px;
-}
-
-.quiet {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: 400 0.9375rem/1.3 var(--text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.quiet-row {
-  display: flex;
-  gap: 24px;
-  padding: 4px var(--side);
-}
-
-/* Privacy and Sign out sit just above the bottom bar. */
-.quiet-row.is-low {
-  margin-top: auto;
-}
-
-.quiet-row.is-low + .actions {
-  margin-top: 0;
-}
-
-/* ---------- Text blocks ---------- */
-
-.message {
-  padding: 20px var(--side) 24px;
-}
-
-.message h2 {
-  font: 800 1.75rem/1.1 var(--display);
-  text-wrap: balance;
-}
-
-.message p {
-  margin-top: 8px;
-  font-size: 1.0625rem;
-  text-wrap: pretty;
-}
-
-.prose {
-  padding: 4px var(--side) 24px;
-}
-
-.prose h2 {
-  margin-top: 24px;
-  font: 800 1.375rem/1.2 var(--display);
-}
-
-.prose p {
-  margin-top: 8px;
-}
-
-.prose li {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-
-/* ---------- Fields ---------- */
-
-.fields {
-  display: grid;
-  gap: 24px;
-  padding: 20px var(--side) 16px;
-}
-
-.field label {
-  display: block;
-  text-wrap: balance;
-  font: 800 1.25rem/1.2 var(--display);
-}
-
-.hint {
-  margin-top: 2px;
-  text-wrap: balance;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.field input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  height: 56px;
-  margin-top: 8px;
-  padding: 0 16px;
-  border: 2px solid var(--empty);
-  border-radius: var(--radius);
-  background: var(--white);
-  color: var(--ink);
-  font: 500 1.125rem/1.3 var(--text);
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.field input:focus-visible {
-  border-color: var(--ink);
-  outline-offset: 0;
-}
-
-/* Errors are marked like a highlighter. Red stays reserved for misses. */
-.field.has-error input {
-  border-color: var(--ink);
-  background: var(--yellow);
-}
-
-.error {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.error svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-
-/* The nickname on the join screen: one big name, not a form row. */
-.field.is-name input {
-  height: 80px;
-  margin-top: 12px;
-  border: 3px solid var(--ink);
-  font: 800 2.5rem/1.3 var(--display);
-}
-
-.field.is-name .hint {
-  margin-top: 12px;
-}
-
-/* ---------- Home ---------- */
-
-.big-name {
-  margin-top: 16px;
-  font: 800 clamp(3.5rem, 18.5vw, 5.5rem)/0.86 var(--display);
-  font-stretch: 75%;
-  letter-spacing: -0.01em;
-}
-
-.sample {
-  padding: 16px var(--side) 0;
-  font: 800 1.25rem/1.2 var(--display);
-}
-
-.pact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 16px;
-  min-height: 80px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  color: inherit;
-  text-decoration: none;
-}
-
-.pact:active {
-  background: var(--gray);
-}
-
-.pact .name {
-  font: 800 1.5rem/1.15 var(--display);
-}
-
-.pact .status {
-  margin-top: 2px;
-}
-
-.pact .is-out {
-  color: var(--red);
-  font-weight: 600;
-}
-
-.pact .count {
-  color: var(--ink);
-}
-
-.pact-day {
-  color: var(--muted);
-  font-size: 0.8125rem;
-  text-align: right;
-}
-
-/* ---------- Finished ---------- */
-
-.result {
-  margin-top: 16px;
-  font: 800 clamp(3.25rem, 16.5vw, 5rem)/0.9 var(--display);
-  font-stretch: 75%;
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-/* ---------- Loading ---------- */
-
-.blank {
-  display: block;
-  height: 20px;
-  border-radius: 6px;
-  background: var(--gray);
-}
-
-.head .blank {
-  background: #e9bd2f;
-}
-
-.button.is-saving {
-  background: var(--muted);
-  cursor: default;
-}
-
-/* ---------- messages.html only: several states on one page ---------- */
-
-.states .screen {
-  min-height: 0;
-}
-
-.state-label {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 24px var(--side) 8px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-body.states {
-  background: var(--gray);
-}
-
-/* ---------- Share cards, 1080 x 1920 ---------- */
-
-/* Stories cover about 250px at the top and 300px at the bottom, so no text goes there. */
-.card {
-  display: flex;
-  flex-direction: column;
-  width: 1080px;
-  height: 1920px;
-  overflow: hidden;
-  background: var(--white);
-}
-
-.card-head {
-  padding: 250px 80px 56px;
-  background: var(--yellow);
-}
-
-.card-app {
-  font: 600 40px/1.2 var(--text);
-}
-
-.card-goal {
-  margin-top: 16px;
-  font: 800 220px/0.88 var(--display);
-  font-stretch: 75%;
-  letter-spacing: -0.01em;
-}
-
-.card-body {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  padding: 40px 80px;
-}
-
-.card-name {
-  font: 800 190px/0.95 var(--display);
-  font-stretch: 75%;
-}
-
-.card-line {
-  margin-top: 20px;
-  color: var(--red);
-  font: 800 76px/1.1 var(--display);
-}
-
-.card .misses {
-  gap: 32px;
-  margin-top: 40px;
-}
-
-.card .misses svg {
-  width: 285px;
-  height: 285px;
-}
-
-.card-dare {
-  padding: 56px 80px 300px;
-  background: var(--ink);
-  color: var(--white);
-  font: 600 48px/1.3 var(--text);
-}
-
-.card-dare b {
-  display: block;
-  margin-top: 8px;
-  color: var(--yellow);
-  font: 800 104px/1 var(--display);
-  text-wrap: balance;
-}
-
-.card .row {
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  column-gap: 48px;
-  min-height: 168px;
-  padding: 0;
-  border-top-width: 3px;
-}
-
-.card .row:first-child {
-  border-top: 0;
-}
-
-.card .row .name {
-  font: 800 112px/1.1 var(--display);
-  font-stretch: 75%;
-}
-
-.card .row .count {
-  font-size: 112px;
-}
-
-.card .row .misses {
-  gap: 14px;
-  margin-top: 0;
-}
-
-.card .row .misses svg {
-  width: 60px;
-  height: 60px;
-}
-
-.card-result {
-  margin-bottom: 24px;
-  font: 800 150px/0.95 var(--display);
-  font-stretch: 75%;
-}
-
-@media (min-width: 520px) {
-  body {
-    background: var(--gray);
-  }
-
-  /* Keep the stamp close to the number on the wider column. */
-  .stamp {
-    right: 36px;
-  }
-}
+.from { margin-top: 14px; font-size: min(15.4vw, 74px); line-height: 0.94; }
+.from.is-long { font-size: 2rem; line-height: 1.05; }
+.invite .head { padding-bottom: 20px; }
+.sign { position: relative; z-index: 2; margin: auto 12px 0; padding: 14px 16px 16px; border: 4px solid var(--ink); border-radius: 6px; background: var(--white); text-align: center; transform: rotate(-2deg); }
+.sign .goal { margin: 0; }
+.sign .goal.is-huge { font-size: min(16.4vw, 79px); }
+.starts { margin-top: 8px; font-size: 1.0625rem; font-weight: 800; }
+/* The crew takes whatever height is left, so everything above the button fits on a short phone. */
+.holders { position: relative; z-index: 3; flex: 1 0 150px; display: flex; justify-content: center; gap: 0 10px; max-height: 176px; margin-top: -10px; padding: 0 var(--side); }
+.holders li { flex: 0 1 33.33%; display: flex; flex-direction: column; min-height: 0; text-align: center; }
+.holders .figure { flex: 1 1 0; min-height: 0; }
+.holders .crew { width: 100%; height: 100%; }
+.holders .facts { padding: 5px 0 8px; font-size: 0.875rem; line-height: 1.25; }
+.rule { padding: 14px var(--side); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-wrap: pretty; }
+
+.also { padding: 16px var(--side) 20px; background: var(--white); }
+.also h2, .prose h2, .message h2 { font: 400 1.375rem/1.15 var(--display); }
+.also ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; padding-top: 12px; text-align: center; }
+.also .figure { width: 56px; margin: 0 auto 4px; }
+.also .name { font-size: 0.9375rem; }
+.also .name.is-long { font-size: 0.8125rem; }
+
+/* ---------- Forms ---------- */
+
+.sheet { flex: 1; padding: 20px var(--side) 24px; background: var(--white); }
+.fields { display: grid; align-content: start; gap: 22px; }
+.field label { display: block; font: 400 1.25rem/1.2 var(--display); }
+.hint { margin-top: 2px; font-size: 0.9375rem; }
+.field input { display: block; width: 100%; min-width: 0; height: 56px; margin-top: 8px; padding: 0 14px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--white); color: var(--ink); font: 600 1.125rem/1.3 var(--text); appearance: none; }
+.field input:focus-visible { outline-offset: 2px; }
+.has-error input { background: var(--sun); }
+.error { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.9375rem; font-weight: 700; }
+.error svg { flex: none; width: 20px; height: 20px; }
+
+.head-with-crew { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.head-with-crew > div:first-child { flex: 1; min-width: 0; padding-bottom: 16px; }
+.head-with-crew .figure { flex: none; width: 104px; }
+
+.meet { display: flex; flex-direction: column; margin-top: auto; padding: 16px var(--side) 0; }
+.meet .figure { width: 128px; margin: 0 0 -4px 8px; }
+.is-name label { font-size: 1.5rem; line-height: 1.1; text-wrap: balance; }
+.is-name input { height: 72px; font: 400 2rem/1.3 var(--display); }
+.is-name .hint { margin-top: 10px; text-wrap: pretty; }
+
+/* ---------- Your challenges ---------- */
+
+.challenge { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: end; gap: 14px; min-height: 104px; padding: 10px var(--side) 0; border-top: 6px solid var(--white); background: var(--ground); color: inherit; text-decoration: none; }
+.challenge .words { align-self: center; padding-bottom: 12px; }
+.challenge .goal-name { display: block; margin-bottom: 4px; font: 400 1.5rem/1.05 var(--display); overflow-wrap: anywhere; }
+.challenge .lives { margin-top: 2px; }
+.challenge .days { align-self: center; padding-bottom: 12px; font-size: 0.8125rem; line-height: 1.2; text-align: right; }
+.challenge .days b { display: block; font: 400 2.25rem/1 var(--display); }
+
+/* ---------- Finished, messages, privacy ---------- */
+
+.result { margin-top: 10px; font: 400 min(13.4vw, 64px)/0.98 var(--display); overflow-wrap: anywhere; text-wrap: balance; }
+.goal.is-line { margin-top: 12px; font-size: 1.5rem; line-height: 1.1; }
+
+.message { padding: 18px var(--side) 22px; background: var(--white); }
+.message h2 { font-size: 1.75rem; }
+.message p { margin-top: 8px; font-size: 1.0625rem; text-wrap: pretty; }
+
+.prose { flex: 1; margin-top: 18px; padding: 4px var(--side) 24px; background: var(--white); font-weight: 500; line-height: 1.45; }
+.prose h2 { margin-top: 22px; }
+.prose p, .prose li { margin-top: 8px; }
+.prose b { font-weight: 800; }
+
+/* ---------- Small and short phones ---------- */
+
+@media (max-width: 359px) {
+  :root { --side: 16px; }
+  .status, .shelf .lives, .count { font-size: 0.8125rem; }
+  .shelf .status { gap: 4px; }
+  .shelf .status svg { width: 13px; height: 13px; }
+  .shelf .is-waiting svg { display: none; } /* the words alone need the full width */
+  .shelf.by-two .is-waiting svg, .shelf.is-solo .is-waiting svg { display: block; }
+  .you-row { gap: 12px; }
+  .you-row .you-figure { width: 76px; }
+  .bubble { padding-inline: 9px; }
+  .say { font-size: 0.8125rem; }
+  .bar.is-pair { grid-template-columns: minmax(0, 1fr) 6rem; }
+  .bar-title { font-size: 1.125rem; }
+  .bar.is-pair .is-second { font-size: 0.9375rem; }
+  :is(.crowd, .is-crowd) .side { width: 47px; }
+  .over.is-crowd .side, .over.is-crowd .figure { width: 48px; }
+  .over.is-crowd .facts p { white-space: nowrap; }
+  .over.is-crowd .facts .name { white-space: normal; }
+  :is(.crowd, .is-crowd) .hearts svg { width: 15px; height: 14.4px; }
+  .crowd > li, .is-crowd li { gap: 6px; }
+  :is(.crowd, .is-crowd) .status svg { display: none; }
+  .from.is-anon { font-size: 1.75rem; }
+}
+
+@media (max-height: 830px) { .shelf.by-two .figure { max-width: 112px; } }
+
+@media (max-height: 700px) {
+  .head { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .goal { margin-top: 8px; font-size: 2rem; }
+  .goal.is-huge { font-size: 2.5rem; line-height: 1; }
+  .goal.is-huge + p { margin-top: 5px; }
+  .goal.is-small { font-size: 1.375rem; }
+  .day { margin-top: 2px; font-size: 1.125rem; }
+  .goal.is-tall + .day { margin-top: 6px; }
+  .button { min-height: 50px; }
+  .button.google.is-second { min-height: 44px; }
+  .bar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .shelf { padding-top: 4px; }
+  .shelf .figure { max-width: 80px; padding-top: 8px; }
+  .shelf.by-two .figure { max-width: 88px; }
+  .shelf.is-solo .figure { width: 104px; }
+  .shelf .facts { padding: 6px 4px 9px; }
+  .dare { padding: 10px var(--side) 12px; }
+  .dare .display { font-size: 1.5rem; }
+  .you-row { padding-top: 7px; }
+  .you-figure { width: 82px; }
+  .you-figure:has(.is-out) { width: 98px; }
+  .you-text { padding-bottom: 8px; }
+  .you-name .name { font-size: 1rem; }
+  .you-status { margin-top: 1px; font-size: 1.5rem; }
+  .bubble { margin-top: 5px; padding-block: 4px 6px; }
+  .bubble .lives { font-size: 0.9375rem; }
+  .bubble .hearts svg { width: 20px; height: 19px; }
+
+  .home-head { padding-top: calc(14px + env(safe-area-inset-top)); }
+  .home-head h1 { font-size: min(25vw, 100px); }
+  .pitch { margin-top: 8px; font-size: 1rem; }
+  .example { padding-top: 8px; }
+  .shelf.has-out .figure { height: 98px; max-width: 80px; }
+
+  .from { margin-top: 8px; font-size: min(10.3vw, 42px); }
+  .invite .head { padding-bottom: 9px; }
+  .sign { padding: 7px 12px 9px; border-width: 3.5px; }
+  .sign .goal.is-huge { font-size: 2.25rem; }
+  .sign .goal.is-small { font-size: 1.25rem; }
+  .starts { margin-top: 4px; font-size: 1rem; }
+  .holders { flex-basis: 90px; }
+  .holders .facts { padding: 3px 0 5px; }
+  .rule { padding-block: 8px; font-size: 0.9375rem; }
+  .result { font-size: min(12vw, 48px); }
+  .meet .figure { width: 96px; }
+}
+
+/* A phone on its side: a pinned panel would cover everything. */
+@media (max-height: 440px) { .panel { position: static; } }
+
+/* ---------- messages.html only ---------- */
+
+.sheet-of-states .caption { padding: 26px var(--side) 6px; font-size: 0.8125rem; font-weight: 700; }
+.sheet-of-states .scene { background: var(--ground); }
+.sheet-of-states .panel { position: static; }
+.bone { border-radius: 8px; background: rgb(26 26 26 / 0.12); }
+.shelf.is-packed > li { flex-basis: 16.66%; }

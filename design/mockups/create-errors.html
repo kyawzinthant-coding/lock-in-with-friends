@@ -1,53 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="on-sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFD23F">
+  <meta name="theme-color" content="#aee0ff">
   <meta name="robots" content="noindex">
-  <title>Start a pact</title>
+  <title>Start a challenge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&family=Noto+Sans+Myanmar:wght@500;600;800;900&family=Noto+Sans+Thai:wght@500;600;800;900&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main class="screen">
-  <header class="head">
+<header class="head head-with-crew">
+  <div>
     <p class="app-name">Lock in with friends</p>
-    <h1 class="goal">Start a pact</h1>
-    <p class="rule">30 days. Miss 3 and you’re out.</p>
-  </header>
-
-  <form class="fields" id="create" action="waiting-alone.html" novalidate>
-    <div class="field">
-      <label for="goal">Goal</label>
-      <p class="hint" id="goal-hint">Like “No sugar”</p>
-      <input id="goal" name="goal" type="text" value="No sugar" aria-describedby="goal-hint">
-    </div>
-    <div class="field has-error">
-      <label for="dare">Dare for the first one out</label>
-      <p class="hint" id="dare-hint">Like “sing karaoke at Siam”</p>
-      <input id="dare" name="dare" type="text" value="" aria-describedby="dare-hint dare-error" aria-invalid="true">
-      <p class="error" id="dare-error"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg> Add a dare</p>
-    </div>
-    <div class="field has-error">
-      <label for="start">First day</label>
-      <p class="hint" id="start-hint">From tomorrow to Jan 22</p>
-      <input id="start" name="start" type="date" value="2026-12-23" aria-describedby="start-hint start-error" aria-invalid="true" min="2026-12-24" max="2027-01-22">
-      <p class="error" id="start-error"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg> Pick a day from Dec 24 to Jan 22</p>
-    </div>
-    <div class="field has-error">
-      <label for="nickname">Your nickname</label>
-      <p class="hint" id="nickname-hint">Friends see this, never your email or photo</p>
-      <input id="nickname" name="nickname" type="text" value="" aria-describedby="nickname-hint nickname-error" aria-invalid="true" autocomplete="nickname">
-      <p class="error" id="nickname-error"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg> Add a nickname</p>
-    </div>
-  </form>
-
-  <div class="actions">
-    <button class="button" form="create">Create pact</button>
+    <h1 class="goal">Start a challenge</h1>
+    <p class="lead">30 days. 3 lives each.</p>
   </div>
+  <div class="figure" data-crew="0" data-mood="joined"></div>
+</header>
+<form class="sheet fields" id="create" action="waiting-alone.html" novalidate>
+  <div class="field">
+    <label for="goal">Goal</label>
+    <p class="hint" id="goal-hint">Like “No sugar”</p>
+    <input id="goal" name="goal" value="No sugar" aria-describedby="goal-hint">
+  </div>
+  <div class="field has-error">
+    <label for="dare">Dare for the first one out</label>
+    <p class="hint" id="dare-hint">Like “sing karaoke at Siam”</p>
+    <input id="dare" name="dare" value="" aria-describedby="dare-hint dare-error" aria-invalid="true">
+    <p class="error" id="dare-error"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1a1a1a"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg>Add a dare</p>
+  </div>
+  <div class="field has-error">
+    <label for="start">First day</label>
+    <p class="hint" id="start-hint">From tomorrow to Jan 23</p>
+    <input id="start" name="start" value="2026-12-24" aria-describedby="start-hint start-error" aria-invalid="true" type="date" min="2026-12-25" max="2027-01-23">
+    <p class="error" id="start-error"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1a1a1a"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg>Pick a day from Dec 25 to Jan 23</p>
+  </div>
+  <div class="field has-error">
+    <label for="nickname">Your nickname</label>
+    <p class="hint" id="nickname-hint">Friends see this, never your email or photo</p>
+    <input id="nickname" name="nickname" value="" aria-describedby="nickname-hint nickname-error" aria-invalid="true" autocomplete="nickname">
+    <p class="error" id="nickname-error"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1a1a1a"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg>Add a nickname</p>
+  </div>
+</form>
+<div class="panel is-low"><div class="bar">
+    <button class="button" form="create">Create challenge</button>
+</div></div>
 </main>
+<script src="crew.js"></script>
 </body>
 </html>

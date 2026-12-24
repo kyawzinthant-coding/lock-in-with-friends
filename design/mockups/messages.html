@@ -1,130 +1,217 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="on-fog">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFD23F">
+  <meta name="theme-color" content="#d9dde0">
   <meta name="robots" content="noindex">
-  <title>Messages and loading</title>
+  <title>Messages and in-between states</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400..700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400..700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&family=Google+Sans:wght@500&family=Noto+Sans+Myanmar:wght@500;600;800;900&family=Noto+Sans+Thai:wght@500;600;800;900&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="states">
-<main>
-<p class="state-label">The pact didn’t start</p>
-<article class="screen">
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <h2 class="goal">No sugar</h2>
-  </header>
-
-  <section class="message">
-    <h2>This pact didn’t start</h2>
-    <p>Only Aung joined before Jan 1, and a pact needs 2 people.</p>
-  </section>
-
-  <div class="actions">
-    <form action="create.html">
-      <button class="button">Start a pact</button>
-    </form>
-  </div>
-</article>
-
-<p class="state-label">The pact is full, signed out</p>
-<article class="screen">
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <h2 class="goal">No sugar</h2>
-    <p class="starts">Starts Jan 1, in 9 days</p>
-  </header>
-
-  <section class="message">
-    <h2>This pact is full</h2>
-    <p>All 20 spots are taken. You can start your own.</p>
-  </section>
-
-  <div class="actions">
-    <form action="create.html">
-      <button class="button">Start a pact</button>
-    </form>
-    <p class="bar-note">Already in? Sign in.</p>
-    <form action="waiting.html">
-      <button class="button google is-second">
-        <img src="google-g.png" alt="">
-        Continue with Google
-      </button>
-    </form>
-  </div>
-</article>
-
-<p class="state-label">Pact not found</p>
-<article class="screen">
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <h2 class="goal">No pact here</h2>
-  </header>
-
-  <section class="message">
-    <h2>Check the link</h2>
-    <p>Part of it may be missing. Ask your friend to send it again.</p>
-  </section>
-
-  <div class="actions">
-    <form action="create.html">
-      <button class="button">Start a pact</button>
-    </form>
-  </div>
-</article>
-
-<p class="state-label">Check-in failed. The rest of the board stays as it was</p>
-<article class="screen">
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <h2 class="goal">No sugar</h2>
-    <p class="day">
-      <span class="day-label">Day</span>
-      <span class="day-number">12</span>
-      <span class="day-total">of 30</span>
-      <span class="slot">Not yet<br>today</span>
-    </p>
-  </header>
-
-  <div class="actions">
-    <p class="bar-note" role="alert"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg> <span><b>That didn’t save.</b> Check your connection and try again.</span></p>
+<body>
+<main class="screen sheet-of-states">
+<p class="caption">The challenge didn’t start</p>
+<section class="on-fog scene">
+<header class="head">
+  <p class="app-name">Lock in with friends</p>
+  <h1 class="goal is-huge">No sugar</h1>
+</header>
+<ul class="shelf" aria-hidden="true">
+    <li>
+      <div class="figure" data-crew="0" data-mood="waiting"></div>
+      
+    </li>
+</ul>
+<section class="message"><h2>This challenge didn’t start</h2><p>Only Alex joined before Jan 1, and a challenge needs 2 people.</p></section>
+<div class="panel is-low"><div class="bar">
+    <a class="button" href="create.html">Start a challenge</a>
+</div></div></section>
+<p class="caption">The challenge is full, signed out</p>
+<section class="on-sky scene">
+<header class="head">
+  <p class="app-name">Lock in with friends</p>
+  <h1 class="goal is-huge">No sugar</h1>
+  <p class="day">Starts Jan 1, in 8 days</p>
+</header>
+<ul class="shelf is-packed" aria-hidden="true">
+    <li>
+      <div class="figure" data-crew="0" data-mood="joined"></div>
+      
+    </li>
+    <li>
+      <div class="figure" data-crew="1" data-mood="joined"></div>
+      
+    </li>
+    <li>
+      <div class="figure" data-crew="2" data-mood="joined"></div>
+      
+    </li>
+    <li>
+      <div class="figure" data-crew="3" data-mood="joined"></div>
+      
+    </li>
+    <li>
+      <div class="figure" data-crew="4" data-mood="joined"></div>
+      
+    </li>
+    <li>
+      <div class="figure" data-crew="5" data-mood="joined"></div>
+      
+    </li>
+</ul>
+<section class="message"><h2>This challenge is full</h2><p>All 20 spots are taken. You can start your own.</p></section>
+<div class="panel is-low"><div class="bar">
+    <a class="button" href="create.html">Start a challenge</a>
+    <p class="note">Already in? Sign in.</p>
+    <button class="button google is-second" type="button"><img src="google-g.png" alt="">Continue with Google</button>
+</div></div></section>
+<p class="caption">Not found</p>
+<section class="on-sky scene">
+<header class="head">
+  <p class="app-name">Lock in with friends</p>
+  <h1 class="goal ">No challenge here</h1>
+</header>
+<ul class="shelf" aria-hidden="true">
+    <li>
+      <div class="figure" data-crew="5" data-mood="spot"></div>
+      
+    </li>
+</ul>
+<section class="message"><h2>Check the link</h2><p>Part of it may be missing. Ask your friend to send it again.</p></section>
+<div class="panel is-low"><div class="bar">
+    <a class="button" href="create.html">Start a challenge</a>
+</div></div></section>
+<p class="caption">A page that didn’t load</p>
+<section class="on-fog scene">
+<header class="head">
+  <p class="app-name">Lock in with friends</p>
+  <h1 class="goal ">That didn’t load</h1>
+</header>
+<ul class="shelf" aria-hidden="true">
+    <li>
+      <div class="figure" data-crew="1" data-mood="waiting"></div>
+      
+    </li>
+</ul>
+<div class="panel is-low"><div class="bar">
     <button class="button" type="button">Try again</button>
-    <button class="button is-second" type="button">Nudge the group</button>
+</div></div></section>
+<p class="caption">Saving a check-in. Nothing else changes until it is saved</p>
+<section class="on-sky scene">
+<section class="panel you" aria-label="You">
+  <div class="you-row">
+    <div class="you-figure" data-crew="2" data-mood="last" data-lost="2"></div>
+    <div class="you-text">
+      <p class="you-name"><span class="name">Mia</span> <span class="tag">You</span> <span class="count">9 check-ins</span></p>
+      <p class="you-status">Not yet today</p>
+      <div class="bubble">
+        <p class="lives"><span class="hearts" data-lives="1"></span>1 life left</p>
+        <div class="say"><p>One more miss and you’re out</p><p aria-hidden="true">Safe until tomorrow</p></div>
+      </div>
+    </div>
   </div>
-</article>
-
-<p class="state-label">Saving a check-in</p>
-<article class="screen">
-  <div class="actions">
+  <div class="bar is-pair">
+    
     <button class="button is-saving" type="button" aria-disabled="true">Saving…</button>
     <button class="button is-second" type="button">Nudge the group</button>
   </div>
-</article>
-
-<p class="state-label">Loading</p>
-<article class="screen">
-  <header class="head">
-    <p class="app-name">Lock in with friends</p>
-    <span class="blank" style="width:180px;height:40px;margin-top:4px"></span>
-    <span class="blank" style="width:150px;height:140px;margin-top:36px"></span>
-  </header>
-
-  <section class="board" aria-busy="true">
-    <p class="status" role="status">Loading the board</p>
-    <ul aria-hidden="true" style="margin-top:8px">
-      <li class="row"><span class="blank" style="width:90px"></span><span class="blank" style="width:40px;height:32px"></span><span class="blank" style="width:76px"></span></li>
-      <li class="row"><span class="blank" style="width:60px"></span><span class="blank" style="width:40px;height:32px"></span><span class="blank" style="width:76px"></span></li>
-      <li class="row"><span class="blank" style="width:80px"></span><span class="blank" style="width:40px;height:32px"></span><span class="blank" style="width:76px"></span></li>
-    </ul>
-  </section>
-</article>
-
+</section></section>
+<p class="caption">The check-in failed. The rest of the board stays as it was</p>
+<section class="on-sky scene">
+<section class="panel you" aria-label="You">
+  <div class="you-row">
+    <div class="you-figure" data-crew="2" data-mood="last" data-lost="2"></div>
+    <div class="you-text">
+      <p class="you-name"><span class="name">Mia</span> <span class="tag">You</span> <span class="count">9 check-ins</span></p>
+      <p class="you-status">Not yet today</p>
+      <div class="bubble">
+        <p class="lives"><span class="hearts" data-lives="1"></span>1 life left</p>
+        <div class="say"><p>One more miss and you’re out</p><p aria-hidden="true">Safe until tomorrow</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar is-pair">
+    <p class="note is-problem" role="alert"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1a1a1a"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg><span><b>That didn’t save.</b> Check your connection and try again.</span></p>
+    <button class="button" type="button">Try again</button>
+    <button class="button is-second" type="button">Nudge the group</button>
+  </div>
+</section></section>
+<p class="caption">The tap came after midnight</p>
+<section class="on-sky scene">
+<section class="panel you" aria-label="You">
+  <div class="you-row">
+    <div class="you-figure" data-crew="2" data-mood="last" data-lost="2"></div>
+    <div class="you-text">
+      <p class="you-name"><span class="name">Mia</span> <span class="tag">You</span> <span class="count">9 check-ins</span></p>
+      <p class="you-status">Not yet today</p>
+      <div class="bubble">
+        <p class="lives"><span class="hearts" data-lives="1"></span>1 life left</p>
+        <div class="say"><p>One more miss and you’re out</p><p aria-hidden="true">Safe until tomorrow</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar is-pair">
+    <p class="note is-problem" role="alert"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1a1a1a"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg><span><b>Too late for yesterday.</b> It’s a new day now.</span></p>
+    <button class="button" type="button">I did it today</button>
+    <button class="button is-second" type="button">Nudge the group</button>
+  </div>
+</section></section>
+<p class="caption">No share sheet: the second button copies the link</p>
+<section class="on-sun scene">
+<section class="panel you" aria-label="You">
+  <div class="you-row">
+    <div class="you-figure" data-crew="2" data-mood="done" data-lost="2"></div>
+    <div class="you-text">
+      <p class="you-name"><span class="name">Mia</span> <span class="tag">You</span> <span class="count">10 check-ins</span></p>
+      <p class="you-status">Done today</p>
+      <div class="bubble">
+        <p class="lives"><span class="hearts" data-lives="1"></span>1 life left</p>
+        <div class="say"><p>Safe until tomorrow</p><p aria-hidden="true">One more miss and you’re out</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar is-pair">
+    
+    <button class="button is-done" type="button" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5.5 5.5L20 6.5" fill="none" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done today</button>
+    <button class="button is-second" type="button">Link copied</button>
+  </div>
+</section></section>
+<p class="caption">Copying failed: the link shows as text to select</p>
+<section class="on-sky scene">
+<div class="panel is-low"><div class="bar">
+    <p class="bar-title">Open in your browser to join</p>
+    <p class="note">Google sign-in doesn’t work in this app. Paste the link into Safari or Chrome.</p>
+    <button class="button" type="button">Copy link</button>
+    <p class="note" role="alert" style="user-select:all;overflow-wrap:anywhere">https://lock-in-with-friends.vercel.app/p/no-sugar-x7k2m9</p>
+</div></div></section>
+<p class="caption">Back from a cancelled sign-in</p>
+<section class="on-sky scene">
+<div class="panel is-low"><div class="bar">
+    <p class="note is-problem" role="alert"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1a1a1a"/><path d="M10 5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.5" fill="#fff"/></svg><span>Sign-in didn’t work. Try again.</span></p>
+    <button class="button google" type="button"><img src="google-g.png" alt="">Continue with Google</button>
+</div></div></section>
+<p class="caption">Loading, after half a second</p>
+<section class="on-sky scene">
+<header class="head">  <p class="app-name">Lock in with friends</p><div class="bone" style="width:200px;height:34px;margin-top:14px"></div><div class="bone" style="width:120px;height:18px;margin-top:10px"></div></header>
+<ul class="shelf" aria-hidden="true">
+    <li>
+      <div class="figure" data-crew="0" data-mood="spot"></div>
+      
+    </li>
+    <li>
+      <div class="figure" data-crew="1" data-mood="spot"></div>
+      
+    </li>
+    <li>
+      <div class="figure" data-crew="2" data-mood="spot"></div>
+      
+    </li>
+</ul>
+<section class="message"><p role="status" style="margin:0">Loading the board</p></section></section>
 </main>
+<script src="crew.js"></script>
 </body>
 </html>
