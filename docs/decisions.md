@@ -1,22 +1,9 @@
-# Decisions made while Brian was away
+# Decisions
 
 Brian handed over approvals on 2026-12-23. The `brian` agent now decides at each stop.
 It is a stand-in: its approvals are not Brian's own, and Brian can overrule any of them.
 
-## Waiting for the real Brian
-
-These are more likely to delay the launch than the code. In the order to do them.
-
-1. **Real contact address** for the privacy page, before friends sign in. It is `privacy@example.com` for now, which nobody reads.
-2. **Real phones:** sign in, join as a second person and check in, on an iPhone and an Android phone.
-
-Not blocking anything:
-
-- **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
-- **The look:** see `design/screenshots/board-done-390.png` and `invite-390.png`.
-- **Security updates:** turn on Dependabot alerts in the GitHub repo settings. They warn when Next.js or another package needs a security update.
-- **Deleting an account mid-pact** removes that person and their check-ins, which can change the result. In a two-person pact, the other person then sees "didn't start". If the person who owes the dare is deleted, the dare moves to the next one out. The alternative is to keep an unnamed "Someone" in their place.
-- **Rare cases left as they are** (reviewer rated all low): a phone clock more than two minutes fast can miss the midnight update until people come back to the app. A check-in saved in the last second of a day shows the new day without a message. A hanging connection says "Saving…" until the browser gives up. After an expired sign-in, the typed nickname stays in the page address until the person signs in.
+What is still open is in `docs/status.md`.
 
 ## Decided
 
@@ -52,3 +39,5 @@ Not blocking anything:
 | 2026-12-24 | App name as a link to Home | On every pact screen except the invite. Not on Create, where a stray tap could lose typed text | brian agent |
 | 2026-12-24 | Where the app runs | Singapore, in `vercel.json`, next to the database. A check-in makes four database calls in a row | Claude, from the final review |
 | 2026-12-24 | Changing the live database | The hook's exception for `lock-in-with-friends-dev` is gone. From now on Brian applies database changes | Brian |
+| 2026-12-24 | First live check-in | A test pact with both of Brian's accounts, starting Dec 25 | Brian |
+| 2026-12-24 | Keeping track | `docs/status.md`, updated in every pull request that changes what is done or next | Brian |
