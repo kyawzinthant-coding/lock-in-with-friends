@@ -2,6 +2,7 @@
 
 Friends make a 30-day pact, check in daily, and the first one out does a dare.
 
+- Where things stand: `docs/status.md`. Read it first, and update it in every pull request that changes what is done or next.
 - What to build: `docs/superpowers/specs/2026-12-23-2027-pact-design.md`. The spec wins over every other document.
 - How it looks: `DESIGN.md` and `design/mockups/` once approved, `docs/design-brief.md` until then.
 - Stack: Next.js, TypeScript, Tailwind, Supabase, Vercel, pnpm, Vitest, Playwright.
