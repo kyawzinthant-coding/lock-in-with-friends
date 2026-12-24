@@ -7,12 +7,12 @@ import { Screen } from '../components/screen'
 export default function NotFound() {
   return (
     <Screen>
-      <Header title="No pact here" />
+      <Header title="No challenge here" />
       <Message title="Check the link">
         <p>Part of it may be missing. Ask your friend to send it again.</p>
       </Message>
       <BottomBar>
-        <ButtonLink href="/new">Start a pact</ButtonLink>
+        <ButtonLink href="/new">Start a challenge</ButtonLink>
       </BottomBar>
     </Screen>
   )

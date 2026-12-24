@@ -16,9 +16,9 @@ const nobody = { isYou: false, outOnDay: null, lastChance: false, owesDare: fals
 
 // A made-up pact on day 12, to show what the app does.
 const SAMPLE: MemberRow[] = [
-  { ...nobody, id: '1', nickname: 'Aung', checkIns: 12, misses: 0, status: 'done' },
-  { ...nobody, id: '2', nickname: 'May', checkIns: 9, misses: 2, status: 'not-yet' },
-  { ...nobody, id: '3', nickname: 'Ko Ko', checkIns: 3, misses: 3, status: 'out', outOnDay: 6, owesDare: true },
+  { ...nobody, id: '1', nickname: 'Alex', checkIns: 12, misses: 0, status: 'done' },
+  { ...nobody, id: '2', nickname: 'Mia', checkIns: 9, misses: 2, status: 'not-yet' },
+  { ...nobody, id: '3', nickname: 'Sam', checkIns: 3, misses: 3, status: 'out', outOnDay: 6, owesDare: true },
 ]
 
 export async function SignedOutHome() {
@@ -31,7 +31,7 @@ export async function SignedOutHome() {
           with friends
         </h1>
         <p className="mt-5 text-button leading-[1.35] font-semibold text-balance">
-          Make a 30-day pact. Check in daily. Miss 3 and you’re out. The first one out does a dare.
+          Start a 30-day challenge. Check in daily. Miss 3 and you’re out. The first one out does a dare.
         </p>
       </header>
 
@@ -49,7 +49,7 @@ export async function SignedOutHome() {
         ) : (
           <>
             <SignInNote />
-            <ButtonLink href="/new">Start a pact</ButtonLink>
+            <ButtonLink href="/new">Start a challenge</ButtonLink>
             <form action={signIn.bind(null, '/')}>
               <GoogleButton look="second">Sign in with Google</GoogleButton>
             </form>

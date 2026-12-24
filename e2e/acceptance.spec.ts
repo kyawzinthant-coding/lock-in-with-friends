@@ -74,7 +74,7 @@ test('three friends, from Create to the end: the first one out owes the dare', a
   await a.getByLabel('Dare').fill('sing karaoke')
   await a.getByLabel('First day').fill(start)
   await a.getByLabel('Your nickname').fill('Captain')
-  await button(a, 'Create pact').click()
+  await button(a, 'Create challenge').click()
   await expect(a).toHaveURL(/\/p\/\w+$/)
   const pact = new URL(a.url()).pathname
   const slug = pact.replace('/p/', '')
@@ -136,7 +136,7 @@ test('three friends, from Create to the end: the first one out owes the dare', a
   supabase.google = ko
   await stranger.page.goto('/')
   await button(stranger.page, 'Sign in with Google').click()
-  await expect(heading(stranger.page, 'No pacts yet')).toBeVisible()
+  await expect(heading(stranger.page, 'No challenges yet')).toBeVisible()
   await stranger.page.goto(pact)
   await expect(stranger.page.getByText('Captain won')).toBeVisible()
 
@@ -238,7 +238,7 @@ test.describe('days change at midnight in Bangkok', () => {
       await expect(firstDay).toHaveAttribute('min', tomorrow)
       await expect(firstDay).toHaveAttribute('max', addDays(tomorrow, 29))
       await firstDay.fill(tomorrow)
-      await button(page, 'Create pact').click()
+      await button(page, 'Create challenge').click()
       await expect(page.getByText('Starts tomorrow')).toBeVisible()
       expect(phone.errors).toEqual([])
       await phone.context.close()
@@ -313,14 +313,14 @@ test.describe('joining at the edges', () => {
     await signIn(one.page, supabase, may, pact)
     await signIn(two.page, supabase, crowd[18], pact)
     await Promise.all([one, two].map(({ page }) => button(page, 'I’m in').click()))
-    const full = (page: Page) => heading(page, 'This pact is full')
+    const full = (page: Page) => heading(page, 'This challenge is full')
     for (const { page } of [one, two]) await expect(inStamp(page).or(full(page))).toBeVisible()
     const winners = [await inStamp(one.page).isVisible(), await inStamp(two.page).isVisible()]
     expect(winners.filter(Boolean)).toHaveLength(1)
     expect((await supabase.as<PactData>(aung, 'get_pact', { slug })).members).toHaveLength(20)
 
     const [winner, loser] = winners[0] ? [one.page, two.page] : [two.page, one.page]
-    await button(winner, 'Leave this pact').click()
+    await button(winner, 'Leave this challenge').click()
     await expect(button(winner, 'I’m in')).toBeVisible()
     await comeBack(loser)
     await button(loser, 'I’m in').click()
@@ -346,15 +346,15 @@ test.describe('joining at the edges', () => {
     await signIn(page, supabase, aung, pact)
     await supabase.setToday(january(1))
     await page.reload()
-    await expect(heading(page, 'This pact didn’t start')).toBeVisible()
+    await expect(heading(page, 'This challenge didn’t start')).toBeVisible()
     await expect(checkInButton(page)).toBeHidden()
-    await expect(page.getByRole('link', { name: 'Start a pact' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Start a challenge' })).toBeVisible()
   })
 
-  test('a full pact, signed out: "Start a pact" and a way in for members', async ({ page, supabase }) => {
+  test('a full pact, signed out: "Start a challenge" and a way in for members', async ({ page, supabase }) => {
     const { pact } = await makePact(supabase, crowd)
     await page.goto(pact)
-    await expect(page.getByRole('link', { name: 'Start a pact' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Start a challenge' })).toBeVisible()
     await expect(page.getByText('Already in? Sign in.')).toBeVisible()
     await signIn(page, supabase, crowd[4], pact)
     await expect(inStamp(page)).toBeVisible()
@@ -367,7 +367,7 @@ test('wrong links say so, and never show a broken page', async ({ page, supabase
   for (const end of wrong) {
     const response = await page.goto(`/p/${end}`)
     expect.soft(response?.status(), end.slice(0, 40)).toBe(404)
-    await expect.soft(heading(page, 'No pact here'), end.slice(0, 40)).toBeVisible()
+    await expect.soft(heading(page, 'No challenge here'), end.slice(0, 40)).toBeVisible()
   }
   expect((await page.goto('/nothing-here'))?.status()).toBe(404)
 })
@@ -412,7 +412,7 @@ test.describe('text people type', () => {
       await page.getByLabel('Dare').fill(dare)
       await page.getByLabel('First day').fill(start)
       await page.getByLabel('Your nickname').fill(name)
-      await button(page, 'Create pact').click()
+      await button(page, 'Create challenge').click()
       await expect(page).toHaveURL(/\/p\/\w+$/)
       const pact = new URL(page.url()).pathname
       const slug = pact.replace('/p/', '')
@@ -490,7 +490,7 @@ test.describe('in-app browsers', () => {
       await page.goto('/')
       await expect(page.getByText('Open in your browser to start')).toBeVisible()
       await expect(button(page, 'Copy link')).toBeVisible()
-      await expect(page.getByRole('link', { name: 'Start a pact' })).toBeHidden()
+      await expect(page.getByRole('link', { name: 'Start a challenge' })).toBeHidden()
       await expect(button(page, 'Sign in with Google')).toBeHidden()
       await context.close()
     })
@@ -537,14 +537,14 @@ test('every button and link is at least 44 pixels, and boxes use at least 16px t
   await expect(nickname(page)).toBeVisible()
   await check('Join')
   await page.goto('/new')
-  await expect(button(page, 'Create pact')).toBeVisible()
+  await expect(button(page, 'Create challenge')).toBeVisible()
   await check('Create')
   await page.context().clearCookies()
   await signIn(page, supabase, may, pact)
   await expect(inStamp(page)).toBeVisible()
   await check('Waiting')
   await page.goto('/')
-  await expect(heading(page, 'Your pacts')).toBeVisible()
+  await expect(heading(page, 'Your challenges')).toBeVisible()
   await check('Home, signed in')
   await supabase.setToday(january(1))
   await page.goto(pact)

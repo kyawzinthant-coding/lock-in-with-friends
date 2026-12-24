@@ -25,15 +25,15 @@ export default function PrivacyPage() {
               We use them to sign you in and suggest a nickname.
             </Item>
             <Item title="From you:">your nickname, and the goals and dares you write.</Item>
-            <Item title="Your check-ins:">which days you checked in, for each pact.</Item>
+            <Item title="Your check-ins:">which days you checked in, for each challenge.</Item>
             <Item title="In your browser:">a cookie that keeps you signed in.</Item>
           </ul>
         </Section>
 
-        <Section title="Who can see a pact">
+        <Section title="Who can see a challenge">
           <p className="mt-2">
             Anyone with its link. They see the goal, the dare, the nicknames, the check-ins and the
-            misses. We ask search engines not to list pact pages.
+            misses. We ask search engines not to list challenge pages.
           </p>
         </Section>
 
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           <p className="mt-2">
             Write to {CONTACT_ADDRESS} from the email you sign in with. Ask us to delete your
             account, and we’ll remove your sign-in details, nicknames and check-ins. Goals and dares
-            you wrote stay in the pact for your friends, but are no longer linked to you.
+            you wrote stay in the challenge for your friends, but are no longer linked to you.
           </p>
         </Section>
       </div>

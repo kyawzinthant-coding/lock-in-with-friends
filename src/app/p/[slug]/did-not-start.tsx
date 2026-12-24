@@ -10,7 +10,7 @@ export function DidNotStart({ view }: { view: PactView }) {
   return (
     <>
       <Header title={view.goal} linkHome />
-      <Message title="This pact didn’t start">
+      <Message title="This challenge didn’t start">
         <p className="wrap-anywhere">
           {only ? (
             <>
@@ -19,11 +19,11 @@ export function DidNotStart({ view }: { view: PactView }) {
           ) : (
             'Nobody'
           )}{' '}
-          joined before {view.startDay}, and a pact needs 2 people.
+          joined before {view.startDay}, and a challenge needs 2 people.
         </p>
       </Message>
       <BottomBar>
-        <ButtonLink href="/new">Start a pact</ButtonLink>
+        <ButtonLink href="/new">Start a challenge</ButtonLink>
       </BottomBar>
     </>
   )
