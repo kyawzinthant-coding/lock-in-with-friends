@@ -11,7 +11,7 @@ import { WaitingActions } from './waiting-actions'
 export function Waiting({ view }: { view: PactView }) {
   return (
     <>
-      <Header title={view.goal}>
+      <Header title={view.goal} linkHome>
         <Countdown view={view} />
       </Header>
       {view.rows.length === 1 && (

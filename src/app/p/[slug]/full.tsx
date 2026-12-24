@@ -14,7 +14,7 @@ type Props = { view: PactView; signedIn: boolean; inApp: boolean }
 export function Full({ view, signedIn, inApp }: Props) {
   return (
     <>
-      <Header title={view.goal}>
+      <Header title={view.goal} linkHome>
         <StartLine>{view.startLine}</StartLine>
       </Header>
       <Message title="This pact is full">

@@ -7,7 +7,7 @@ import { JoinForm } from './join-form'
 export function Join({ view, nickname }: { view: PactView; nickname: string }) {
   return (
     <>
-      <Header title={view.goal}>
+      <Header title={view.goal} linkHome>
         <StartLine>{view.startLine}</StartLine>
       </Header>
       <JoinForm slug={view.slug} filled={nickname}>

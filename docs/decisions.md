@@ -52,3 +52,5 @@ Not blocking anything:
 | 2026-12-24 | Images | Launch with one fixed preview picture. The per-pact preview and story cards follow in January | Brian |
 | 2026-12-24 | Database at launch | Friends use `lock-in-with-friends-dev` | Brian |
 | 2026-12-24 | Contact for deletion requests | A dummy address for now | Brian |
+| 2026-12-24 | Where "One more miss and you're out" shows | Only in the bottom bar, above the button | brian agent |
+| 2026-12-24 | App name as a link to Home | On every pact screen except the invite. Not on Create, where a stray tap could lose typed text | brian agent |

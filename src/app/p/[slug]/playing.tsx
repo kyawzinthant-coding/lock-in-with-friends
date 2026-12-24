@@ -57,6 +57,9 @@ export function Playing({ view, you }: { view: PactView; you: MemberRow }) {
       <BottomBar>
         {failed && <NotSaved />}
         {tooLate && <NewDay savedYesterday={view.savedYesterday} />}
+        {you.lastChance && (
+          <p className="text-status leading-[1.35] font-semibold text-red">One more miss and you’re out</p>
+        )}
         {you.status === 'out' ? (
           <OutButtons view={view} />
         ) : (

@@ -1,10 +1,13 @@
+import Link from 'next/link'
 import { needsTallLines } from '../lib/goal-size'
 
-/** The yellow band at the top, with a page title or a pact's goal. */
-export function Header({ title, children }: { title: string; children?: React.ReactNode }) {
+type HeaderProps = { title: string; linkHome?: boolean; children?: React.ReactNode }
+
+/** The yellow band at the top, with a page title or a pact's goal. "linkHome" makes the app name a link. */
+export function Header({ title, linkHome, children }: HeaderProps) {
   const lines = needsTallLines(title) ? 'leading-normal' : 'leading-none tracking-[-0.02em]'
   return (
-    <HeaderBand>
+    <HeaderBand linkHome={linkHome}>
       <h1 className={`mt-1 font-display text-goal font-extrabold wrap-anywhere text-balance ${lines}`}>
         <bdi>{title}</bdi>
       </h1>
@@ -14,10 +17,20 @@ export function Header({ title, children }: { title: string; children?: React.Re
 }
 
 /** Only the band and the app name. The extra top padding keeps text clear of the phone's status bar. */
-export function HeaderBand({ children }: { children: React.ReactNode }) {
+export function HeaderBand({ linkHome, children }: { linkHome?: boolean; children: React.ReactNode }) {
   return (
     <header className="bg-yellow px-5 pt-[calc(12px+env(safe-area-inset-top))] pb-5">
-      <p className="text-sm leading-[1.4] font-semibold">Lock in with friends</p>
+      <p className="text-sm leading-[1.4] font-semibold">
+        {linkHome ? (
+          // The padding makes the tap area 44px high, and the margins keep everything in its place.
+          // "relative" puts the link above the title, which it overlaps.
+          <Link href="/" className="relative -mt-3 -mb-[13px] inline-block pt-3 pb-[13px]">
+            Lock in with friends
+          </Link>
+        ) : (
+          'Lock in with friends'
+        )}
+      </p>
       {children}
     </header>
   )

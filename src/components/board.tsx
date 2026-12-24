@@ -44,9 +44,6 @@ function Row({ row }: { row: MemberRow }) {
         <span className="sr-only">{row.checkIns === 1 ? ' check-in' : ' check-ins'}</span>
       </p>
       <Misses count={row.misses} />
-      {row.lastChance && (
-        <p className="col-span-full text-status leading-[1.3] font-semibold text-red">One more miss and you’re out</p>
-      )}
       {row.owesDare && (
         <p className="col-span-full">
           <span className="mt-1 inline-block -rotate-3 rounded-tag border-2 border-red px-2 py-[3px] font-display leading-[1.1] font-extrabold text-red">

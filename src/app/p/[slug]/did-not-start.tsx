@@ -9,7 +9,7 @@ export function DidNotStart({ view }: { view: PactView }) {
   const [only] = view.rows // undefined if nobody joined at all
   return (
     <>
-      <Header title={view.goal} />
+      <Header title={view.goal} linkHome />
       <Message title="This pact didn’t start">
         <p className="wrap-anywhere">
           {only ? (

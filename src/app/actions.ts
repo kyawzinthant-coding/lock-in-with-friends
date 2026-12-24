@@ -51,7 +51,7 @@ export async function leavePact(slug: string): Promise<ActionResult> {
 }
 
 /**
- * "today" is the day on the person's screen. "ok" always means that this day is saved.
+ * "today" is the day on the person's screen. "ok" means that this day is saved.
  * Safe to try again: the database keeps one check-in per day.
  */
 export async function checkIn(slug: string, today: string): Promise<ActionResult> {
@@ -67,7 +67,10 @@ export async function checkIn(slug: string, today: string): Promise<ActionResult
     await call('check_in', { slug })
 
     // Midnight can fall just before the check-in, which then counts for the new day. So look what was saved.
-    const { members, checkIns } = await readPact()
+    const pact = await readPact().catch(() => null)
+    // It is saved, only looking failed. "Done" on the board still comes from what the page reads itself.
+    if (!pact) return done(slug)
+    const { members, checkIns } = pact
     const you = members.find((member) => member.isYou)
     const isSaved = checkIns.some(({ memberId, day }) => memberId === you?.id && day === today)
     return isSaved ? done(slug) : newDay()

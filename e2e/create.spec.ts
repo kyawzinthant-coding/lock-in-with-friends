@@ -94,6 +94,15 @@ test('a failed save says so and keeps what was typed, and the next try works', a
   await field(page, 'Dare').fill('sing karaoke')
   await expectStillFilled(page)
 
+  // A tap that lands a bit above the word still opens Home.
+  await createButton(page).click()
+  await expect(page.getByText(NOT_SAVED)).toBeVisible()
+  const word = (await page.getByRole('link', { name: 'Home' }).boundingBox())!
+  await page.touchscreen.tap(word.x + word.width / 2, word.y + word.height / 2 - 16)
+  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await page.goBack()
+  await expectStillFilled(page)
+
   supabase.failing = null
   await createButton(page).click()
   await expect(page).toHaveURL(/\/p\//)
@@ -139,6 +148,7 @@ test('signing in keeps the goal and the dare from the link, also after a cancell
   await page.goto(`/new?${new URLSearchParams({ goal: HARD_GOAL, dare: 'ร้องเพลง & dance #2' })}`)
   await expect(page.getByRole('textbox')).toHaveCount(0)
   await expect(page.getByText('You were signed out')).toBeHidden()
+  await expect(page.getByText('Sign in to start your pact.')).toBeVisible()
   await googleButton(page).click()
   await expect(page.getByText('Sign-in didn’t work. Try again.')).toBeVisible()
 
@@ -187,6 +197,7 @@ test.describe('inside another app, where Google refuses sign-in', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     await page.goto('/new?goal=No+sugar')
     await expect(page.getByText('Open in your browser to start')).toBeVisible()
+    await expect(page.getByText('Sign in to start your pact.')).toBeHidden()
     await expect(googleButton(page)).toBeHidden()
 
     await page.getByRole('button', { name: 'Copy link' }).click()

@@ -57,6 +57,7 @@ async function SignInBar({ path }: { path: string }) {
       ) : (
         <>
           <SignInNote />
+          <p className="text-status leading-[1.35]">Sign in to start your pact.</p>
           <form action={signIn.bind(null, path)}>
             <GoogleButton>Continue with Google</GoogleButton>
           </form>

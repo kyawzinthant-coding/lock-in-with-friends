@@ -6,6 +6,7 @@ import { expect, test } from './test'
 const { aung, may } = people
 const NOT_SAVED = 'That didn’t save. Check your connection and try again.'
 const TOO_LATE = 'Too late for yesterday. It’s a new day now.'
+const WARNING = 'One more miss and you’re out'
 const YESTERDAY_SAVED = 'Yesterday is saved. It’s a new day now.'
 const LINE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Line/14.0.0'
 
@@ -25,6 +26,7 @@ const googleButton = (page: Page) => button(page, 'Continue with Google')
 const checkInButton = (page: Page) => button(page, 'I did it today')
 const doneButton = (page: Page) => button(page, 'Done today')
 const row = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
+const bar = (page: Page) => page.locator('div', { has: checkInButton(page) }).last() // the innermost one
 const header = (page: Page) => page.locator('header')
 const doneStamp = (page: Page) => header(page).getByText('Done', { exact: true })
 const emptyStamp = (page: Page) => header(page).getByText('Not yet today')
@@ -281,7 +283,7 @@ test.describe('a new day', () => {
   test('tapping after midnight when that was the third miss, and the pact is over', async ({ page, supabase }) => {
     await play(supabase, 4, { aung: 'xxxx', may: 'x..' })
     await openAs(page, supabase, may)
-    await expect(row(page, 'May')).toContainText('One more miss and you’re out')
+    await expect(bar(page)).toContainText(WARNING)
     await supabase.setToday(january(5))
     await checkInButton(page).click()
     await expect(page.getByText('Aung won')).toBeVisible()
@@ -302,17 +304,24 @@ test.describe('a new day', () => {
   })
 })
 
-test('one miss from being out: a warning, only on your own row and only until you check in', async ({ page, supabase }) => {
-  const WARNING = 'One more miss and you’re out'
+test('one miss from being out: a warning above the button, only for you and only until you check in', async ({ page, supabase }) => {
   await play(supabase, 3, { aung: '', may: '' })
   await page.goto(pact)
   await expect(row(page, 'May').getByRole('img', { name: '2 misses' })).toBeVisible()
   await expect(page.getByText(WARNING)).toBeHidden()
 
   await openAs(page, supabase, may)
-  await expect(row(page, 'May')).toContainText(WARNING)
-  await expect(row(page, 'Aung')).not.toContainText(WARNING)
+  await expect(bar(page)).toContainText(WARNING)
+  await expect(page.getByText(WARNING)).toHaveCount(1) // so not in a row too
+  const warning = (await page.getByText(WARNING).boundingBox())!
+  expect(warning.y + warning.height).toBeLessThanOrEqual((await checkInButton(page).boundingBox())!.y)
+
+  supabase.failing = /check_in/
   await checkInButton(page).click()
+  await expect(page.getByText(NOT_SAVED)).toBeVisible()
+  await expect(page.getByText(WARNING)).toBeVisible() // still true, because nothing was saved
+  supabase.failing = null
+  await button(page, 'Try again').click()
   await expect(doneStamp(page)).toBeVisible()
   await expect(page.getByText(WARNING)).toBeHidden()
 })
@@ -496,6 +505,7 @@ test('20 people with long names at 320 pixels: nothing sticks out, and the bar n
   await openAs(page, supabase, may)
   await expect(page.getByRole('listitem')).toHaveCount(20)
   await expect(checkInButton(page)).toBeInViewport({ ratio: 1 })
+  await expect(bar(page).getByText(WARNING)).toBeInViewport({ ratio: 1 })
   // Measures every element, because Screen cuts off what sticks out, and then the page is never too wide.
   const right = await page.evaluate(() =>
     Math.max(...[...document.querySelectorAll('body *')].map((element) => element.getBoundingClientRect().right)),
@@ -535,6 +545,14 @@ test('opening a pact from Home shows "Loading the board", but only when it takes
   letGo()
   await expect(checkInButton(page)).toBeVisible()
   await expect(loading).toBeHidden()
+})
+
+test('tapping the app name opens Home', async ({ page, supabase }) => {
+  await play(supabase, 1, {})
+  await openAs(page, supabase, may)
+  await header(page).getByRole('link', { name: 'Lock in with friends' }).click()
+  await expect(page.getByRole('heading', { name: 'Your pacts' })).toBeVisible()
+  await expect(page).toHaveURL('/')
 })
 
 test('Back to Home after checking in shows it as done there too', async ({ page, supabase }) => {

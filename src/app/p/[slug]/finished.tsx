@@ -7,7 +7,7 @@ import type { PactView } from '../../../lib/pact-view'
 export function Finished({ view }: { view: PactView }) {
   return (
     <>
-      <Header title={view.goal}>
+      <Header title={view.goal} linkHome>
         <StartLine>
           <bdi>{view.result?.headline}</bdi>
         </StartLine>

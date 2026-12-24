@@ -4,6 +4,9 @@ import { connect, getClaims } from './lib/supabase'
 // Runs before every page. A sign-in must be refreshed every hour, and pages cannot save the new cookies,
 // so it happens here. It never redirects anyone.
 export async function proxy(request: NextRequest) {
+  // Next.js answers a broken code such as "/p/%zz" with a bare "Internal Server Error". Show "No pact here".
+  if (!canDecode(request.nextUrl.pathname)) return NextResponse.rewrite(new URL('/no-such-page', request.url))
+
   let response = NextResponse.next()
   try {
     const supabase = connect({
@@ -21,6 +24,15 @@ export async function proxy(request: NextRequest) {
     console.error('Could not check the sign-in:', error)
   }
   return response
+}
+
+function canDecode(path: string) {
+  try {
+    decodeURIComponent(path)
+    return true
+  } catch {
+    return false
+  }
 }
 
 // Not for files, and not for the end of a sign-in, which sets its own cookies.
