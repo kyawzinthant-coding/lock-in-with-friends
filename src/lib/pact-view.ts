@@ -2,6 +2,7 @@
 import { getPactState, MAX_MISSES, PACT_DAYS, type MemberState, type PactState } from './pact-rules'
 
 const MAX_MEMBERS = 20
+const NOBODY_WON = 'Nobody won'
 
 export type PactData = {
   slug: string
@@ -103,7 +104,7 @@ export function shareText(kind: 'invite' | 'nudge' | 'out' | 'result', view: Pac
     case 'out':
       return `I'm out of ${view.goal}. Day ${view.you?.outOnDay}.`
     case 'result':
-      return `${view.goal} is over. See who won.`
+      return `${view.goal} is over. ${view.result?.headline === NOBODY_WON ? `${NOBODY_WON}.` : 'See who won.'}`
   }
 }
 
@@ -133,7 +134,7 @@ function getStartLine(stage: PactView['stage'], startDay: string, daysToStart: n
 
 function getResult({ winnerIds, day }: PactState, rows: MemberRow[]) {
   if (winnerIds.length === 0) {
-    return { headline: 'Nobody won', subline: `Everyone went out on day ${day}.` }
+    return { headline: NOBODY_WON, subline: `Everyone went out on day ${day}.` }
   }
 
   const endedEarly = day !== PACT_DAYS
@@ -168,8 +169,15 @@ function namesOf(ids: string[], rows: MemberRow[]) {
 
 // "Aung", "Aung and Su" or "Aung, Su and May"
 function joinNames(names: string[]) {
-  if (names.length === 1) return names[0]
-  return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
+  const safe = names.map(keepDirection)
+  if (safe.length === 1) return safe[0]
+  return `${safe.slice(0, -1).join(', ')} and ${safe.at(-1)}`
+}
+
+// Arabic and Hebrew run from right to left, and would pull the words around them along: "won محمد".
+// These two invisible characters do the same as <bdi>, which cannot go inside a text.
+function keepDirection(name: string) {
+  return /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/.test(name) ? `\u2068${name}\u2069` : name
 }
 
 function daysBetween(from: string, to: string) {

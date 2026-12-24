@@ -39,8 +39,10 @@ test('a cancelled sign-in comes back with a message, and the next try works', as
 })
 
 test('your pacts, with where each one stands, and a link to it', async ({ page, supabase }) => {
-  const create = (goal: string, start_date: string) =>
-    supabase.as<string>(aung, 'create_pact', { goal, dare: 'sing karaoke', start_date, nickname: 'Aung' })
+  const create = async (goal: string, start_date: string) => {
+    await page.waitForTimeout(5) // Home shows the newest first, and the test database only counts whole milliseconds
+    return supabase.as<string>(aung, 'create_pact', { goal, dare: 'sing karaoke', start_date, nickname: 'Aung' })
+  }
   await supabase.setToday('2026-12-25')
   await create('Alone', START)
   const slug = await create('No sugar', START)

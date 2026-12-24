@@ -64,10 +64,10 @@ type StageProps = {
 async function Stage({ pact, user, typedNickname }: StageProps) {
   const view = getPactView(pact)
   if (view.stage === 'did-not-start') return <DidNotStart view={view} />
-  if (view.stage === 'finished') return <Finished view={view} />
-  if (view.you) return view.stage === 'active' ? <Playing view={view} you={view.you} /> : <Waiting view={view} />
 
   const inApp = isInAppBrowser((await headers()).get('user-agent') ?? '')
+  if (view.stage === 'finished') return <Finished view={view} signedIn={user !== null} inApp={inApp} />
+  if (view.you) return view.stage === 'active' ? <Playing view={view} you={view.you} /> : <Waiting view={view} />
   if (view.stage === 'active') return <Watching view={view} signedIn={user !== null} inApp={inApp} />
   if (view.isFull) return <Full view={view} signedIn={user !== null} inApp={inApp} />
   if (user) return <Join view={view} nickname={typedNickname ?? user.firstName} />

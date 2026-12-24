@@ -7,11 +7,8 @@ It is a stand-in: its approvals are not Brian's own, and Brian can overrule any 
 
 These are more likely to delay the launch than the code. In the order to do them.
 
-1. **Vercel:** create the project from the GitHub repo, and add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
-2. **Supabase:** allow the site's return address, `https://<the site>/auth/callback**`, and set the site address.
-3. **Google Cloud:** add the site to the Branding page, then publish. Until then, only listed test users can sign in.
-4. **Real contact address** for the privacy page, before real people sign in. It is `privacy@example.com` for now, which nobody reads.
-5. **Real phones:** sign in, join as a second person and check in, on an iPhone and an Android phone.
+1. **Real contact address** for the privacy page, before friends sign in. It is `privacy@example.com` for now, which nobody reads.
+2. **Real phones:** sign in, join as a second person and check in, on an iPhone and an Android phone.
 
 Not blocking anything:
 
