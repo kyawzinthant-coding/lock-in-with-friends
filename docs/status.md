@@ -12,7 +12,7 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 
 ## Before inviting friends
 
-- [ ] **Claude:** the new look Brian picked, a character per friend with three hearts. See "Words and look" in the spec. The current look stays live until it is ready.
+- [ ] **Claude:** the new look Brian picked, a character per friend with three hearts. See "Words and look" in the spec. The plan is `docs/superpowers/plans/2026-12-24-fresh-look.md`. If it is not merged by the end of Dec 27, invite friends with the current look and ship this when it is ready.
 - [ ] **Brian:** a real contact address for the privacy page. It is `privacy@example.com` for now, which nobody reads. Claude then changes `CONTACT_ADDRESS` in `src/app/privacy/page.tsx`.
 - [ ] **Brian:** try it on a real iPhone and a real Android phone. Sign in, join as a second person, pick a date on the Create page. From Dec 26, also check in on the phone, in the test pact below.
 - [ ] **Brian:** open a pact link from Messenger, TikTok and LINE.

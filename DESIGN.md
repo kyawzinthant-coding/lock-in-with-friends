@@ -162,7 +162,8 @@ Choosing the goal size:
   - The panel is equally high before and after a check-in. Both lines sit in the same grid cell and the
     other one is invisible (`visibility: hidden`), so the taller one always sets the height.
   - On the last day of a challenge, "Safe until tomorrow" would be wrong. Say "That was the last day".
-  - When you are out, "You can watch, but not check in." goes above the buttons.
+  - When you are out, "You can watch, but not check in." goes above the buttons. If you owe the dare, a tilted
+    ink tag "You owe the dare" sits on its own line above it. See `eliminated-dare.html`.
 - **Finished:** the goal at 24px, then the result. With more than 3 winners, or names over 24 characters in
   total, use a count: "14 people won". You are on the shelf or in the Game over band with a "You" tag, not in
   a panel. The dare band says who owes the dare, or "no dare this time".
