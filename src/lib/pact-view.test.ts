@@ -229,6 +229,8 @@ test('the share texts', () => {
   expect(shareText('out', view(board, 12, { you: 'Ko Ko' }))).toBe("I'm out of No sugar. Day 6.")
   expect(shareText('result', view({ Aung: x(30), Su: x(30) }, 31))).toBe('No sugar is over. See who won.')
   expect(shareText('result', view({ Aung: x(6), Su: x(6) }, 10))).toBe('No sugar is over. Nobody won.')
+  // A winner may call themselves Nobody.
+  expect(shareText('result', view({ Nobody: x(30), Su: '' }, 31))).toBe('No sugar is over. See who won.')
 })
 
 test('Arabic and Hebrew names cannot turn the sentence around them', () => {

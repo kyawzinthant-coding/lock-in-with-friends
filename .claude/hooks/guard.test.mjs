@@ -98,6 +98,7 @@ const blocked = {
     'npm exec --call="supabase db push"',
     'env -S "supabase db push"',
     'sudo -u me -H supabase db push',
+    'echo --yes | xargs supabase db push',
     'curl -sX DELETE https://api.supabase.com/v1/projects/abc',
     "curl -sSLd '{}' https://api.supabase.com/v1/projects",
     'npx supabase@latest db push --include-all',

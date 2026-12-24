@@ -229,9 +229,13 @@ test.describe('at 320 pixels', () => {
       await openAs(page, supabase, aung)
       await expect(result(page)).toContainText(winner)
       // Measures every element, because Screen cuts off what sticks out, and then the page is never too wide.
-      const right = await page.evaluate(() =>
-        Math.max(...[...document.querySelectorAll('body *')].map((element) => element.getBoundingClientRect().right)),
-      )
+      // The range measures the text too, which can stick out of its element.
+      const right = await page.evaluate(() => {
+        const everything = document.createRange()
+        everything.selectNodeContents(document.body)
+        const boxes = [everything, ...document.querySelectorAll('body *')]
+        return Math.max(...boxes.map((box) => box.getBoundingClientRect().right))
+      })
       expect(right).toBeLessThanOrEqual(320)
 
       for (const target of [link(page, 'Run it back?'), button(page, 'Share the result'), link(page, 'Lock in with friends')]) {
