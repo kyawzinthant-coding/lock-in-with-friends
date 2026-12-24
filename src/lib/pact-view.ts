@@ -2,7 +2,6 @@
 import { getPactState, MAX_MISSES, PACT_DAYS, type MemberState, type PactState } from './pact-rules'
 
 const MAX_MEMBERS = 20
-const NOBODY_WON = 'Nobody won'
 
 export type PactData = {
   slug: string
@@ -104,7 +103,7 @@ export function shareText(kind: 'invite' | 'nudge' | 'out' | 'result', view: Pac
     case 'out':
       return `I'm out of ${view.goal}. Day ${view.you?.outOnDay}.`
     case 'result':
-      return `${view.goal} is over. ${view.result?.headline === NOBODY_WON ? `${NOBODY_WON}.` : 'See who won.'}`
+      return `${view.goal} is over. ${view.rows.every((row) => row.status === 'out') ? 'Nobody won.' : 'See who won.'}`
   }
 }
 
@@ -134,7 +133,7 @@ function getStartLine(stage: PactView['stage'], startDay: string, daysToStart: n
 
 function getResult({ winnerIds, day }: PactState, rows: MemberRow[]) {
   if (winnerIds.length === 0) {
-    return { headline: NOBODY_WON, subline: `Everyone went out on day ${day}.` }
+    return { headline: 'Nobody won', subline: `Everyone went out on day ${day}.` }
   }
 
   const endedEarly = day !== PACT_DAYS
