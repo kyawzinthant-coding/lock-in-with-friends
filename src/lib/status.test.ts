@@ -11,7 +11,7 @@ test('a member on the board', () => {
   expect(memberStatus(row('out', 6))).toEqual({ text: 'Out on day 6', look: 'quiet' })
   expect(memberStatus(row('made-it'))).toMatchObject({ text: 'Made it' })
   expect(memberStatus(row('outlasted'))).toMatchObject({ text: 'Outlasted everyone' })
-  expect(memberStatus(row('won-out', 22))).toMatchObject({ text: 'Won. Out on day 22' })
+  expect(memberStatus(row('won-out', 22))).toMatchObject({ text: 'Won. Out\u00A0on\u00A0day\u00A022' })
 })
 
 test('a pact on Home', () => {

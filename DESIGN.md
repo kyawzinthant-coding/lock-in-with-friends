@@ -155,7 +155,7 @@ Choosing the invite goal size:
 | Invite | No sugar, 30 days from Jan 1. You in? |
 | Nudge | No sugar, day 12. Checked in yet? |
 | Out | I'm out of No sugar. Day 6. |
-| Result | No sugar is over. See who won. |
+| Result | No sugar is over. See who won. (or "Nobody won.") |
 
 ## Motion
 

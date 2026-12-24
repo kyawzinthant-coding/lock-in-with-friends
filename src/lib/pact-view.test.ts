@@ -228,6 +228,16 @@ test('the share texts', () => {
   expect(shareText('nudge', view(board, 12))).toBe('No sugar, day 12. Checked in yet?')
   expect(shareText('out', view(board, 12, { you: 'Ko Ko' }))).toBe("I'm out of No sugar. Day 6.")
   expect(shareText('result', view({ Aung: x(30), Su: x(30) }, 31))).toBe('No sugar is over. See who won.')
+  expect(shareText('result', view({ Aung: x(6), Su: x(6) }, 10))).toBe('No sugar is over. Nobody won.')
+})
+
+test('Arabic and Hebrew names cannot turn the sentence around them', () => {
+  // These two characters are invisible. They keep the direction of a name to itself.
+  const alone = (name: string) => `\u2068${name}\u2069`
+  const pact = view({ 'محمد': x(30), 'דנה': x(30), 'علي': '', 'Ko Ko': '' }, 31)
+  expect(pact.result?.headline).toBe(`${alone('محمد')} and ${alone('דנה')} won`)
+  expect(pact.dareBand.label).toBe(`${alone('علي')} and Ko Ko owe the dare:`)
+  expect(pact.rows[0].nickname).toBe('محمد')
 })
 
 test('savedYesterday: did you check in yesterday?', () => {
