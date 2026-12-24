@@ -43,6 +43,7 @@ test('create a pact and land on its page. "Back" does not open the form again', 
 
   await page.goto('/') // now signed in, so Home is the page just before the form
   await page.getByRole('link', { name: 'Start a challenge' }).click()
+  await expect(page.getByText('30 days. 3 lives each.')).toBeVisible()
   await fill(page)
   await createButton(page).click()
   await expect(page.getByRole('heading', { name: 'No sugar' })).toBeVisible()

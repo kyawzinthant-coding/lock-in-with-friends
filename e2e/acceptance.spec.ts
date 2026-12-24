@@ -15,7 +15,7 @@ const googleButton = (page: Page) => button(page, 'Continue with Google')
 const checkInButton = (page: Page) => button(page, 'I did it today')
 const nickname = (page: Page) => page.getByLabel('What do your friends call you?')
 const header = (page: Page) => page.locator('header')
-const panel = (page: Page) => page.getByRole('region', { name: 'You', exact: true }) // yours, on the board
+const panel = (page: Page) => page.getByRole('region', { name: 'You', exact: true }) // yours, at the bottom
 // Your status in big letters. The button can say "Done today" too, but it is not a paragraph.
 const yourStatus = (page: Page, text: string) => panel(page).getByRole('paragraph').filter({ hasText: new RegExp(`^${text}$`) })
 const doneStatus = (page: Page) => yourStatus(page, 'Done today')
@@ -90,7 +90,7 @@ test('three friends, from Create to the end: the first one out owes the dare', a
     await signIn(page, supabase, person, pact)
     await nickname(page).fill(name)
     await button(page, 'I’m in').click()
-    await expect(page.getByRole('listitem').last()).toHaveText(`${name} You`)
+    await expect(panel(page)).toContainText(`${name} You`)
   }
   await expect(checkInButton(s)).toBeHidden() // not before the start
 
@@ -420,7 +420,7 @@ test.describe('text people type', () => {
       await expect(page).toHaveURL(/\/p\/\w+$/)
       const pact = new URL(page.url()).pathname
       const slug = pact.replace('/p/', '')
-      await expect(page.getByRole('listitem')).toHaveText(`${name} You`)
+      await expect(panel(page)).toContainText(`${name} You`)
       await expect(page.getByText(dare)).toBeVisible()
       await expectFine() // waiting
 
@@ -455,7 +455,7 @@ test.describe('text people type', () => {
     await signIn(page, supabase, may, pact)
     await nickname(page).fill('🍭'.repeat(24))
     await button(page, 'I’m in').click()
-    await expect(page.getByRole('listitem').last()).toHaveText(`${'🍭'.repeat(24)} You`)
+    await expect(panel(page)).toContainText(`${'🍭'.repeat(24)} You`)
   })
 
   test('a huge paste, and a character that flips the text around it: say so at the box, save nothing', async ({ page, supabase }) => {

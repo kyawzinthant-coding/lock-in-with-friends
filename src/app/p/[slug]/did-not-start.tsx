@@ -1,3 +1,4 @@
+import { Lineup } from '../../../components/board'
 import { BottomBar } from '../../../components/bottom-bar'
 import { ButtonLink } from '../../../components/button'
 import { Header } from '../../../components/header'
@@ -10,6 +11,7 @@ export function DidNotStart({ view }: { view: PactView }) {
   return (
     <>
       <Header title={view.goal} look="goal" linkHome />
+      <Lineup crew={[{ place: 0, mood: only ? 'waiting' : 'spot' }]} />
       <Message title="This challenge didn’t start">
         <p className="wrap-anywhere">
           {only ? (

@@ -1,3 +1,4 @@
+import { Lineup } from '../../../components/board'
 import { BottomBar, Note } from '../../../components/bottom-bar'
 import { ButtonLink } from '../../../components/button'
 import { CopyLink } from '../../../components/copy-link'
@@ -6,6 +7,7 @@ import { DayLine, Header } from '../../../components/header'
 import { Message } from '../../../components/message'
 import { SignInNote } from '../../../components/sign-in-note'
 import type { PactView } from '../../../lib/pact-view'
+import { moodOf } from '../../../lib/status'
 import { signIn } from '../../auth/actions'
 
 type Props = { view: PactView; signedIn: boolean; inApp: boolean }
@@ -17,6 +19,7 @@ export function Full({ view, signedIn, inApp }: Props) {
       <Header title={view.goal} look="goal" linkHome>
         <DayLine>{view.startLine}</DayLine>
       </Header>
+      <Lineup crew={view.rows.slice(0, 6).map((row) => ({ place: row.place, mood: moodOf(row) }))} />
       <Message title="This challenge is full">
         <p>All {view.rows.length} spots are taken. You can start your own.</p>
       </Message>

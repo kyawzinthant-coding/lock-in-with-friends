@@ -78,7 +78,7 @@ async function StageContent({ view, user, typedNickname }: StageProps) {
 
   const inApp = isInAppBrowser((await headers()).get('user-agent') ?? '')
   if (view.stage === 'finished') return <Finished view={view} signedIn={user !== null} inApp={inApp} />
-  if (view.you) return <Waiting view={view} />
+  if (view.you) return <Waiting view={view} you={view.you} />
   if (view.stage === 'active') return <Watching view={view} signedIn={user !== null} inApp={inApp} />
   if (view.isFull) return <Full view={view} signedIn={user !== null} inApp={inApp} />
   if (user) return <Join view={view} nickname={typedNickname ?? user.firstName} />

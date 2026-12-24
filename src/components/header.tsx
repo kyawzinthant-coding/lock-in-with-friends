@@ -72,7 +72,7 @@ const looks = {
   },
   sign: {
     place: '',
-    huge: { text: 'text-huge-sign short:text-4xl', lines: 'leading-[0.9] short:leading-none' },
+    huge: { text: 'pb-1.5 text-huge-sign short:pb-px short:text-4xl', lines: 'leading-[0.9] short:leading-none' },
     normal,
     small: { text: 'text-[1.75rem] short:text-xl', lines: 'leading-[1.12]' },
   },

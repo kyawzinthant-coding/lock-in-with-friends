@@ -67,6 +67,7 @@ Choosing the goal size:
 - Check phones at 320x568, 375x812, 390x844, 390x664 and 375x550.
 - On the invite, the goal, start line, rule, dare and Google button fit without scrolling at 320x568,
   375x550 and 390x664, also with a 60-character goal and an 80-character dare.
+  Only a Thai or Burmese goal that long, together with a dare that long, pushes the end of the rule below the fold.
 
 ## Characters
 
