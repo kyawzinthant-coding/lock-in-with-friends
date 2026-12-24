@@ -204,7 +204,8 @@ Choosing the goal size:
 - **Messages and loading:** `messages.html`. Loading shows three dotted spots on sky and "Loading the board", after half a second.
 - **App icon:** the last heart, with eyes, on sun. See `design/mockups/icon.svg`. The heart stays
   inside a centered circle 80% of the width, because Android crops icons to a circle.
-- **Focus:** 3px ink outline, 3px away.
+- **Focus:** 3px ink outline, 3px away. 2px away on fields. Inside the app name link and the bands on
+  "Your challenges", so the edge of the screen does not cut it off.
 - **Share card (January):** 1080 x 1920. No text in the top 250px or bottom 300px, where story apps put their
   own buttons. The dare line always names who owes it: "Sam owes the dare:", "Sam and Leo owe the
   dare:", "5 people owe the dare:" for three or more, or "Everyone owes the dare:". Never "First one out:"
