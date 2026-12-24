@@ -31,7 +31,7 @@ export async function SignedInHome() {
 
       {/* "grow" and not "mt-auto", which would share the spare height with the bottom bar and leave a gap above it.
           The white under "No challenges yet" goes all the way down. */}
-      <div className={`flex grow items-end gap-6 px-side py-0.5 ${isEmpty ? 'bg-white' : ''}`}>
+      <div className={`flex grow items-end gap-6 px-side pb-2 ${isEmpty ? 'bg-white' : ''}`}>
         <QuietLink href="/privacy">Privacy</QuietLink>
         <form action={signOut}>
           <QuietButton>Sign out</QuietButton>
@@ -46,7 +46,8 @@ export async function SignedInHome() {
 
 function PactList({ pacts }: { pacts: PactView[] }) {
   return (
-    <ul aria-label="Your challenges">
+    // The line below the last band is for its character to stand on, because the page can have the same blue.
+    <ul aria-label="Your challenges" className="border-b-6 border-white">
       {pacts.map((pact) => (
         <li key={pact.slug}>
           <PactLink pact={pact} />

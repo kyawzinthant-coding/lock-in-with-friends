@@ -179,6 +179,7 @@ Choosing the goal size:
 - **Invite sign:** the goal and start line on a tilted white sign, held up by the first two who joined.
   Beside them is a dotted spot, "You?", with the shape the next person gets. Anyone else is under
   "Also in", below the fold. The holders take whatever height is left: 90 to 176px, or at least 150px on tall screens.
+- **Join:** also shows the dare band, because someone who is signed in never sees the invite.
 - **Waiting alone:** two dotted spots and "Only you so far".
 - **Fields:** heading as label, hint under it, 56px white box with an ink outline. Never a placeholder as
   the label. The nickname on the join screen is one big box with your character standing above it.

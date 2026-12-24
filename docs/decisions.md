@@ -47,4 +47,5 @@ What is still open is in `docs/status.md`.
 | 2026-12-24 | Finished design of the new look, and its plan | Approved, once your own panel says "You owe the dare" and the invite is tested with only the creator joined | brian agent |
 | 2026-12-24 | If the new look is late | Not merged by the end of Dec 27: invite friends with the current look | brian agent |
 | 2026-12-24 | The finished pictures of the new look | "Looks good", no changes | Brian |
+| 2026-12-24 | The dare on the join screen | Shown, although the approved picture did not have it. The spec asks for it, and a friend who is signed in never sees the invite | Claude, from the spec |
 | 2026-12-24 | Contact address on the privacy page | Blank for now. The page says it is coming, instead of showing an address nobody reads | Brian |

@@ -104,7 +104,7 @@ test('with one pact or none, Privacy and "Sign out" are just above the bottom ba
     const bar = (await page.locator('main > *').last().boundingBox())!
     for (const { y, height } of [link, signOut]) {
       expect(y + height).toBeLessThanOrEqual(bar.y)
-      expect(y + height).toBeGreaterThanOrEqual(bar.y - 4)
+      expect(y + height).toBeGreaterThanOrEqual(bar.y - 9) // room for the focus ring
     }
   }
   await openHome(page)
@@ -116,6 +116,18 @@ test('with one pact or none, Privacy and "Sign out" are just above the bottom ba
   await page.reload()
   await expect(pactLink(page, 'No sugar')).toBeVisible()
   await expectNoGap()
+})
+
+test('your character stands on a white line, also in the last band, which can be as blue as the page below', async ({ page, supabase }) => {
+  await supabase.setToday('2026-12-23')
+  const input = { goal: 'No sugar', dare: 'sing karaoke', start_date: START, nickname: 'Aung' }
+  await supabase.as(aung, 'create_pact', input)
+  await openHome(page)
+  const list = page.getByRole('list', { name: 'Your challenges' })
+  await expect(list).toHaveCSS('border-bottom', '6px solid rgb(255, 255, 255)')
+  const { y, height } = (await list.boundingBox())!
+  const feet = (await list.locator('svg[focusable]').boundingBox())!
+  expect(feet.y + feet.height).toBeCloseTo(y + height - 6, 0)
 })
 
 test('each pact has the color of your status and your own character, the same one as on its page', async ({ page, supabase }) => {

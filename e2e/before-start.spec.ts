@@ -68,6 +68,30 @@ test('a friend opens the link, signs in, joins and is on the list', async ({ pag
   await expect(friends(page)).toHaveText(['Ko Aung Joined'])
 })
 
+test('a friend who is already signed in opens the link and sees the dare before joining', async ({ page, supabase }) => {
+  supabase.google = may
+  await page.goto('/')
+  await button(page, 'Sign in with Google').click()
+  await expect(button(page, 'Sign out')).toBeVisible()
+
+  for (const [width, height] of [[320, 568], [375, 550], [390, 664]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(pact)
+    const where = `${width}x${height}`
+    const box = async (part: ReturnType<Page['locator']>) => (await part.boundingBox())!
+    await expect(page.getByText('First one out:')).toBeVisible()
+    const dare = await box(page.getByText('sing karaoke'))
+    const input = await box(nickname(page))
+    const bar = await box(page.locator('main > *').last())
+    // The box and the button show without scrolling. The dare is between the form and "Joined".
+    expect.soft(input.y, where).toBeGreaterThanOrEqual(0)
+    expect.soft(input.y + input.height, where).toBeLessThanOrEqual(bar.y)
+    await expect.soft(joinButton(page), where).toBeInViewport({ ratio: 1 })
+    expect.soft(dare.y, where).toBeGreaterThan(input.y + input.height)
+    expect.soft((await box(heading(page, 'Joined'))).y, where).toBeGreaterThan(dare.y + dare.height)
+  }
+})
+
 test('leaving works, and so does joining again', async ({ page, supabase }) => {
   await supabase.as(may, 'join_pact', { slug, nickname: 'Ma May' })
   await openAs(page, supabase, may)
@@ -194,6 +218,64 @@ test.describe('the invite fits on the screen without scrolling', () => {
         }
       })
     }
+  }
+})
+
+// How far apart the two lines may be, compared with the letter size. "wants you in" is 0.73 high. The deepest
+// letters go 0.2 below their line in English, 0.44 in Thai and 0.51 in Burmese.
+for (const { name, least, most } of [
+  { name: 'Alex', least: 0.93, most: 1 },
+  { name: 'สมชาย', least: 1.17, most: 1.25 },
+  { name: 'ကြည်ဖြူ', least: 1.27, most: 1.35 },
+]) {
+  test(`"${name}" and "wants you in" stay together`, async ({ page, supabase }) => {
+    const input = { goal: 'No sugar', dare: 'sing karaoke', start_date: '2027-01-01', nickname: name }
+    slug = await supabase.as<string>(aung, 'create_pact', input)
+    await page.setViewportSize({ width: 390, height: 844 }) // here they are on two lines
+    await page.goto(`/p/${slug}`)
+    await page.evaluate(() => document.fonts.ready)
+    const distance = await page.getByText('wants you in').evaluate((headline) => {
+      const lineAtEndOf = (element: Element) => {
+        const mark = document.createElement('span')
+        mark.style.display = 'inline-block' // an empty one stands on the same line as the letters
+        element.append(mark)
+        const { bottom } = mark.getBoundingClientRect()
+        mark.remove()
+        return bottom
+      }
+      const distance = lineAtEndOf(headline) - lineAtEndOf(headline.querySelector('bdi')!)
+      return distance / parseFloat(getComputedStyle(headline).fontSize)
+    })
+    expect(distance).toBeGreaterThanOrEqual(least)
+    expect(distance).toBeLessThanOrEqual(most)
+  })
+}
+
+test('the friends with the sign are as big with 3 friends as with 2, and of "Also in" only the title shows', async ({ browser, supabase }) => {
+  for (const userAgent of [undefined, LINE]) {
+    const context = await browser.newContext({ userAgent })
+    const page = await context.newPage()
+    const figure = page.getByRole('list', { name: 'Joined' }).locator('svg').first()
+    for (const [width, height] of [[390, 664], [390, 844], [320, 568]]) {
+      const where = `${width}x${height}, ${userAgent ? 'in another app' : 'in a browser'}`
+      await page.setViewportSize({ width, height })
+      const input = { goal: 'No sugar', dare: 'sing karaoke', start_date: '2027-01-01', nickname: 'Alex' }
+      slug = await supabase.as<string>(aung, 'create_pact', input)
+      await supabase.as(crowd[0], 'join_pact', { slug, nickname: 'Leo' })
+      await page.goto(`/p/${slug}`)
+      const withTwo = (await figure.boundingBox())!
+
+      await supabase.as(may, 'join_pact', { slug, nickname: 'Mia' })
+      await page.reload()
+      const withThree = (await figure.boundingBox())!
+      expect.soft(Math.abs(withThree.height - withTwo.height), where).toBeLessThanOrEqual(2)
+      const bar = (await page.locator('main > *').last().boundingBox())!
+      const rule = (await page.getByText(RULE).boundingBox())!
+      const alsoIn = (await page.getByRole('list', { name: 'Also in' }).boundingBox())!
+      expect.soft(rule.y + rule.height, where).toBeLessThanOrEqual(bar.y)
+      expect.soft(alsoIn.y, where).toBeGreaterThanOrEqual(bar.y - 12) // the space above the first one
+    }
+    await context.close()
   }
 })
 
@@ -539,5 +621,57 @@ test.describe('the message after a sign-in that failed', () => {
     await expect(page.getByLabel('Goal')).toHaveValue('No sugar')
     await button(page, 'Create challenge').click()
     await expect(page).toHaveURL(/\/p\//)
+  })
+})
+
+test.describe('with the Tab key, nothing with the focus is behind the bottom bar', () => {
+  // Presses Tab until this has the focus. Its focus ring must end above the bar and start on the screen.
+  async function expectReached(page: Page, name: string) {
+    const target = page.getByRole('link', { name, exact: true }).or(button(page, name))
+    for (let i = 0; i < 6 && !(await target.evaluate((element) => element === document.activeElement)); i++) {
+      await page.keyboard.press('Tab')
+    }
+    await expect(target).toBeFocused()
+    await page.waitForTimeout(50) // scrolling
+    const { y, height } = (await target.boundingBox())!
+    const ring = await target.evaluate((element) => {
+      const { outlineOffset, outlineWidth } = getComputedStyle(element)
+      return parseFloat(outlineOffset) + parseFloat(outlineWidth)
+    })
+    const bar = (await page.locator('main > *').last().boundingBox())!
+    const { width, height: windowHeight } = page.viewportSize()!
+    const where = `${name}, ${width}x${windowHeight}`
+    expect.soft(y - ring, where).toBeGreaterThanOrEqual(0)
+    expect.soft(y + height + ring, where).toBeLessThanOrEqual(bar.y)
+  }
+  const sizes = [[320, 568], [375, 550], [390, 664], [390, 844], [1280, 800]]
+
+  test('signed out', async ({ page, supabase }) => {
+    await supabase.as(may, 'join_pact', { slug, nickname: 'May' })
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height })
+      for (const path of ['/', pact]) {
+        await page.goto(path)
+        await expectReached(page, 'Privacy')
+      }
+    }
+  })
+
+  test('waiting alone and with friends, and tapping in the bar never scrolls', async ({ page, supabase }) => {
+    await page.addInitScript(() => (Navigator.prototype.share = async () => {}))
+    await openAs(page, supabase, aung)
+    for (const joined of [false, true]) {
+      if (joined) await supabase.as(may, 'join_pact', { slug, nickname: 'May' })
+      for (const [width, height] of sizes) {
+        await page.setViewportSize({ width, height })
+        await page.goto(pact)
+        await button(page, 'Invite friends').click()
+        await button(page, 'Invite friends').focus()
+        expect.soft(await page.evaluate(() => window.scrollY), `${width}x${height}`).toBe(0)
+        await page.goto(pact)
+        await expectReached(page, 'Lock in with friends')
+        await expectReached(page, 'Leave this challenge')
+      }
+    }
   })
 })

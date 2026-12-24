@@ -35,7 +35,7 @@ export function WaitingActions({ view, you, inviteText }: Props) {
 
   return (
     <>
-      <div className="px-side py-0.5">
+      <div className="px-side pb-2">
         <QuietButton type="button" onClick={leave} aria-disabled={leaving}>
           {leaving ? 'Leaving…' : 'Leave this challenge'}
         </QuietButton>

@@ -44,7 +44,7 @@ export async function SignedOutHome() {
       </div>
       <DareBand label="First one out:" text="sing karaoke at Siam" />
 
-      <div className="px-side py-0.5">
+      <div className="px-side pb-2">
         <QuietLink href="/privacy">Privacy</QuietLink>
       </div>
 

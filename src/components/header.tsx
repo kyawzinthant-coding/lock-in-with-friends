@@ -27,8 +27,10 @@ export function HeaderBand({ linkHome, beside, children }: Omit<HeaderProps, 'ti
       <p className="flex font-display leading-none font-normal">
         {linkHome ? (
           // The padding makes the tap area 44px high, and the margins keep everything in its place.
+          // It starts at the top of the screen, so the focus ring is drawn inside it. More of it below would
+          // cover the first line of a small title, and a tap on that line would go Home.
           // "relative" puts the link above the title, which it overlaps.
-          <Link href="/" className="relative -my-3.5 py-3.5">
+          <Link href="/" className="relative -mt-3 -mb-4 pt-3 pb-4 -outline-offset-3">
             Lock in with friends
           </Link>
         ) : (

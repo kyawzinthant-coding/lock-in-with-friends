@@ -12,11 +12,10 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 
 ## Before inviting friends
 
-- [ ] **Claude:** the new look Brian picked, a character per friend with three hearts. See "Words and look" in the spec. The plan is `docs/superpowers/plans/2026-12-24-fresh-look.md`. If it is not merged by the end of Dec 27, invite friends with the current look and ship this when it is ready.
 - [ ] **Brian, when ready:** a real contact address for the privacy page. Brian chose to leave it blank for now, so the page says it is coming. Claude then adds it in `src/app/privacy/page.tsx`.
 - [ ] **Brian:** try it on a real iPhone and a real Android phone. Sign in, join as a second person, pick a date on the Create page. From Dec 26, also check in on the phone, in the test pact below.
-- [ ] **Brian:** open a pact link from Messenger, TikTok and LINE.
-- [ ] **Claude, Dec 25:** first check-in on the live site. The pact "Test check-in" starts that day, and both of Brian's accounts are in it. Check in with each, reload, and look at the board, the stamp and Home. It cannot be left after it starts, so it stays on Home in both accounts.
+- [ ] **Brian:** open a challenge link from Messenger, TikTok and LINE.
+- [ ] **Claude, Dec 25:** first check-in on the live site. The pact "Test check-in" starts that day, and both of Brian's accounts are in it. Check in with each, reload, and look at the board, your character and Home. It cannot be left after it starts, so it stays on Home in both accounts.
 
 ## Tested on the live site
 
@@ -42,6 +41,9 @@ Only tested on a Mac against a stand-in for Supabase: checking in, going out, an
 | 7 | Page for a finished pact | `2dfaaf2` |
 | 8 | Claude can no longer change the live database | `c18b00e` |
 | 9 | False share text fixed, two tests tightened | `e7a3ddf` |
+| 10 | Notes on what was tested and shipped | `b7a9603` |
+| 11 | "Challenge" on screen, familiar names on Home | `f3ca502` |
+| 12 | New look: a character per friend, three hearts. The join screen shows the dare | see the pull request |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
@@ -55,7 +57,7 @@ To undo one, revert its commit on a new branch and open a pull request. Claude d
 
 ## January
 
-- [ ] A preview picture for each pact, and the two story cards. They need their own plan.
+- [ ] A preview picture for each pact, and the two story cards, in the new look. They need their own plan.
 - [ ] Browser tests on GitHub. They only run on Brian's Mac now.
 - [ ] Factory: drop the second review of the tester's tests, and the task review when a pull request has only one task.
 - [ ] One more test: the share text when the winners went out themselves. The code is right, but no test covers it.
