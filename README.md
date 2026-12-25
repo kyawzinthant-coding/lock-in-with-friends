@@ -2,7 +2,7 @@
 
 Pick a goal, name a dare, and send your friends the link. Everyone checks in once a day for 30 days. You have three lives, and each missed day costs one. The first one out does the dare.
 
-**Try it: [lock-in-with-friends.vercel.app](https://lock-in-with-friends.vercel.app)**
+**Try it: [lockin.brianbuilt.site](https://lockin.brianbuilt.site)**
 
 | Invite | Every day | The end |
 |---|---|---|

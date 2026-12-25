@@ -7,7 +7,8 @@ Last updated: 2026-12-25
 
 ## Now
 
-The app is live at https://lock-in-with-friends.vercel.app and has everything planned for launch.
+The app is live at https://lockin.brianbuilt.site and has everything planned for launch.
+The old address, https://lock-in-with-friends.vercel.app, still works, so links that were already sent keep working. A sign-in counts for one address only.
 Pacts can start on Jan 1, so friends should get their links a few days before.
 
 ## Before inviting friends
@@ -26,6 +27,7 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 | 2026-12-24 | Link preview tags, web manifest, pages served from Singapore | Work |
 | 2026-12-25 | First check-in, with two accounts. The board, the characters, the lives and Home are right, also after a reload and for the other person | Works |
 | 2026-12-25 | Brian's phone test: sign in, create a challenge, open its link from a chat app. Brian did not say which phones and apps | Works |
+| 2026-12-25 | The new address: Home, Create, privacy, an existing challenge, Google sign-in back to the same page | Works |
 
 Only tested on a Mac against a stand-in for Supabase: missing a day, going out, and finished pacts.
 
@@ -49,6 +51,7 @@ Only tested on a Mac against a stand-in for Supabase: missing a day, going out, 
 | 14 | Notes on the first live check-in | `0826f76` |
 | 15 | README | `81fb112` |
 | 16 | Record the phone test | `7840ccb` |
+| 17 | Contact address on the privacy page | `2276bf3` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
@@ -58,6 +61,7 @@ To undo one, revert its commit on a new branch and open a pull request. Claude d
 |---|---|---|
 | Vercel | Project `lock-in-with-friends`, with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` | Every merge to `main` goes live by itself |
 | Supabase | Project `lock-in-with-friends-dev`, free plan, Singapore | This is the live database, despite its name. Only Brian changes it. Do not revoke its signing keys during a pact, or pages can say "That didn't load" for up to an hour |
+| GoDaddy | The domain `brianbuilt.site`, for one year, until Dec 2027. `lockin` points to Vercel, and the main address forwards to the app until there is a page for all of Brian's apps | A new address also has to be added in Vercel and in the Supabase redirect URLs, or Google sign-in fails there. When the domain ends, links that use it stop working |
 | Google Cloud | Project `lock-in-with-friends`, published for everyone | The sign-in screen shows the Supabase address instead of the app name. Do not add a logo, because Google then has to review the app |
 
 ## Cloud sessions
