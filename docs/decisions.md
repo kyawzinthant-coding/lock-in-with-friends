@@ -49,3 +49,4 @@ What is still open is in `docs/status.md`.
 | 2026-12-24 | The finished pictures of the new look | "Looks good", no changes | Brian |
 | 2026-12-24 | The dare on the join screen | Shown, although the approved picture did not have it. The spec asks for it, and a friend who is signed in never sees the invite | Claude, from the spec |
 | 2026-12-24 | Contact address on the privacy page | Blank for now. The page says it is coming, instead of showing an address nobody reads | Brian |
+| 2026-12-25 | Contact address on the privacy page | Brian's own Gmail address, so deletion requests reach someone. It is only written in `src/app/privacy/page.tsx` | Brian |

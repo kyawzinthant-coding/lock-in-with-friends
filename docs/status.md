@@ -12,7 +12,6 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 
 ## Before inviting friends
 
-- [ ] **Brian, when ready:** a real contact address for the privacy page. Brian chose to leave it blank for now, so the page says it is coming. Claude then adds it in `src/app/privacy/page.tsx`.
 - [ ] **Brian:** say which phones (iPhone, Android) and which apps (Messenger, TikTok, LINE) the phone test covered. Also try what it may have missed: joining as a second person and picking a date on the Create page.
 - [ ] **Brian, Dec 26 to 28:** check in on the phone every day in the test pact below, with the account "Brian" and not "Kyaw".
 - [ ] **Claude, Dec 29:** look at someone going out, and at a finished pact, on the live site. In the test pact "Test check-in", the account "Kyaw" stops checking in after Dec 25, so it is out from Dec 29. That ends the pact, because only "Brian" is left. "Brian" wins if they checked in at least once from Dec 26 to 28. Otherwise both go out and nobody wins. This does not have to hold up the invites.
@@ -49,6 +48,7 @@ Only tested on a Mac against a stand-in for Supabase: missing a day, going out, 
 | 13 | Notes on cloud sessions | `18680c6` |
 | 14 | Notes on the first live check-in | `0826f76` |
 | 15 | README | `81fb112` |
+| 16 | Record the phone test | `7840ccb` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
