@@ -3,7 +3,7 @@
 Where the project stands and what is next. Update this file in every pull request that changes either.
 Why things are the way they are is in `docs/decisions.md`.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Now
 
@@ -15,7 +15,7 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 - [ ] **Brian, when ready:** a real contact address for the privacy page. Brian chose to leave it blank for now, so the page says it is coming. Claude then adds it in `src/app/privacy/page.tsx`.
 - [ ] **Brian:** try it on a real iPhone and a real Android phone. Sign in, join as a second person, pick a date on the Create page. From Dec 26, also check in on the phone, in the test pact below.
 - [ ] **Brian:** open a challenge link from Messenger, TikTok and LINE.
-- [ ] **Claude, Dec 25:** first check-in on the live site. The pact "Test check-in" starts that day, and both of Brian's accounts are in it. Check in with each, reload, and look at the board, your character and Home. It cannot be left after it starts, so it stays on Home in both accounts.
+- [ ] **Claude, Dec 29:** look at someone going out on the live site. In the test pact "Test check-in", the account "Kyaw" stops checking in after Dec 25, so it should be out from Dec 29. This does not have to hold up the invites.
 
 ## Tested on the live site
 
@@ -25,8 +25,9 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 | 2026-12-24 | Create, invite page, join as a second person, leave, sign out | Works |
 | 2026-12-24 | Emails or user IDs in the public pact page | None found |
 | 2026-12-24 | Link preview tags, web manifest, pages served from Singapore | Work |
+| 2026-12-25 | First check-in, with two accounts. The board, the characters, the lives and Home are right, also after a reload and for the other person | Works |
 
-Only tested on a Mac against a stand-in for Supabase: checking in, going out, and finished pacts.
+Only tested on a Mac against a stand-in for Supabase: missing a day, going out, and finished pacts.
 
 ## Shipped
 
@@ -44,6 +45,7 @@ Only tested on a Mac against a stand-in for Supabase: checking in, going out, an
 | 10 | Notes on what was tested and shipped | `b7a9603` |
 | 11 | "Challenge" on screen, familiar names on Home | `f3ca502` |
 | 12 | New look: a character per friend, three hearts. The join screen shows the dare | `e03a2d3` |
+| 13 | Notes on cloud sessions | `18680c6` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
