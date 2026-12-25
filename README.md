@@ -57,13 +57,14 @@ The [spec](docs/superpowers/specs/2026-12-23-2027-pact-design.md), the [design r
 
 ## Run it yourself
 
-You need Node 24, pnpm and a free Supabase project.
+You need Node 24, pnpm, a free Supabase project and, for the browser tests, Google Chrome.
 
 1. Run `pnpm install`.
 2. In the Supabase SQL editor, run the file in `supabase/migrations`.
-3. In Supabase, turn on the Google provider with your own Google OAuth client, and add `http://localhost:3000/**` to the redirect URLs.
-4. Copy `.env.example` to `.env.local` and fill in both values.
-5. Run `pnpm dev` and open http://localhost:3000.
+3. In Google Cloud, create an OAuth client for a web application. Its redirect URI is the callback URL shown on the Google provider page in Supabase.
+4. In Supabase, turn on the Google provider with that client, and add `http://localhost:3000/**` to the redirect URLs.
+5. Copy `.env.example` to `.env.local` and fill in both values.
+6. Run `pnpm dev` and open http://localhost:3000.
 
 The tests need no Supabase project. They run the real migration in PGlite, a Postgres that runs inside Node.
 
