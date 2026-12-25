@@ -219,6 +219,7 @@ test('Privacy: what others see, and no address that nobody reads', async ({ page
   await expect(main).toContainText('Write to us from the email you sign in with')
   // The address people see is the one their mail app opens.
   const contact = main.locator('a[href^="mailto:"]')
+  await expect(contact).toHaveText(/^\S+@\S+\.\S+$/)
   await expect(contact).toHaveAttribute('href', `mailto:${await contact.innerText()}`)
   await expect(main).toContainText('Goals and dares you wrote stay in the challenge for your friends, but are no longer linked to you.')
   expect(await main.innerHTML()).not.toContain('example.com') // also not inside a link

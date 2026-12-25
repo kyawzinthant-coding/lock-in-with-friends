@@ -48,6 +48,7 @@ Only tested on a Mac against a stand-in for Supabase: missing a day, going out, 
 | 13 | Notes on cloud sessions | `18680c6` |
 | 14 | Notes on the first live check-in | `0826f76` |
 | 15 | README | `81fb112` |
+| 16 | Record the phone test | `7840ccb` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 

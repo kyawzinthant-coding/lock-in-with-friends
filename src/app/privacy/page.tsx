@@ -43,12 +43,12 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="How to delete it">
-          <p className="mt-2">
-            Write to us from the email you sign in with, at{' '}
-            <a className="wrap-anywhere underline underline-offset-3" href={`mailto:${CONTACT}`}>
-              {CONTACT}
-            </a>
-            . We’ll remove your sign-in details, nicknames and check-ins. Goals and dares you wrote
+          <p className="mt-2">Write to us from the email you sign in with:</p>
+          <a className="inline-flex min-h-11 items-center underline underline-offset-3" href={`mailto:${CONTACT}`}>
+            {CONTACT}
+          </a>
+          <p>
+            We’ll remove your sign-in details, nicknames and check-ins. Goals and dares you wrote
             stay in the challenge for your friends, but are no longer linked to you.
           </p>
         </Section>
