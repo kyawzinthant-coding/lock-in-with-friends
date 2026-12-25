@@ -46,6 +46,7 @@ Only tested on a Mac against a stand-in for Supabase: missing a day, going out, 
 | 11 | "Challenge" on screen, familiar names on Home | `f3ca502` |
 | 12 | New look: a character per friend, three hearts. The join screen shows the dare | `e03a2d3` |
 | 13 | Notes on cloud sessions | `18680c6` |
+| 14 | Notes on the first live check-in | `0826f76` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
@@ -75,6 +76,7 @@ Brian connected this repo to Claude Code on the web on 2026-12-24. Those session
 
 ## Brian can decide any time
 
+- **License:** the repo has none, so people can read the code but may not reuse it. MIT is the usual choice to allow that.
 - **Security updates:** turn on Dependabot alerts in the GitHub repo settings. They warn when Next.js or another package needs a security update.
 - **Branch protection on `main`:** the stand-in approved it, but Claude did not turn it on. It is outside the factory prompt's list and would also block Brian's own pushes to `main`.
 - **Deleting an account mid-pact** removes that person and their check-ins, which can change the result. In a two-person pact, the other person then sees "didn't start". If the person who owes the dare is deleted, the dare moves to the next one out. The alternative is to keep an unnamed "Someone" in their place.
