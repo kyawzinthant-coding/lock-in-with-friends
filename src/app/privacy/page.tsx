@@ -5,6 +5,9 @@ import { Screen } from '../../components/screen'
 
 export const metadata: Metadata = { title: 'Privacy' }
 
+// Where people ask us to delete their data. Brian reads it.
+const CONTACT = 'kyawthant035@gmail.com'
+
 export default function PrivacyPage() {
   return (
     <Screen color="sky">
@@ -41,10 +44,12 @@ export default function PrivacyPage() {
 
         <Section title="How to delete it">
           <p className="mt-2">
-            We’re still setting up a contact address. It will be here soon. Once you write to us
-            from the email you sign in with, we’ll remove your sign-in details, nicknames and
-            check-ins. Goals and dares you wrote stay in the challenge for your friends, but are no
-            longer linked to you.
+            Write to us from the email you sign in with, at{' '}
+            <a className="wrap-anywhere underline underline-offset-3" href={`mailto:${CONTACT}`}>
+              {CONTACT}
+            </a>
+            . We’ll remove your sign-in details, nicknames and check-ins. Goals and dares you wrote
+            stay in the challenge for your friends, but are no longer linked to you.
           </p>
         </Section>
 
