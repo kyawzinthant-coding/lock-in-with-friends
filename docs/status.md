@@ -3,7 +3,7 @@
 Where the project stands and what is next. Update this file in every pull request that changes either.
 Why things are the way they are is in `docs/decisions.md`.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29
 
 ## Now
 
@@ -28,7 +28,7 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 | 2026-12-25 | The new address: Home, Create, privacy, an existing challenge, Google sign-in back to the same page | Works |
 | 2026-12-29 | Missing days, going out and a finished challenge, in "Test check-in". Both accounts checked in on day 1 only. Both are out on day 4 with no lives left, the page says "Nobody won", and everyone owes the dare | Works |
 
-Only tested on a Mac against a stand-in for Supabase: a finished challenge with a winner.
+Only tested on a Mac against a stand-in for Supabase: a finished challenge with a winner, and someone out while the others play on.
 
 ## Shipped
 
