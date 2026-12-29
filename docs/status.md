@@ -3,7 +3,7 @@
 Where the project stands and what is next. Update this file in every pull request that changes either.
 Why things are the way they are is in `docs/decisions.md`.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29
 
 ## Now
 
@@ -14,8 +14,6 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 ## Before inviting friends
 
 - [ ] **Brian:** say which phones (iPhone, Android) and which apps (Messenger, TikTok, LINE) the phone test covered. Also try what it may have missed: joining as a second person and picking a date on the Create page.
-- [ ] **Brian, Dec 26 to 28:** check in on the phone every day in the test pact below, with the account "Brian" and not "Kyaw".
-- [ ] **Claude, Dec 29:** look at someone going out, and at a finished pact, on the live site. In the test pact "Test check-in", the account "Kyaw" stops checking in after Dec 25, so it is out from Dec 29. That ends the pact, because only "Brian" is left. "Brian" wins if they checked in at least once from Dec 26 to 28. Otherwise both go out and nobody wins. This does not have to hold up the invites.
 
 ## Tested on the live site
 
@@ -28,8 +26,9 @@ Pacts can start on Jan 1, so friends should get their links a few days before.
 | 2026-12-25 | First check-in, with two accounts. The board, the characters, the lives and Home are right, also after a reload and for the other person | Works |
 | 2026-12-25 | Brian's phone test: sign in, create a challenge, open its link from a chat app. Brian did not say which phones and apps | Works |
 | 2026-12-25 | The new address: Home, Create, privacy, an existing challenge, Google sign-in back to the same page | Works |
+| 2026-12-29 | Missing days, going out and a finished challenge, in "Test check-in". Both accounts checked in on day 1 only. Both are out on day 4 with no lives left, the page says "Nobody won", and everyone owes the dare | Works |
 
-Only tested on a Mac against a stand-in for Supabase: missing a day, going out, and finished pacts.
+Only tested on a Mac against a stand-in for Supabase: a finished challenge with a winner, and someone out while the others play on.
 
 ## Shipped
 
@@ -52,6 +51,7 @@ Only tested on a Mac against a stand-in for Supabase: missing a day, going out, 
 | 15 | README | `81fb112` |
 | 16 | Record the phone test | `7840ccb` |
 | 17 | Contact address on the privacy page | `2276bf3` |
+| 18 | The app's own address | `f9590b2` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
