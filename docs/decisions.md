@@ -51,3 +51,4 @@ What is still open is in `docs/status.md`.
 | 2026-12-24 | Contact address on the privacy page | Blank for now. The page says it is coming, instead of showing an address nobody reads | Brian |
 | 2026-12-25 | Contact address on the privacy page | Brian's own Gmail address, so deletion requests reach someone. It is only written in `src/app/privacy/page.tsx` | Brian |
 | 2026-12-25 | Own domain | `brianbuilt.site`, with a subdomain for each app. This app is `lockin.brianbuilt.site`. For one year only | Brian |
+| 2026-12-31 | Visitor count | Vercel Web Analytics, as a script tag without a new package. It never gets a challenge link or typed words, and the privacy page says that visits are counted | Brian asked for it, Claude chose how |

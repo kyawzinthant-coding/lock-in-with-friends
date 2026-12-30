@@ -40,6 +40,10 @@ export default function PrivacyPage() {
             Supabase runs our database and sign-in. Vercel runs the website. Both may keep
             short-term technical logs, such as IP addresses.
           </p>
+          <p className="mt-2">
+            Vercel also counts visits, without cookies. We see which page was opened, the country, the
+            kind of device and the site people came from, but not which challenge or who it was.
+          </p>
         </Section>
 
         <Section title="How to delete it">

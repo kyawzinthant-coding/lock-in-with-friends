@@ -3,7 +3,7 @@
 Where the project stands and what is next. Update this file in every pull request that changes either.
 Why things are the way they are is in `docs/decisions.md`.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-31
 
 ## Now
 
@@ -52,6 +52,7 @@ Only tested on a Mac against a stand-in for Supabase: a finished challenge with 
 | 16 | Record the phone test | `7840ccb` |
 | 17 | Contact address on the privacy page | `2276bf3` |
 | 18 | The app's own address | `f9590b2` |
+| 19 | Notes on the finished test challenge | `d06d9bb` |
 
 To undo one, revert its commit on a new branch and open a pull request. Claude does this when asked.
 
@@ -59,7 +60,7 @@ To undo one, revert its commit on a new branch and open a pull request. Claude d
 
 | Service | What | Good to know |
 |---|---|---|
-| Vercel | Project `lock-in-with-friends`, with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` | Every merge to `main` goes live by itself |
+| Vercel | Project `lock-in-with-friends`, with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` | Every merge to `main` goes live by itself. Web Analytics is on, free plan: 50,000 events a month, 30 days of history. Challenge links are cut out before anything is sent |
 | Supabase | Project `lock-in-with-friends-dev`, free plan, Singapore | This is the live database, despite its name. Only Brian changes it. Do not revoke its signing keys during a pact, or pages can say "That didn't load" for up to an hour |
 | GoDaddy | The domain `brianbuilt.site`, for one year, until Dec 2027. `lockin` points to Vercel, and the main address forwards to the app until there is a page for all of Brian's apps | A new address also has to be added in Vercel and in the Supabase redirect URLs, or Google sign-in fails there. When the domain ends, links that use it stop working |
 | Google Cloud | Project `lock-in-with-friends`, published for everyone | The sign-in screen shows the Supabase address instead of the app name. Do not add a logo, because Google then has to review the app |

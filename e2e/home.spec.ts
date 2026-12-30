@@ -217,12 +217,32 @@ test('Privacy: what others see, and no address that nobody reads', async ({ page
   const main = page.getByRole('main')
   await expect(main).toContainText('the check-ins and the lives left.')
   await expect(main).toContainText('Write to us from the email you sign in with')
+  await expect(main).toContainText('Vercel also counts visits, without cookies.')
   // The address people see is the one their mail app opens.
   const contact = main.locator('a[href^="mailto:"]')
   await expect(contact).toHaveText(/^\S+@\S+\.\S+$/)
   await expect(contact).toHaveAttribute('href', `mailto:${await contact.innerText()}`)
   await expect(main).toContainText('Goals and dares you wrote stay in the challenge for your friends, but are no longer linked to you.')
   expect(await main.innerHTML()).not.toContain('example.com') // also not inside a link
+})
+
+test('the visitor count never gets a challenge link or anything people typed', async ({ page }) => {
+  // Vercel only serves its script on the live site. This stand-in keeps what the page tells it to do first.
+  await page.route('**/_vercel/insights/script.js', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: 'window.counted = window.vaq' }),
+  )
+  await page.goto('/')
+  await page.waitForFunction(() => 'counted' in window)
+  const send = (url: string) =>
+    page.evaluate((url) => {
+      const [name, clean] = (window as unknown as { counted: [string, (event: object) => { url: string }][] }).counted[0]
+      return name === 'beforeSend' && clean({ type: 'pageview', url }).url
+    }, url)
+
+  expect(await send('https://a.com/')).toBe('https://a.com/')
+  expect(await send('https://a.com/new?goal=No+sugar&nickname=Aung#top')).toBe('https://a.com/new')
+  expect(await send('https://a.com/p/k3x9?nickname=Aung')).toBe('https://a.com/p/challenge')
+  expect(await send('https://a.com/p/k3x9/')).toBe('https://a.com/p/challenge')
 })
 
 test('a tab left open shows the new day, also if the phone was offline at first', async ({ page, context, supabase }) => {
